@@ -1,0 +1,112 @@
+{
+  "case": "grand_tour",
+  "configuration": {
+    "route_config": "connected_grand_tour.yaml",
+    "spawn_x": -30.0,
+    "fixed_state": "GREEN",
+    "pedestrian": false,
+    "require_full_route_progress": true,
+    "region_radius_m": 9.0,
+    "required_regions_m": [
+      [
+        -36.0,
+        56.0
+      ],
+      [
+        2.0,
+        56.0
+      ],
+      [
+        36.0,
+        56.0
+      ],
+      [
+        -36.0,
+        0.0
+      ],
+      [
+        2.0,
+        0.0
+      ],
+      [
+        36.0,
+        0.0
+      ],
+      [
+        -36.0,
+        -56.0
+      ],
+      [
+        2.0,
+        -56.0
+      ],
+      [
+        36.0,
+        -56.0
+      ]
+    ],
+    "expected": {
+      "result_file": "route.json",
+      "lane_result_file": "lane_lines.json"
+    }
+  },
+  "seed": null,
+  "started_utc": "2026-11-17T11:14:58+00:00",
+  "command": [
+    "ros2",
+    "launch",
+    "safe_drive_bringup",
+    "signal_intersection.launch.py",
+    "gui:=false",
+    "world_file:=connected_road.world",
+    "spawn_x:=-30.0",
+    "route_config:=connected_grand_tour.yaml",
+    "fixed_state:=GREEN",
+    "red_seconds:=12.0",
+    "monitor_red_stop:=false",
+    "pedestrian:=false",
+    "pedestrian_stop:=false",
+    "pedestrian_stop_margin:=0.6",
+    "require_full_route_progress:=true",
+    "crossing_config:=signal_crossing.yaml",
+    "result_file:=/home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour/grand_tour/route.json",
+    "lane_result_file:=/home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour/grand_tour/lane_lines.json"
+  ],
+  "expected_files": {
+    "result_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour/grand_tour/route.json",
+    "lane_result_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour/grand_tour/lane_lines.json"
+  },
+  "input_sha256": {
+    "ros2_ws/src/safe_drive_sim/worlds/connected_road.world": "f1f48c4e69d4e109a1b605fb7afd4154266462379cc558e9139c98e69ee2602b",
+    "ros2_ws/src/safe_drive_control/config/connected_grand_tour.yaml": "75d90a06a0b4a019151aa71a3b0743ad93cc4d6f9125d8ccbb06384cc629e3ce",
+    "ros2_ws/src/safe_drive_control/config/signal_controller.yaml": "42b4a013becc706d76836d3ad5aa9896de5f72bb2ea9eef297d30adc0020f609",
+    "ros2_ws/src/safe_drive_scenario/config/traffic_signal.yaml": "f307023b4fcbf1145c8332a9a7ec5a96f2ae145a06ecacda65c76d92e4edfbcb",
+    "ros2_ws/src/safe_drive_scenario/config/signal_crossing.yaml": "dfc99d6fa3542654f055ee049c4d53e76909586fafc6434f2e45a2ce5aac7d1e"
+  },
+  "error": "wall timeout after 420 s",
+  "results": {
+    "lane_result_file": {
+      "measurement": "chassis corners overlapping painted centerline or lane-edge footprints on marked straight arms; unpainted junctions excluded",
+      "markings_file": "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_sim/share/safe_drive_sim/config/connected_road_markings.json",
+      "markings_sha256": "842d8356df5b8b542916cf7c87c365808c0d392a189424cddce8d7c20caa1ac5",
+      "vehicle_length_m": 4.2,
+      "vehicle_width_m": 1.8,
+      "start_sim_time": 0.21300000000000002,
+      "end_sim_time": 415.913,
+      "odom_samples": 20786,
+      "checked_samples": 19167,
+      "checked_corners": 65540,
+      "centerline_overlap_samples": 0,
+      "edge_line_overlap_samples": 0,
+      "max_centerline_overlap_m": 0.0,
+      "max_edge_line_overlap_m": 0.0,
+      "worst_centerline_pose": null,
+      "worst_edge_pose": null,
+      "measurement_valid": true,
+      "passed": true
+    }
+  },
+  "passed": false,
+  "finished_utc": "2026-11-17T11:21:59+00:00",
+  "elapsed_wall_seconds": 421.09
+}

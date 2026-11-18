@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" font-family="Pretendard, Noto Sans CJK KR, sans-serif">
+<rect width="520" height="420" fill="#FFFFFF"/>
+<line x1="60" y1="364" x2="510" y2="364" stroke="#C9C2B4"/>
+<line x1="60" y1="14" x2="60" y2="364" stroke="#C9C2B4"/>
+<text x="52" y="368.0" text-anchor="end" font-size="12" fill="#6B7785">0</text>
+<text x="52" y="24.0" text-anchor="end" font-size="12" fill="#6B7785">1</text>
+<text x="60.0" y="384" text-anchor="middle" font-size="12" fill="#6B7785">0</text>
+<text x="504.0" y="384" text-anchor="middle" font-size="12" fill="#6B7785">1</text>
+<text x="290.0" y="408" text-anchor="middle" font-size="14" fill="#2F3A46">실행 수 (예산)</text>
+<text x="16" y="182.0" text-anchor="middle" font-size="14" fill="#2F3A46" transform="rotate(-90 16 182.0)">찾은 위험 셀 수</text>
+</svg>

@@ -1,0 +1,120 @@
+{
+  "fixed_red_stop": {
+    "args": [
+      "fixed_state:=RED",
+      "route_config:=fast_straight.yaml",
+      "monitor_red_stop:=true"
+    ],
+    "waited_for": [
+      "red"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.8008290185,
+    "elapsed_wall_s": 20.2,
+    "our_nodes_died": []
+  },
+  "fixed_green_straight_grid": {
+    "args": [
+      "fixed_state:=GREEN",
+      "route_config:=fast_straight.yaml"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.801119003,
+    "elapsed_wall_s": 32.8,
+    "our_nodes_died": []
+  },
+  "straight_track_speed": {
+    "args": [
+      "fixed_state:=GREEN",
+      "route_config:=straight_track.yaml",
+      "spawn_x:=-230.0",
+      "spawn_y:=-101.75"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.80044473,
+    "elapsed_wall_s": 64.7,
+    "our_nodes_died": []
+  },
+  "pedestrian_red_stop": {
+    "args": [
+      "fixed_state:=RED",
+      "pedestrian:=true",
+      "route_config:=fast_straight.yaml",
+      "monitor_red_stop:=true"
+    ],
+    "waited_for": [
+      "red",
+      "pedestrian"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.9203247670000001,
+    "elapsed_wall_s": 20.3,
+    "our_nodes_died": []
+  },
+  "pedestrian_then_green": {
+    "args": [
+      "pedestrian:=true",
+      "route_config:=fast_straight.yaml"
+    ],
+    "waited_for": [
+      "pedestrian",
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.7937622990000001,
+    "elapsed_wall_s": 41.9,
+    "our_nodes_died": []
+  },
+  "camera_red_stop": {
+    "args": [
+      "signal_source:=camera",
+      "fixed_state:=RED",
+      "spawn_x:=-25.0",
+      "monitor_red_stop:=true"
+    ],
+    "waited_for": [
+      "red"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.8021877260000001,
+    "elapsed_wall_s": 24.8,
+    "our_nodes_died": []
+  },
+  "camera_green_right_loop": {
+    "args": [
+      "signal_source:=camera",
+      "fixed_state:=GREEN"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.8004783660000001,
+    "elapsed_wall_s": 187.8,
+    "our_nodes_died": []
+  },
+  "timed_default_right_loop": {
+    "args": [],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.8000950520000001,
+    "elapsed_wall_s": 187.8,
+    "our_nodes_died": []
+  }
+}

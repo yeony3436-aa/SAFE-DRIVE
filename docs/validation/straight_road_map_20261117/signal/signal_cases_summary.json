@@ -1,0 +1,180 @@
+{
+  "timed_right_turn_default": {
+    "args": [],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": false,
+    "median_real_time_factor": 0.7788095270000001,
+    "elapsed_wall_s": 90.5,
+    "our_nodes_died": []
+  },
+  "fixed_red_stop": {
+    "args": [
+      "fixed_state:=RED",
+      "route_config:=fast_straight.yaml",
+      "monitor_red_stop:=true"
+    ],
+    "waited_for": [
+      "red"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.7799277790000001,
+    "elapsed_wall_s": 38.5,
+    "our_nodes_died": []
+  },
+  "fixed_green_right_turn": {
+    "args": [
+      "fixed_state:=GREEN",
+      "route_config:=right_turn.yaml"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.7793588370000001,
+    "elapsed_wall_s": 103.6,
+    "our_nodes_died": []
+  },
+  "fixed_green_left_turn": {
+    "args": [
+      "fixed_state:=GREEN",
+      "route_config:=left_turn.yaml"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": false,
+    "median_real_time_factor": 0.778743728,
+    "elapsed_wall_s": 86.8,
+    "our_nodes_died": []
+  },
+  "fixed_green_straight_grid": {
+    "args": [
+      "fixed_state:=GREEN",
+      "route_config:=fast_straight.yaml"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.7787434200000001,
+    "elapsed_wall_s": 50.8,
+    "our_nodes_died": []
+  },
+  "straight_track_speed": {
+    "args": [
+      "fixed_state:=GREEN",
+      "route_config:=straight_track.yaml",
+      "spawn_x:=-230.0",
+      "spawn_y:=-101.75"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.778665197,
+    "elapsed_wall_s": 64.7,
+    "our_nodes_died": []
+  },
+  "pedestrian_red_stop": {
+    "args": [
+      "fixed_state:=RED",
+      "pedestrian:=true",
+      "route_config:=fast_straight.yaml",
+      "monitor_red_stop:=true"
+    ],
+    "waited_for": [
+      "red",
+      "pedestrian"
+    ],
+    "missing": [],
+    "passed": false,
+    "median_real_time_factor": 0.778585555,
+    "elapsed_wall_s": 42.4,
+    "our_nodes_died": []
+  },
+  "pedestrian_then_green": {
+    "args": [
+      "pedestrian:=true",
+      "route_config:=fast_straight.yaml"
+    ],
+    "waited_for": [
+      "pedestrian",
+      "result"
+    ],
+    "missing": [],
+    "passed": false,
+    "median_real_time_factor": 0.7726787465,
+    "elapsed_wall_s": 64.2,
+    "our_nodes_died": []
+  },
+  "camera_red_stop": {
+    "args": [
+      "signal_source:=camera",
+      "fixed_state:=RED",
+      "spawn_x:=-25.0",
+      "monitor_red_stop:=true"
+    ],
+    "waited_for": [
+      "red"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.780474127,
+    "elapsed_wall_s": 37.9,
+    "our_nodes_died": []
+  },
+  "camera_green_right_turn": {
+    "args": [
+      "signal_source:=camera",
+      "fixed_state:=GREEN",
+      "route_config:=right_turn.yaml"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": false,
+    "median_real_time_factor": 0.779642597,
+    "elapsed_wall_s": 87.6,
+    "our_nodes_died": []
+  },
+  "old_world_fixed_red_stop": {
+    "args": [
+      "world_file:=signal_intersection.world",
+      "fixed_state:=RED",
+      "route_config:=fast_straight.yaml",
+      "monitor_red_stop:=true"
+    ],
+    "waited_for": [
+      "red"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.7084068235000001,
+    "elapsed_wall_s": 32.6,
+    "our_nodes_died": []
+  },
+  "old_world_fixed_green_right_turn": {
+    "args": [
+      "world_file:=signal_intersection.world",
+      "fixed_state:=GREEN",
+      "route_config:=right_turn.yaml"
+    ],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.780020249,
+    "elapsed_wall_s": 86.6,
+    "our_nodes_died": []
+  }
+}

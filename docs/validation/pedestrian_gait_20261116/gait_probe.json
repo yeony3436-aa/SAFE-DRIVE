@@ -1,0 +1,9 @@
+{
+  "state": "COMPLETED",
+  "samples": 188,
+  "frames": 3,
+  "left_leg_angle_range_rad": 0.378924057812755,
+  "right_leg_angle_range_rad": 0.37892405781316946,
+  "max_left_leg_angle_rad": 0.3799984810688934,
+  "max_right_leg_angle_rad": 0.37999848106889456
+}

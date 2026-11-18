@@ -6,6 +6,8 @@
   <xacro:arg name="camera_height" default="240"/>
   <xacro:arg name="lidar_rate_hz" default="10"/>
   <xacro:arg name="lidar_samples" default="360"/>
+  <!-- Gaussian range noise in metres; 0 keeps the noise-free baseline. -->
+  <xacro:arg name="lidar_noise_stddev" default="0.0"/>
   <xacro:property name="drive_mode" value="$(arg drive_mode)"/>
   <xacro:include filename="$(find safe_drive_description)/urdf/ego_vehicle_core.xacro"/>
   <xacro:safe_drive_ego_vehicle drive_mode="$(arg drive_mode)"/>
@@ -75,6 +77,7 @@
           <max_angle>3.14159265359</max_angle>
         </horizontal></scan>
         <range><min>0.2</min><max>30.0</max><resolution>0.01</resolution></range>
+        <noise><type>gaussian</type><mean>0.0</mean><stddev>$(arg lidar_noise_stddev)</stddev></noise>
       </ray>
       <plugin name="safe_drive_lidar" filename="libgazebo_ros_ray_sensor.so">
         <ros>

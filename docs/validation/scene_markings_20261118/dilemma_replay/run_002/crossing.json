@@ -1,0 +1,21 @@
+{
+  "scenario_id": "SIGNAL-CROSSING-0001",
+  "type": "signal_crossing",
+  "crossing_x_m": -5.0,
+  "start_y_m": -4.25,
+  "end_y_m": 5.2,
+  "pedestrian_speed_mps": 1.0,
+  "start_signal": "WALK",
+  "start_vehicle_signal": null,
+  "start_ego_x_m": null,
+  "start_ego_speed_mps": null,
+  "late_trigger_distance_m": 0.0,
+  "late_trigger_min_speed_mps": 0.05,
+  "pedestrian_contact_radius_m": 0.28,
+  "start_sim_time": 14.1,
+  "end_sim_time": 23.6,
+  "completed": true,
+  "contact_terminated": false,
+  "final_y_m": 5.2,
+  "seed": null
+}

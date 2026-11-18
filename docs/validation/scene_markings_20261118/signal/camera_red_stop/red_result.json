@@ -1,0 +1,21 @@
+{
+  "scenario": "fixed_red_stop",
+  "signal_observed": "RED",
+  "start_sim_time": 0.418,
+  "end_sim_time": 19.898,
+  "sample_count": 975,
+  "stop_line_x_m": -9.25,
+  "front_offset_m": 2.1,
+  "required_margin_m": 0.6,
+  "approach_window_m": 3.0,
+  "speed_threshold_mps": 0.15,
+  "settle_seconds": 5.0,
+  "final_center_x_m": -12.66668632899931,
+  "final_front_x_m": -10.56668632899931,
+  "minimum_front_gap_m": 1.2816130368161733,
+  "final_speed_mps": 0.0013138911606112164,
+  "max_speed_mps": 0.9889115363752081,
+  "reason": "stopped_with_margin",
+  "passed": true,
+  "measurement": "odometry x plus configured front offset; fixed red signal ROS topic"
+}

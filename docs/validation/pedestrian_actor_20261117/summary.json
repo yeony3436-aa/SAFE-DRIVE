@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "pedestrian_actor_appearance",
+  "date": "2026-11-17",
+  "git_head": "5369cdb066b8fe3e994fb443c90b29767267487d",
+  "working_tree_note": "uncommitted working-tree changes present",
+  "change": "collision body keeps its 0.28 m cylinder and has no visuals; a collision-free skinned actor (walk_orange.dae from Gazebo walk.dae, orange top) follows it with walking and standing clips",
+  "unsignalized_runs": [
+    {
+      "case": "pedestrian_crossing",
+      "yield_release": "full_crossing",
+      "pedestrian_direction": "northbound",
+      "stop_duration_s": "7.040000000000001",
+      "entry_state": "COMPLETED",
+      "collision": "False",
+      "minimum_actor_center_distance_m": "7.33926799498114",
+      "median_real_time_factor": "0.7930481455",
+      "passed": "True"
+    },
+    {
+      "case": "lane_clear_crossing",
+      "yield_release": "lane_clear",
+      "pedestrian_direction": "northbound",
+      "stop_duration_s": "3.66",
+      "entry_state": "ACTIVE",
+      "collision": "False",
+      "minimum_actor_center_distance_m": "7.34208538374413",
+      "median_real_time_factor": "0.793400495",
+      "passed": "True"
+    },
+    {
+      "case": "approaching_crossing",
+      "yield_release": "lane_clear",
+      "pedestrian_direction": "southbound",
+      "stop_duration_s": "7.32",
+      "entry_state": "COMPLETED",
+      "collision": "False",
+      "minimum_actor_center_distance_m": "7.495516883783309",
+      "median_real_time_factor": "0.7911217165000001",
+      "passed": "True"
+    },
+    {
+      "case": "empty_crossing",
+      "yield_release": "full_crossing",
+      "pedestrian_direction": "northbound",
+      "stop_duration_s": "1.9399999999999995",
+      "entry_state": "NO_PEDESTRIAN",
+      "collision": "False",
+      "minimum_actor_center_distance_m": "",
+      "median_real_time_factor": "0.799738971",
+      "passed": "True"
+    },
+    {
+      "case": "pedestrian_waiting",
+      "yield_release": "full_crossing",
+      "pedestrian_direction": "northbound",
+      "stop_duration_s": "1.8399999999999999",
+      "entry_state": "ARMED",
+      "collision": "False",
+      "minimum_actor_center_distance_m": "2.511948507476353",
+      "median_real_time_factor": "0.79233966",
+      "passed": "True"
+    }
+  ],
+  "camera_pedestrian_confirmed_cases": [
+    "pedestrian_crossing",
+    "lane_clear_crossing",
+    "approaching_crossing"
+  ],
+  "connected_red_crossing": {
+    "all_passed": true
+  },
+  "gui_images": [
+    "gui_crossing.png",
+    "gui_pedestrian_closeup.png",
+    "camera_sequence.png"
+  ],
+  "notes": [
+    "GUI and camera frames were captured from a separate GUI run in the scratchpad and copied here.",
+    "No simulation processes remained after the runs."
+  ]
+}

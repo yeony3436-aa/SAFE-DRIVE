@@ -29,3 +29,16 @@ def low_speed_command(desired: float, measured: float, gain: float,
     if not feedback_enabled or desired >= 0.8:
         return desired
     return max(0.0, min(1.2, desired + gain * (desired - measured)))
+
+
+def contact_brake_command(measured: float, brake_command: float, gain: float) -> float:
+    """Return a firm braking speed target, then hold at rest without reversing.
+
+    The Ackermann velocity PID only drags the car on a zero target, so a
+    negative target brakes hard while the car is still rolling forward.
+    """
+    if brake_command >= 0.0:
+        raise ValueError('contact brake command must be negative')
+    if measured > 0.3:
+        return brake_command
+    return low_speed_command(0.0, measured, gain, True)

@@ -1,0 +1,90 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/workspace/SAFE_DRIVE/docs/validation/unsignalized_stop_check_20261107/empty_crossing/ros_logs/2026-11-07-19-41-35-298448-suyeon-IdeaPad-5-Pro-14ACN6-41798
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [41800]
+[INFO] [robot_state_publisher-2]: process started with pid [41802]
+[INFO] [spawn_entity.py-3]: process started with pid [41804]
+[INFO] [waypoint_follower-4]: process started with pid [41806]
+[INFO] [unsignalized_yield-5]: process started with pid [41808]
+[INFO] [unsignalized_yield_monitor-6]: process started with pid [41810]
+[INFO] [route_monitor-7]: process started with pid [41812]
+[robot_state_publisher-2] [INFO] [1794048096.069401084] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1794048096.069532280] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794048096.069540184] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1794048096.069544883] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1794048096.069549321] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1794048096.069553209] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794048096.069557336] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1794048096.069561494] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794048096.069565642] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1794048096.069569599] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1794048096.069573677] [robot_state_publisher]: got segment rear_right_wheel
+[waypoint_follower-4] [INFO] [1794048096.574340611] [waypoint_follower]: Loaded 30 waypoints; target_speed=1.20 m/s
+[spawn_entity.py-3] [INFO] [1794048096.933073007] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794048096.933408354] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794048096.935249363] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794048096.946409025] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794048096.946744622] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1794048097.446867479] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1794048097.447485183] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794048097.450562553] [spawn_entity]: Calling service /spawn_entity
+[waypoint_follower-4] [INFO] [1794048097.552908217] [waypoint_follower]: Waiting for ego odometry
+[unsignalized_yield-5] [INFO] [1794048097.567326618] [unsignalized_yield]: Crossing observation NO_PEDESTRIAN
+[gzserver-1] [INFO] [1794048097.664781083] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1794048098.372815956] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1794048098.379797130] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1794048098.494236652] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1794048098.495284811] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1794048098.496824477] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1794048098.497367382] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1794048098.499290686] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 41804]
+[waypoint_follower-4] [INFO] [1794048098.559290055] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=CLEAR
+[waypoint_follower-4] [INFO] [1794048098.559841145] [waypoint_follower]: Following waypoint 1
+[waypoint_follower-4] [INFO] [1794048100.963073657] [waypoint_follower]: Following waypoint 2
+[waypoint_follower-4] [INFO] [1794048103.064350962] [waypoint_follower]: Following waypoint 3
+[waypoint_follower-4] [INFO] [1794048105.166549257] [waypoint_follower]: Following waypoint 4
+[waypoint_follower-4] [INFO] [1794048107.168451549] [waypoint_follower]: Following waypoint 5
+[waypoint_follower-4] [INFO] [1794048110.271801720] [waypoint_follower]: Unsignalized crossing HOLDING; pedestrian=CLEAR
+[waypoint_follower-4] [INFO] [1794048111.772526785] [waypoint_follower]: Unsignalized crossing RELEASED; pedestrian=CLEAR
+[waypoint_follower-4] [INFO] [1794048112.774051527] [waypoint_follower]: Following waypoint 6
+[unsignalized_yield_monitor-6] [INFO] [1794048113.991897989] [unsignalized_yield_monitor]: Yield result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/unsignalized_stop_check_20261107/empty_crossing/yield.json; passed=True
+[waypoint_follower-4] [INFO] [1794048114.075030203] [waypoint_follower]: Unsignalized crossing ENTERED; pedestrian=CLEAR
+[waypoint_follower-4] [INFO] [1794048115.775978938] [waypoint_follower]: Following waypoint 7
+[waypoint_follower-4] [INFO] [1794048117.978122854] [waypoint_follower]: Following waypoint 8
+[waypoint_follower-4] [INFO] [1794048120.180853776] [waypoint_follower]: Following waypoint 9
+[waypoint_follower-4] [INFO] [1794048122.282148794] [waypoint_follower]: Following waypoint 10
+[waypoint_follower-4] [INFO] [1794048123.082605047] [waypoint_follower]: Following waypoint 11
+[waypoint_follower-4] [INFO] [1794048123.883780444] [waypoint_follower]: Following waypoint 12
+[waypoint_follower-4] [INFO] [1794048124.684449786] [waypoint_follower]: Following waypoint 13
+[waypoint_follower-4] [INFO] [1794048125.585379073] [waypoint_follower]: Following waypoint 14
+[waypoint_follower-4] [INFO] [1794048126.386010172] [waypoint_follower]: Following waypoint 15
+[waypoint_follower-4] [INFO] [1794048127.187562257] [waypoint_follower]: Following waypoint 16
+[waypoint_follower-4] [INFO] [1794048127.987521278] [waypoint_follower]: Following waypoint 17
+[waypoint_follower-4] [INFO] [1794048128.888506479] [waypoint_follower]: Following waypoint 18
+[waypoint_follower-4] [INFO] [1794048129.689155698] [waypoint_follower]: Following waypoint 19
+[waypoint_follower-4] [INFO] [1794048132.191814831] [waypoint_follower]: Following waypoint 20
+[waypoint_follower-4] [INFO] [1794048134.494050579] [waypoint_follower]: Following waypoint 21
+[waypoint_follower-4] [INFO] [1794048136.795724836] [waypoint_follower]: Following waypoint 22
+[waypoint_follower-4] [INFO] [1794048138.997938434] [waypoint_follower]: Following waypoint 23
+[waypoint_follower-4] [INFO] [1794048141.500068152] [waypoint_follower]: Following waypoint 24
+[waypoint_follower-4] [INFO] [1794048144.002553793] [waypoint_follower]: Following waypoint 25
+[waypoint_follower-4] [INFO] [1794048146.505065442] [waypoint_follower]: Following waypoint 26
+[waypoint_follower-4] [INFO] [1794048149.107068283] [waypoint_follower]: Following waypoint 27
+[waypoint_follower-4] [INFO] [1794048151.609894868] [waypoint_follower]: Following waypoint 28
+[waypoint_follower-4] [INFO] [1794048154.111708020] [waypoint_follower]: Following waypoint 29
+[waypoint_follower-4] [INFO] [1794048156.714250544] [waypoint_follower]: Following waypoint 30
+[waypoint_follower-4] [INFO] [1794048159.316740315] [waypoint_follower]: Final waypoint reached at x=34.24, y=-34.37; vehicle stopped
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [route_monitor-7]: sending signal 'SIGINT' to process[route_monitor-7]
+[INFO] [unsignalized_yield_monitor-6]: sending signal 'SIGINT' to process[unsignalized_yield_monitor-6]
+[INFO] [unsignalized_yield-5]: sending signal 'SIGINT' to process[unsignalized_yield-5]
+[INFO] [waypoint_follower-4]: sending signal 'SIGINT' to process[waypoint_follower-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[ERROR] [unsignalized_yield-5]: process has died [pid 41808, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_scenario/lib/safe_drive_scenario/unsignalized_yield --ros-args -r __node:=unsignalized_yield --params-file /tmp/launch_params_mt9oy1gb'].
+[ERROR] [waypoint_follower-4]: process has died [pid 41806, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/lib/safe_drive_control/waypoint_follower --ros-args -r __node:=waypoint_follower --params-file /home/suyeon/workspace/SAFE_DRIVE/docs/validation/unsignalized_stop_check_20261107/empty_crossing/route.yaml'].
+[robot_state_publisher-2] [INFO] [1794048168.876219867] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [unsignalized_yield_monitor-6]: process has died [pid 41810, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/unsignalized_yield_monitor --ros-args -r __node:=unsignalized_yield_monitor --params-file /tmp/launch_params_s7voeg0b'].
+[ERROR] [route_monitor-7]: process has died [pid 41812, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/route_monitor --ros-args -r __node:=route_monitor --params-file /tmp/launch_params_f0fipm6d'].
+[ERROR] [robot_state_publisher-2]: process has died [pid 41802, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --params-file /tmp/launch_params_94fq5wre'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 41800]

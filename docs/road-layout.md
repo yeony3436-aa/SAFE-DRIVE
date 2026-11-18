@@ -1,17 +1,19 @@
 # Extended intersection road layout
 
 This is a focused visual simulation scene, not a certified road design. Coordinates
-are in meters. The ego drives east (`+x`) in the south lane (`y=-1.75`); the
+are in meters. The table describes `signal_intersection.world`, which is now
+the generator source; since 2026-11-17 launches open `connected_road.world`
+by default (see [Connected road grid](#connected-road-grid)). The ego drives east (`+x`) in the south lane (`y=-1.75`); the
 configured pedestrian crosses north (`+y`) at `x=-5`.
 
 | Marking or fixture | Geometry in the simulation |
 | --- | --- |
-| East-west road | `x=-240..150`, `y=-4..4`; ego spawn defaults to `x=-210` |
+| East-west road | `x=-240..150`, `y=-4..4`; use `spawn_x:=-210` with this world |
 | North-south arms | `x=-2..6`, from `y=4..22` and `y=-42..-4` |
 | West crosswalk | Eight white bars, each 3.6 m along `x` and 0.5 m along `y`; bar centers at `x=-5`, `y=-3.45..3.55` |
 | Eastbound stop line | `x=-9.25`, 0.30 m along `x`, 3.30 m across the lane |
-| Westbound stop line in intersection world | `x=8.4`, before the east edge of the central square |
-| Vehicle signal | Three circular aspects in a horizontal roadside housing facing the eastbound approach |
+| Westbound stop line | `x=8.4`, across the north lane before the central square; present in both intersection and connected worlds |
+| Vehicle signals | Two three-aspect housings facing the eastbound and westbound approaches; eastbound fixture at `x=-2 m` beyond the painted crossing so the forward camera retains sight of it at the stop line; both display the same ROS vehicle phase |
 | Pedestrian signal | Two square aspects in a vertical curbside housing at the south crossing entry |
 
 The nearest west crosswalk edge is `x=-6.8`. The eastbound stop-line edge is
@@ -20,6 +22,9 @@ uses a configured 1.30 m front-bumper target margin; validation requires at
 least 0.60 m of measured clearance. The crossing
 bars are parallel to vehicle travel and repeat across the walking direction;
 the prior bars were rotated 90 degrees. Paint has no collision geometry.
+The westbound signal face is visible from the opposite lane and shares the
+eastbound RED/GREEN/YELLOW phase. No westbound vehicle stop decision or
+stop-line compliance result is implemented.
 
 The geometry follows the visual pattern in the [Korean Road Traffic Act
 Enforcement Rule, Annex 6](https://www.law.go.kr/flDownload.do?flNm=%5B%EB%B3%84%ED%91%9C+6%5D+%EC%95%88%EC%A0%84%ED%91%9C%EC%A7%80%EC%9D%98+%EC%A2%85%EB%A5%98%2C+%EB%A7%8C%EB%93%9C%EB%8A%94+%EB%B0%A9%EC%8B%9D+%EB%B0%8F+%EC%84%A4%EC%B9%98%E3%86%8D%EA%B4%80%EB%A6%AC%EA%B8%B0%EC%A4%80%28%EC%A0%9C8%EC%A1%B0%EC%A0%9C2%ED%95%AD+%EB%B0%8F+%EC%A0%9C11%EC%A1%B0%EC%A0%9C1%ED%98%B8+%EA%B4%80%EB%A0%A8%29&flSeq=95408325)
@@ -61,10 +66,27 @@ The bend is a test course, not yet joined to the signalized intersection.
 
 ## Connected road grid
 
-`connected_road.world` is generated from the validated signal world by
+`connected_road.world` is generated from the signal world by
 `safe_drive_sim/scripts/generate_connected_road.py`. It retains the central
-crosswalk, stop line, vehicle and pedestrian lamps, and their ROS-controlled
-positions. The original world and its longer test routes remain separate.
+crosswalk, both directional stop lines, the two vehicle signal faces, and
+the pedestrian signal with ROS-controlled lamp positions. The original world
+and its 390 m road remain available as `world_file:=signal_intersection.world`.
+
+Its GUI camera follows the ego as a chase view (see Town dressing below). The
+camera affects only the Gazebo GUI, not the vehicle's simulated sensors.
+
+### Straight road area (implemented 2026-11-17)
+
+The map has two areas. Besides the grid, a separate straight road runs along
+`y=-100 m` from `x=-240` to `150 m` (390 m, 8 m wide, eastbound lane centre
+`y=-101.75 m`). The central north-south road continues south from the grid's
+south boundary road (`y=-56 m`) to join it at a T-junction at `x=2 m`, so
+the junction at `(2, -56)` is now a four-way crossing. The straight road keeps
+the long approach of the old signal world for high-speed runs
+(`straight_track.yaml`, launch with `spawn_x:=-230 spawn_y:=-101.75`) without
+lengthening roads inside the grid. It has no signal. The markings JSON gains
+a `straight` road and extends the `central` road's first interval to
+`y=-96 m`.
 
 The new world has three east-west road centerlines at `y=-56, 0, 56 m` and
 three north-south centerlines at `x=-36, 2, 36 m`. Each road is 8 m wide and
@@ -94,6 +116,19 @@ single eastbound stop-line rule, so it does not govern the other eight
 junctions. This is a connected map and a set of configured routes, not yet a
 general intersection-aware planner.
 
+`connected_grand_tour.yaml` combines the central left, straight, and right
+movements and adds a loop through the southeast junction. It begins and ends
+at `(-30,-1.75) m` and passes within 9 m of every junction center in one
+continuous Gazebo mission. The route monitor waits for the last waypoint
+before accepting a return to the start, because the tour also passes the
+start between its constituent loops. One fixed-GREEN headless run passed with
+0.148 m goal distance and zero measured painted-line overlaps. Its validation
+status and any failed
+intermediate runs are recorded in [results](validation/results.md). The
+`grand_tour` case holds the central signal green; `grand_tour_signal` is a
+separate cycling-signal case and needs its own run before any combined
+signal-compliance claim.
+
 Headless Gazebo validation on 2026-11-03 reached the start again on all three
 routes. Left and straight passed the configured chassis-corner corridor check.
 The original right route reached its start but exceeded the `1.75 m` corridor
@@ -109,6 +144,21 @@ those straight intervals. Junction gaps without paint are excluded. The first
 four-case run found right-turn edge-line overlap even though its route corridor
 passed, so the two measurements must be interpreted separately.
 
+Since 2026-11-16 the generator also paints the outer edge line of each
+boundary road (`y=±59.75 m`, `x=±39.75 m`) continuously through the T-junctions
+where no road joins on that side. These continuous outer lines are visual
+additions outside the intervals written to the markings JSON, so the
+painted-line checker still covers only the original straight intervals.
+The 1.8 m visual sidewalks now follow every road edge, turn around junction
+corners, and continue past the closed side of T-junctions; the old south-arm
+pavement and grass from the source world are removed to avoid overlapping
+surfaces. Asphalt, concrete, and grass textures repeat at fixed real-world
+sizes (4, 1.8, and 3 m) through generated materials in
+`safe_drive_connected_tiles.material`. The grass field extends to ±500 m in
+100 m tiles, and source-world fog from 150 to 400 m hides its edge. Flat
+ground visuals do not cast shadows. None of these surfaces has collision
+geometry.
+
 The east-side junction has a separate unsignalized pedestrian crossing at
 `x=27 m` and an eastbound yield line at `x=22.75 m`. Eight crossing bars span
 the 8 m east-west road; the nearest bar edge and yield-line edge are 2.30 m
@@ -116,3 +166,49 @@ apart. The eastbound vehicle turns right into the southbound lane centered at
 `x=34.25 m`. There is no vehicle signal at this junction. The painted marks
 have no collision geometry; the road surface does. The pedestrian starts at
 `(27,-4.25) m` and crosses to `y=5.2 m`.
+
+### Town dressing (implemented 2026-11-17)
+
+`connected_road.world` contains a visual-only `town_dressing` model that
+`scripts/city_dressing.py` builds deterministically (fixed seed) when
+`generate_connected_road.py` runs. It contains:
+- buildings with generated window facades along the street sides of every
+  block and facing the boundary roads from outside, and a taller skyline
+  beyond them that fades into the fog;
+- street trees in the grass strip 6.9 m from road centres, hedges in front of
+  buildings, and street lamps;
+- tree clumps between the grid and the skyline.
+
+None of it has collision geometry. Vehicle dynamics, contact checks and the
+planar LiDAR (which only returns collision geometry) are unchanged. The camera
+does see it. Foliage keeps green below 1.35 × red so it cannot satisfy the
+camera's green-lamp rule. Building walls are low-saturation. Zones around the
+central signal, the outer crossing and its sidewalk approaches, and the
+existing roadside objects stay empty. The GUI camera is a chase view 10 m
+behind and 2.8 m above the ego that turns with it (`inherit_yaw`). The earlier
+fixed world-axis offset would have passed through roadside trees and
+buildings. `signal_intersection.world` and `minimal_road.world` are not
+dressed.
+
+### Curve and integrated course (implemented 2026-11-17)
+
+A left-hand curve (centre `(76, -60) m`, centreline radius 40 m, 8 m wide)
+continues the grid's east road south from `y=-60 m` and merges tangentially
+into the straight road at `x=76 m`. It is built from 24 rotated box segments
+(collision and asphalt) with paint that stops where it overlaps the straight
+road; the straight road's centreline and north edge line leave a gap at
+`x=50..77 m`. The markings JSON does not describe the curve, so the painted
+lane checker treats it as unpainted.
+
+`full_course.launch.py` drives `connected_full_course.yaml` from
+`(-230, -101.75)`: high-speed straight (about 8 m/s measured), left turn onto
+the link, left turn onto the south road, right turns at the south-west and
+north-west corners, the central signal (red stop and green departure with a
+17 s red phase), the outer crossing's mandatory stop, a right turn onto the
+east road, the curve, and a stop on the straight road at `x=110 m`. Speed caps
+by area (`speed_limit_zones`) keep grid streets at their validated 2 m/s and
+the signal approach and two tight turns at 1.2 m/s. A red stop approached at
+1.65 m/s rolled back 0.45 m, after which the simulated steering did not follow
+commands for about 30 s; the 1.2 m/s cap avoided it in the next runs, but the
+underlying plant behaviour was not diagnosed.
+

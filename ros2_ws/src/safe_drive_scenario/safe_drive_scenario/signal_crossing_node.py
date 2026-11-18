@@ -18,6 +18,7 @@ from std_srvs.srv import Empty
 
 from safe_drive_scenario.signal_crossing import SignalCrossing
 from safe_drive_scenario.sudden_pedestrian import ScenarioState
+from safe_drive_scenario.node_runner import init_ros, spin_until_stopped
 
 
 class SignalCrossingNode(Node):
@@ -294,12 +295,10 @@ class SignalCrossingNode(Node):
 
 
 def main(args: Optional[list[str]] = None) -> None:
-    rclpy.init(args=args)
+    init_ros(args)
     node = SignalCrossingNode()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_stopped(node)
     finally:
         node.destroy_node()
         if rclpy.ok():

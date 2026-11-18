@@ -10,7 +10,7 @@ waypoint_follower:
     max_angular_speed: 2.5
     max_linear_deceleration: 0.4
     straight_tracking_enabled: true
-    straight_end_x: 120.0
+    straight_end_x: 20.0
     straight_lateral_gain: 0.06
     straight_heading_gain: 0.7
     control_rate_hz: 20.0
@@ -19,6 +19,10 @@ waypoint_follower:
     wheelbase: 2.5
     max_steer: 0.65
 
-    # Long eastbound road from the intersection spawn at x=-210 m.
-    waypoint_x: [-200.0, -130.0, -60.0, -10.0, 30.0, 130.0]
-    waypoint_y: [-1.75, -1.75, -1.75, -1.75, -1.75, -1.75]
+    # Eastbound through the central signal of the connected grid. Since
+    # 2026-11-17 the route ends at x=30 m before the east boundary road; the
+    # old x=130 m end and x=-200 m start belonged to the 390 m road of
+    # signal_intersection.world. Waypoints behind the spawn point are skipped.
+    # High-speed runs use straight_track.yaml.
+    waypoint_x: [-200.0, -130.0, -60.0, -10.0, 30.0]
+    waypoint_y: [-1.75, -1.75, -1.75, -1.75, -1.75]

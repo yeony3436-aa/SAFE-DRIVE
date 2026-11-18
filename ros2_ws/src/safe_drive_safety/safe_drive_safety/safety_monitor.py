@@ -1,6 +1,7 @@
 """ROS 2 adapter for Gazebo ground-truth safety measurements."""
 
 import json
+import math
 from pathlib import Path
 from typing import Optional
 
@@ -13,6 +14,7 @@ from std_msgs.msg import Float64, String
 import yaml
 
 from safe_drive_safety.metrics import ActorMotion, pedestrian_contact, SafetyMetrics
+from safe_drive_safety.node_runner import init_ros, spin_until_stopped
 
 
 class SafetyMonitor(Node):
@@ -23,6 +25,8 @@ class SafetyMonitor(Node):
         self.declare_parameter('safety_config', '')
         self.declare_parameter('output_file', '')
         self.declare_parameter('vehicle_front_offset', 2.1)
+        self.declare_parameter('vehicle_rear_offset', 2.1)
+        self.declare_parameter('crossing_half_length', 1.8)
         output_file = str(self.get_parameter('output_file').value)
         self._output_file = Path(output_file) if output_file else None
         self._result_saved = False
@@ -39,11 +43,21 @@ class SafetyMonitor(Node):
         self._scenario_id: Optional[str] = None
         self._crossing_x: Optional[float] = None
         self._front_offset = float(self.get_parameter('vehicle_front_offset').value)
+        self._rear_offset = float(self.get_parameter('vehicle_rear_offset').value)
+        self._crossing_half_length = float(
+            self.get_parameter('crossing_half_length').value)
+        self._ego_x_at_crossing_start: Optional[float] = None
+        self._rear_clearance_at_crossing_start: Optional[float] = None
         self._minimum_front_gap_during_crossing: Optional[float] = None
         self._last_active_ego_speed: Optional[float] = None
         self._state = 'WAITING_FOR_EGO'
         self._finalized = False
         self._previous_command: Optional[tuple[float, float]] = None
+        # Raw context for the first ego-pedestrian contact: ego planar speed
+        # from Gazebo model states. Distinguishes a moving impact from a
+        # non-reactive pedestrian walking into a stopped ego.
+        self._latest_ego_speed: Optional[float] = None
+        self._ego_speed_at_first_contact: Optional[float] = None
         self._ttc_publisher = self.create_publisher(
             Float64, '/safe_drive/safety/ttc', 10
         )
@@ -85,6 +99,9 @@ class SafetyMonitor(Node):
         self._publish_result()
 
     def _on_models(self, message: ModelStates) -> None:
+        if 'safe_drive_ego' in message.name:
+            velocity = message.twist[message.name.index('safe_drive_ego')].linear
+            self._latest_ego_speed = math.hypot(velocity.x, velocity.y)
         if self._finalized or self._state not in ('ARMED', 'ACTIVE'):
             return
         try:
@@ -101,6 +118,12 @@ class SafetyMonitor(Node):
         _, ttc = self._metrics.observe(motion(ego_index), motion(pedestrian_index))
         if self._state == 'ACTIVE':
             ego = message.pose[ego_index].position
+            if self._ego_x_at_crossing_start is None:
+                self._ego_x_at_crossing_start = ego.x
+                if self._crossing_x is not None:
+                    self._rear_clearance_at_crossing_start = (
+                        ego.x - self._rear_offset
+                        - self._crossing_x - self._crossing_half_length)
             self._last_active_ego_speed = message.twist[ego_index].linear.x
             if self._crossing_x is not None:
                 gap = self._crossing_x - self._front_offset - ego.x
@@ -114,6 +137,12 @@ class SafetyMonitor(Node):
 
     def _on_contacts(self, message: ContactsState) -> None:
         if not self._finalized and pedestrian_contact(message.states):
+            if not self._metrics.collision:
+                self._ego_speed_at_first_contact = self._latest_ego_speed
+                self.get_logger().warning(
+                    'First pedestrian contact; ego speed '
+                    + ('unknown' if self._latest_ego_speed is None
+                       else f'{self._latest_ego_speed:.2f} m/s'))
             self._metrics.collision = True
             self._publish_result()
 
@@ -141,10 +170,14 @@ class SafetyMonitor(Node):
             'min_ttc': self._metrics.min_ttc,
             'collision': self._metrics.collision,
             'emergency_braking': self._metrics.emergency_braking,
+            'ego_speed_at_first_contact_mps': self._ego_speed_at_first_contact,
             'scenario_completed': self._state == 'COMPLETED',
             'minimum_front_gap_during_crossing_m':
                 self._minimum_front_gap_during_crossing,
             'ego_speed_at_crossing_end_mps': self._last_active_ego_speed,
+            'ego_x_at_crossing_start_m': self._ego_x_at_crossing_start,
+            'rear_clearance_at_crossing_start_m':
+                self._rear_clearance_at_crossing_start,
         }, sort_keys=True)
         self._result_publisher.publish(message)
         if self._finalized and self._output_file is not None and not self._result_saved:
@@ -157,12 +190,10 @@ class SafetyMonitor(Node):
 
 
 def main(args: Optional[list[str]] = None) -> None:
-    rclpy.init(args=args)
+    init_ros(args)
     node = SafetyMonitor()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_stopped(node)
     finally:
         node.destroy_node()
         if rclpy.ok():

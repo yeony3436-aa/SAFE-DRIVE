@@ -1,0 +1,32 @@
+scenario:
+  id: UNSIGNALIZED-OCCLUDED-0001
+  type: sudden_pedestrian
+  seed: 42
+  parameters:
+    ego_speed: 1.2
+    pedestrian_speed: 1.0
+    # Ego starts at x=10; the crossing is painted at x=27.
+    pedestrian_spawn_distance: 17.0
+    # Start the sidewalk walk when ego reaches approximately x=13. The
+    # pedestrian reaches the curb about 4 s later, before ego's mandatory stop
+    # near x=19.5 ends, and crosses without waiting for the vehicle.
+    trigger_distance: 14.0
+  environment:
+    # Start on the north sidewalk and walk south through the eastbound ego lane.
+    pedestrian_start_y: 5.2
+    pedestrian_end_y: -5.2
+    # Walk west along the north sidewalk toward the ego, then turn south.
+    sidewalk_approach_offset: 4.0
+    # A van stopped in the westbound lane just before the crossing hides the
+    # pedestrian from the eastbound ego while the pedestrian crosses that lane.
+    # Its body ends at the crosswalk edge (x=25.2 m), 0.9 m before the 1.8 m
+    # crossing corridor the sensor watches.
+    occluder:
+      offset_x: -4.2
+      center_y: 1.75
+      length: 4.8
+      width: 2.0
+      height: 2.3
+    update_rate_hz: 20.0
+  termination:
+    timeout: 35.0

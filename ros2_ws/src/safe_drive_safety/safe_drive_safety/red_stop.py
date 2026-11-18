@@ -17,19 +17,30 @@ class RedStopObservation:
         self.settle_start: float | None = None
         self.max_front_x = float('-inf')
         self.samples = 0
+        self.seen_before_line = False
         self.max_speed = 0.0
 
     def observe(self, stamp: float, x: float, speed: float, signal: str | None) -> dict | None:
         """Return a result at violation or after a stable stop near the line."""
         if signal != 'RED':
+            # Each red phase must see the car before the line again; a car
+            # that stopped at an earlier red and entered on green is not
+            # violating when the next red starts behind it.
+            self.seen_before_line = False
             return None
         if self.first_stamp is None:
             self.first_stamp = stamp
         self.samples += 1
         self.max_speed = max(self.max_speed, abs(speed))
         front_x = x + self.front_offset
-        self.max_front_x = max(self.max_front_x, front_x)
         gap = self.stop_line_x - front_x
+        if gap >= 0.0:
+            self.seen_before_line = True
+        elif not self.seen_before_line:
+            # Already past the line when red began: it entered on green or
+            # yellow, which is not a red-light violation (cyclic signals).
+            return None
+        self.max_front_x = max(self.max_front_x, front_x)
         if gap < 0.0:
             return self._result(stamp, x, speed, 'stop_line_crossed')
         if front_x < self.stop_line_x - self.approach_window or abs(speed) >= self.speed_threshold:

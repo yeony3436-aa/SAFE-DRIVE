@@ -1,0 +1,43 @@
+1794048003.7588000 [INFO] [launch]: All log files can be found below /home/suyeon/workspace/SAFE_DRIVE/docs/validation/unsignalized_stop_check_20261107/pedestrian_crossing/ros_logs/2026-11-07-19-40-03-757503-suyeon-IdeaPad-5-Pro-14ACN6-40001
+1794048003.7589679 [INFO] [launch]: Default logging verbosity is set to INFO
+1794048004.5509613 [INFO] [gzserver-1]: process started with pid [40019]
+1794048004.5512309 [INFO] [robot_state_publisher-2]: process started with pid [40021]
+1794048004.5513380 [INFO] [spawn_entity.py-3]: process started with pid [40023]
+1794048004.5514278 [INFO] [scenario_manager-4]: process started with pid [40025]
+1794048004.5515189 [INFO] [safety_monitor-5]: process started with pid [40027]
+1794048004.5516198 [INFO] [waypoint_follower-6]: process started with pid [40029]
+1794048004.5517070 [INFO] [unsignalized_yield-7]: process started with pid [40031]
+1794048004.5517886 [INFO] [unsignalized_yield_monitor-8]: process started with pid [40033]
+1794048004.5518672 [INFO] [route_monitor-9]: process started with pid [40035]
+1794048005.7309530 [gzserver-1] [INFO] [1794048005.730586693] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+1794048005.7313118 [gzserver-1] [INFO] [1794048005.731179191] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+1794048005.9481981 [gzserver-1] [INFO] [1794048005.947894091] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+1794048006.6583812 [gzserver-1] [INFO] [1794048006.658038685] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+1794048006.7812190 [gzserver-1] [WARN] [1794048006.780885968] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+1794048006.7820342 [gzserver-1] [INFO] [1794048006.781887931] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+1794048006.7837844 [gzserver-1] [INFO] [1794048006.783635817] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+1794048006.7843020 [gzserver-1] [INFO] [1794048006.784184743] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+1794048006.7862303 [gzserver-1] [INFO] [1794048006.786081768] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+1794048006.8083534 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 40023]
+1794048083.0083392 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1794048083.0133822 [INFO] [route_monitor-9]: sending signal 'SIGINT' to process[route_monitor-9]
+1794048083.0147278 [INFO] [unsignalized_yield_monitor-8]: sending signal 'SIGINT' to process[unsignalized_yield_monitor-8]
+1794048083.0157804 [INFO] [unsignalized_yield-7]: sending signal 'SIGINT' to process[unsignalized_yield-7]
+1794048083.0167668 [INFO] [waypoint_follower-6]: sending signal 'SIGINT' to process[waypoint_follower-6]
+1794048083.0177536 [INFO] [safety_monitor-5]: sending signal 'SIGINT' to process[safety_monitor-5]
+1794048083.0186100 [INFO] [scenario_manager-4]: sending signal 'SIGINT' to process[scenario_manager-4]
+1794048083.0196519 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1794048083.0204301 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1794048083.0232520 [ERROR] [robot_state_publisher-2]: process has died [pid 40021, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --params-file /tmp/launch_params_9_m3l0oe'].
+1794048083.0994253 [ERROR] [waypoint_follower-6]: process has died [pid 40029, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/lib/safe_drive_control/waypoint_follower --ros-args -r __node:=waypoint_follower --params-file /home/suyeon/workspace/SAFE_DRIVE/docs/validation/unsignalized_stop_check_20261107/pedestrian_crossing/route.yaml'].
+1794048083.1002421 [ERROR] [unsignalized_yield-7]: process has died [pid 40031, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_scenario/lib/safe_drive_scenario/unsignalized_yield --ros-args -r __node:=unsignalized_yield --params-file /tmp/launch_params_nf7m3ivx'].
+1794048083.1048083 [ERROR] [route_monitor-9]: process has died [pid 40035, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/route_monitor --ros-args -r __node:=route_monitor --params-file /tmp/launch_params_6ci_73zn'].
+1794048083.1081266 [ERROR] [unsignalized_yield_monitor-8]: process has died [pid 40033, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/unsignalized_yield_monitor --ros-args -r __node:=unsignalized_yield_monitor --params-file /tmp/launch_params_dh0xnuvc'].
+1794048083.1088114 [ERROR] [safety_monitor-5]: process has died [pid 40027, exit code -2, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/safety_monitor --ros-args -r __node:=safety_monitor --params-file /tmp/launch_params_earw_5f_'].
+1794048083.2201045 [INFO] [scenario_manager-4]: process has finished cleanly [pid 40025]
+1794048088.0182686 [ERROR] [gzserver-1]: process[gzserver-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1794048088.0198739 [INFO] [gzserver-1]: sending signal 'SIGTERM' to process[gzserver-1]
+1794048088.0202749 [gzserver-1] [INFO] [1794048088.020113512] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1794048094.9776897 [ERROR] [gzserver-1]: process[gzserver-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1794048094.9784837 [INFO] [gzserver-1]: sending signal 'SIGKILL' to process[gzserver-1]
+1794048095.0082734 [ERROR] [gzserver-1]: process has died [pid 40019, exit code -9, cmd 'gzserver /home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_sim/share/safe_drive_sim/worlds/connected_road.world -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so'].

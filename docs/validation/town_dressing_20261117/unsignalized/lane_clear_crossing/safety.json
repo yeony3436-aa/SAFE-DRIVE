@@ -1,0 +1,14 @@
+{
+  "collision": false,
+  "ego_speed_at_crossing_end_mps": 0.9802574020890422,
+  "ego_x_at_crossing_start_m": 16.92597842666965,
+  "emergency_braking": true,
+  "min_distance": 7.43371373181413,
+  "min_ttc": 9.34040063135222,
+  "minimum_front_gap_during_crossing_m": 3.0272112856936424,
+  "rear_clearance_at_crossing_start_m": -13.97400525841143,
+  "scenario_completed": true,
+  "scenario_id": "UNSIGNALIZED-LANE_CLEAR_CROSSING",
+  "state": "COMPLETED",
+  "end_sim_time": 17.7
+}

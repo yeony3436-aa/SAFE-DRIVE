@@ -11,6 +11,7 @@ import rclpy
 from rclpy.node import Node
 
 from safe_drive_safety.connected_lane_geometry import check_lane_lines
+from safe_drive_safety.node_runner import init_ros, spin_until_stopped
 
 
 class ConnectedLaneMonitor(Node):
@@ -111,12 +112,10 @@ class ConnectedLaneMonitor(Node):
 
 
 def main(args: Optional[list[str]] = None) -> None:
-    rclpy.init(args=args)
+    init_ros(args)
     node = ConnectedLaneMonitor()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_stopped(node)
     finally:
         node.save()
         node.destroy_node()

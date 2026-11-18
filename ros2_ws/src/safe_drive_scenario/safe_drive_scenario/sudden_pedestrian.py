@@ -2,10 +2,13 @@
 
 from dataclasses import dataclass
 from enum import Enum
+import math
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+from safe_drive_scenario.occluder import OccluderConfig, occluder_from_mapping
 
 
 class ScenarioState(str, Enum):
@@ -32,6 +35,18 @@ class SuddenPedestrianConfig:
     pedestrian_start_y: float
     pedestrian_end_y: float
     update_rate_hz: float
+    trigger_mode: str = 'approach'
+    vehicle_clearance_distance: float = 4.4
+    # Signed x offset of the sidewalk point where the pedestrian starts,
+    # relative to the crossing. Zero keeps the original curb start.
+    sidewalk_approach_offset: float = 0.0
+    # Optional stopped vehicle that hides the pedestrian from the ego sensors.
+    occluder: OccluderConfig | None = None
+
+    @property
+    def direction(self) -> int:
+        """Return +1 for a pedestrian walking toward +y, otherwise -1."""
+        return 1 if self.pedestrian_end_y > self.pedestrian_start_y else -1
 
 
 def _mapping(value: Any, name: str) -> dict[str, Any]:
@@ -64,6 +79,12 @@ def load_sudden_pedestrian_config(path: str | Path) -> SuddenPedestrianConfig:
         pedestrian_start_y=float(environment['pedestrian_start_y']),
         pedestrian_end_y=float(environment['pedestrian_end_y']),
         update_rate_hz=float(environment['update_rate_hz']),
+        trigger_mode=str(parameters.get('trigger_mode', 'approach')),
+        vehicle_clearance_distance=float(parameters.get(
+            'vehicle_clearance_distance', 4.4)),
+        sidewalk_approach_offset=float(environment.get(
+            'sidewalk_approach_offset', 0.0)),
+        occluder=occluder_from_mapping(environment.get('occluder')),
     )
     _validate_config(config)
     return config
@@ -80,30 +101,76 @@ def _validate_config(config: SuddenPedestrianConfig) -> None:
         raise ValueError('pedestrian_spawn_distance must be positive')
     if config.trigger_distance <= 0.0:
         raise ValueError('trigger_distance must be positive')
+    if config.trigger_mode not in ('approach', 'after_vehicle'):
+        raise ValueError('trigger_mode must be approach or after_vehicle')
+    if (not math.isfinite(config.vehicle_clearance_distance)
+            or config.vehicle_clearance_distance < 4.4):
+        raise ValueError('vehicle_clearance_distance must clear the whole crossing')
     if config.timeout <= 0.0:
         raise ValueError('timeout must be positive')
-    if config.pedestrian_end_y <= config.pedestrian_start_y:
-        raise ValueError('pedestrian_end_y must be greater than pedestrian_start_y')
+    if (not math.isfinite(config.pedestrian_start_y)
+            or not math.isfinite(config.pedestrian_end_y)
+            or config.pedestrian_end_y == config.pedestrian_start_y):
+        raise ValueError('pedestrian_end_y must differ from pedestrian_start_y')
     if config.update_rate_hz <= 0.0:
         raise ValueError('update_rate_hz must be positive')
+    if not math.isfinite(config.sidewalk_approach_offset):
+        raise ValueError('sidewalk_approach_offset must be finite')
 
 
 class SuddenPedestrianScenario:
-    """Deterministic trigger and pedestrian-motion calculation."""
+    """Deterministic trigger and pedestrian-motion calculation.
+
+    With a non-zero ``sidewalk_approach_offset`` the pedestrian first walks
+    along the sidewalk to the crossing and turns into it without stopping, so
+    the crossing does not look like a reaction to the vehicle. The state stays
+    ``ARMED`` on the sidewalk and becomes ``ACTIVE`` at the curb.
+    In ``approach`` mode the sidewalk walk starts at the trigger distance. In
+    ``after_vehicle`` mode it starts at once, and the pedestrian then waits at
+    the curb until the vehicle has passed.
+    """
 
     def __init__(self, config: SuddenPedestrianConfig) -> None:
         self.config = config
         self.state = ScenarioState.WAITING_FOR_EGO
         self.crossing_x: float | None = None
+        self.pedestrian_x: float | None = None
         self.pedestrian_y = config.pedestrian_start_y
+        self.walking_on_sidewalk = False
         self.elapsed = 0.0
+
+    @property
+    def at_curb(self) -> bool:
+        """Return whether the pedestrian has reached the crossing start."""
+        return self.pedestrian_x == self.crossing_x
+
+    @property
+    def heading(self) -> float:
+        """Return the yaw the pedestrian faces, in radians."""
+        if not self.at_curb:
+            assert self.pedestrian_x is not None and self.crossing_x is not None
+            return 0.0 if self.crossing_x > self.pedestrian_x else math.pi
+        return self.config.direction * math.pi / 2.0
 
     def arm(self, initial_ego_x: float) -> None:
         """Place the crossing point ahead of the first observed ego pose."""
         if self.state != ScenarioState.WAITING_FOR_EGO:
             raise RuntimeError('scenario can only be armed once')
         self.crossing_x = initial_ego_x + self.config.pedestrian_spawn_distance
+        self.pedestrian_x = self.crossing_x + self.config.sidewalk_approach_offset
         self.state = ScenarioState.ARMED
+        self.walking_on_sidewalk = (
+            not self.at_curb and self.config.trigger_mode == 'after_vehicle')
+
+    def _walk_sidewalk(self, elapsed_seconds: float) -> None:
+        assert self.pedestrian_x is not None and self.crossing_x is not None
+        travelled = self.config.pedestrian_speed * elapsed_seconds
+        remaining = self.crossing_x - self.pedestrian_x
+        if travelled >= abs(remaining):
+            self.pedestrian_x = self.crossing_x
+            self.walking_on_sidewalk = False
+        else:
+            self.pedestrian_x += math.copysign(travelled, remaining)
 
     def step(self, ego_x: float, elapsed_seconds: float) -> ScenarioState:
         """Advance the scenario using elapsed simulation time."""
@@ -122,15 +189,30 @@ class SuddenPedestrianScenario:
         if self.state == ScenarioState.ARMED:
             assert self.crossing_x is not None
             distance_to_crossing = self.crossing_x - ego_x
-            if distance_to_crossing <= self.config.trigger_distance:
+            if self.config.trigger_mode == 'approach':
+                if (distance_to_crossing <= self.config.trigger_distance
+                        and not self.at_curb):
+                    self.walking_on_sidewalk = True
+                ready = distance_to_crossing <= self.config.trigger_distance
+            else:
+                ready = ego_x >= (self.crossing_x
+                                  + self.config.vehicle_clearance_distance)
+            if self.walking_on_sidewalk:
+                self._walk_sidewalk(elapsed_seconds)
+                # The turn into the crossing starts on the next update.
+                return self.state
+            if ready and self.at_curb:
                 self.state = ScenarioState.ACTIVE
 
         if self.state == ScenarioState.ACTIVE:
-            self.pedestrian_y = min(
-                self.config.pedestrian_end_y,
-                self.pedestrian_y + self.config.pedestrian_speed * elapsed_seconds,
-            )
-            if self.pedestrian_y >= self.config.pedestrian_end_y:
+            # Walk toward the configured end point in either y direction.
+            direction = self.config.direction
+            travelled = self.config.pedestrian_speed * elapsed_seconds
+            remaining = abs(self.config.pedestrian_end_y - self.pedestrian_y)
+            if travelled >= remaining:
+                self.pedestrian_y = self.config.pedestrian_end_y
                 self.state = ScenarioState.COMPLETED
+            else:
+                self.pedestrian_y += direction * travelled
 
         return self.state

@@ -1,0 +1,631 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/.ros/log/2026-11-17-21-20-38-849435-suyeon-IdeaPad-5-Pro-14ACN6-31974
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [31976]
+[INFO] [robot_state_publisher-2]: process started with pid [31978]
+[INFO] [spawn_entity.py-3]: process started with pid [31980]
+[INFO] [traffic_signal-4]: process started with pid [31982]
+[INFO] [waypoint_follower-5]: process started with pid [31984]
+[INFO] [route_monitor-6]: process started with pid [31986]
+[INFO] [connected_lane_monitor-7]: process started with pid [31988]
+[INFO] [red_stop_monitor-8]: process started with pid [31990]
+[INFO] [signal_crossing-9]: process started with pid [31992]
+[INFO] [safety_monitor-10]: process started with pid [31994]
+[robot_state_publisher-2] [INFO] [1794918039.570437386] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1794918039.570594740] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794918039.570618556] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1794918039.570634480] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1794918039.570649077] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1794918039.570663813] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794918039.570678899] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1794918039.570693566] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794918039.570708931] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1794918039.570725064] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1794918039.570740849] [robot_state_publisher]: got segment rear_right_wheel
+[waypoint_follower-5] [INFO] [1794918040.313719286] [waypoint_follower]: Loaded 455 waypoints; target_speed=2.00 m/s
+[spawn_entity.py-3] [INFO] [1794918040.410501284] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794918040.410854335] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794918040.412690267] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794918040.423400513] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794918040.423692731] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1794918041.398404488] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1794918041.399279815] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794918041.428279477] [spawn_entity]: Calling service /spawn_entity
+[waypoint_follower-5] [INFO] [1794918041.503459896] [waypoint_follower]: Waiting for ego odometry
+[gzserver-1] [INFO] [1794918041.683171141] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1794918042.214769325] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1794918042.221619624] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1794918042.339274520] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1794918042.340208026] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1794918042.342049616] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1794918042.342662898] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1794918042.344731893] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 31980]
+[traffic_signal-4] [INFO] [1794918042.366214760] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=0.0 s
+[traffic_signal-4] [INFO] [1794918042.368848915] [traffic_signal]: Ego odometry ready; starting signal cycle
+[waypoint_follower-5] [INFO] [1794918042.447937277] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918042.448479390] [waypoint_follower]: Following waypoint 1
+[gzserver-1] SAFE-Drive pedestrian appearance requested: walking_person_visual
+[traffic_signal-4] [INFO] [1794918042.573260670] [traffic_signal]: Vehicle RED; pedestrian WALK at t=0.0 s
+[signal_crossing-9] [INFO] [1794918042.586701107] [signal_crossing]: Pedestrian waiting for WALK at crosswalk
+[signal_crossing-9] [INFO] [1794918042.587879269] [signal_crossing]: Pedestrian entering crossing on WALK
+[gzserver-1] SAFE-Drive pedestrian appearance attached to safe_drive_pedestrian
+[waypoint_follower-5] [INFO] [1794918044.978188350] [waypoint_follower]: Following waypoint 2
+[waypoint_follower-5] [INFO] [1794918046.682890652] [waypoint_follower]: Following waypoint 3
+[waypoint_follower-5] [INFO] [1794918048.189066463] [waypoint_follower]: Following waypoint 4
+[waypoint_follower-5] [INFO] [1794918049.792700413] [waypoint_follower]: Following waypoint 5
+[waypoint_follower-5] [INFO] [1794918051.298996653] [waypoint_follower]: Following waypoint 6
+[signal_crossing-9] [INFO] [1794918052.502128324] [signal_crossing]: Pedestrian crossing result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour_signal_long/grand_tour_signal/crossing.json
+[safety_monitor-10] [INFO] [1794918052.517939357] [safety_monitor]: Safety result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour_signal_long/grand_tour_signal/safety.json
+[waypoint_follower-5] [INFO] [1794918052.801636023] [waypoint_follower]: Following waypoint 7
+[traffic_signal-4] [INFO] [1794918053.604851260] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=10.6 s
+[waypoint_follower-5] [INFO] [1794918054.307951453] [waypoint_follower]: Following waypoint 8
+[red_stop_monitor-8] [INFO] [1794918061.323602637] [red_stop_monitor]: Red stop result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour_signal_long/grand_tour_signal/red_stop.json; passed=True; gap=0.88 m
+[traffic_signal-4] [INFO] [1794918067.049792979] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=24.0 s
+[waypoint_follower-5] [INFO] [1794918067.150555669] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918068.354707163] [waypoint_follower]: Following waypoint 9
+[waypoint_follower-5] [INFO] [1794918069.958671078] [waypoint_follower]: Following waypoint 10
+[waypoint_follower-5] [INFO] [1794918071.463771853] [waypoint_follower]: Following waypoint 11
+[waypoint_follower-5] [INFO] [1794918072.967713184] [waypoint_follower]: Following waypoint 12
+[waypoint_follower-5] [INFO] [1794918074.573790953] [waypoint_follower]: Following waypoint 13
+[waypoint_follower-5] [INFO] [1794918075.175735075] [waypoint_follower]: Following waypoint 14
+[waypoint_follower-5] [INFO] [1794918076.076728601] [waypoint_follower]: Following waypoint 15
+[waypoint_follower-5] [INFO] [1794918077.182840370] [waypoint_follower]: Following waypoint 16
+[waypoint_follower-5] [INFO] [1794918078.485628635] [waypoint_follower]: Following waypoint 17
+[waypoint_follower-5] [INFO] [1794918079.788638448] [waypoint_follower]: Following waypoint 18
+[waypoint_follower-5] [INFO] [1794918080.893774647] [waypoint_follower]: Following waypoint 19
+[waypoint_follower-5] [INFO] [1794918081.895617181] [waypoint_follower]: Following waypoint 20
+[waypoint_follower-5] [INFO] [1794918082.898807316] [waypoint_follower]: Following waypoint 21
+[traffic_signal-4] [INFO] [1794918083.099596079] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=40.0 s
+[waypoint_follower-5] [INFO] [1794918083.199718606] [waypoint_follower]: Traffic signal YELLOW; speed limit 1.97 m/s
+[waypoint_follower-5] [INFO] [1794918083.802997563] [waypoint_follower]: Following waypoint 22
+[waypoint_follower-5] [INFO] [1794918085.808803882] [waypoint_follower]: Following waypoint 23
+[traffic_signal-4] [INFO] [1794918086.109190623] [traffic_signal]: Vehicle RED; pedestrian WALK at t=43.0 s
+[waypoint_follower-5] [INFO] [1794918086.210525164] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918087.615321293] [waypoint_follower]: Following waypoint 24
+[waypoint_follower-5] [INFO] [1794918089.118985200] [waypoint_follower]: Following waypoint 25
+[waypoint_follower-5] [INFO] [1794918090.622743286] [waypoint_follower]: Following waypoint 26
+[waypoint_follower-5] [INFO] [1794918092.026760272] [waypoint_follower]: Following waypoint 27
+[waypoint_follower-5] [INFO] [1794918093.532102882] [waypoint_follower]: Following waypoint 28
+[waypoint_follower-5] [INFO] [1794918094.935838299] [waypoint_follower]: Following waypoint 29
+[waypoint_follower-5] [INFO] [1794918096.440635855] [waypoint_follower]: Following waypoint 30
+[traffic_signal-4] [INFO] [1794918096.740808243] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=53.6 s
+[waypoint_follower-5] [INFO] [1794918097.945800136] [waypoint_follower]: Following waypoint 31
+[waypoint_follower-5] [INFO] [1794918099.551711151] [waypoint_follower]: Following waypoint 32
+[waypoint_follower-5] [INFO] [1794918101.055587704] [waypoint_follower]: Following waypoint 33
+[waypoint_follower-5] [INFO] [1794918102.559890391] [waypoint_follower]: Following waypoint 34
+[waypoint_follower-5] [INFO] [1794918104.064995823] [waypoint_follower]: Following waypoint 35
+[waypoint_follower-5] [INFO] [1794918105.570715052] [waypoint_follower]: Following waypoint 36
+[waypoint_follower-5] [INFO] [1794918107.174764509] [waypoint_follower]: Following waypoint 37
+[waypoint_follower-5] [INFO] [1794918108.378673731] [waypoint_follower]: Following waypoint 38
+[waypoint_follower-5] [INFO] [1794918109.681768900] [waypoint_follower]: Following waypoint 39
+[traffic_signal-4] [INFO] [1794918110.183686112] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=67.0 s
+[waypoint_follower-5] [INFO] [1794918110.283836498] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918110.886973212] [waypoint_follower]: Following waypoint 40
+[waypoint_follower-5] [INFO] [1794918112.189936286] [waypoint_follower]: Following waypoint 41
+[waypoint_follower-5] [INFO] [1794918113.393922008] [waypoint_follower]: Following waypoint 42
+[waypoint_follower-5] [INFO] [1794918114.298085179] [waypoint_follower]: Following waypoint 43
+[waypoint_follower-5] [INFO] [1794918115.301721628] [waypoint_follower]: Following waypoint 44
+[waypoint_follower-5] [INFO] [1794918116.303786178] [waypoint_follower]: Following waypoint 45
+[waypoint_follower-5] [INFO] [1794918117.508886258] [waypoint_follower]: Following waypoint 46
+[waypoint_follower-5] [INFO] [1794918118.812608617] [waypoint_follower]: Following waypoint 47
+[waypoint_follower-5] [INFO] [1794918120.314719471] [waypoint_follower]: Following waypoint 48
+[waypoint_follower-5] [INFO] [1794918121.518873742] [waypoint_follower]: Following waypoint 49
+[waypoint_follower-5] [INFO] [1794918122.722813339] [waypoint_follower]: Following waypoint 50
+[waypoint_follower-5] [INFO] [1794918124.027371023] [waypoint_follower]: Following waypoint 51
+[waypoint_follower-5] [INFO] [1794918125.933652441] [waypoint_follower]: Following waypoint 52
+[traffic_signal-4] [INFO] [1794918126.234798383] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=83.0 s
+[waypoint_follower-5] [INFO] [1794918126.334498888] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918127.537754966] [waypoint_follower]: Following waypoint 53
+[waypoint_follower-5] [INFO] [1794918128.941702179] [waypoint_follower]: Following waypoint 54
+[traffic_signal-4] [INFO] [1794918129.243896840] [traffic_signal]: Vehicle RED; pedestrian WALK at t=86.0 s
+[waypoint_follower-5] [INFO] [1794918129.343667361] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918130.346819147] [waypoint_follower]: Following waypoint 55
+[waypoint_follower-5] [INFO] [1794918131.749997489] [waypoint_follower]: Following waypoint 56
+[waypoint_follower-5] [INFO] [1794918133.154737031] [waypoint_follower]: Following waypoint 57
+[waypoint_follower-5] [INFO] [1794918134.458707331] [waypoint_follower]: Following waypoint 58
+[waypoint_follower-5] [INFO] [1794918135.762635762] [waypoint_follower]: Following waypoint 59
+[waypoint_follower-5] [INFO] [1794918137.066678566] [waypoint_follower]: Following waypoint 60
+[waypoint_follower-5] [INFO] [1794918138.471780716] [waypoint_follower]: Following waypoint 61
+[waypoint_follower-5] [INFO] [1794918139.773833524] [waypoint_follower]: Following waypoint 62
+[traffic_signal-4] [INFO] [1794918139.874707948] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=96.6 s
+[waypoint_follower-5] [INFO] [1794918141.079089918] [waypoint_follower]: Following waypoint 63
+[waypoint_follower-5] [INFO] [1794918141.981772985] [waypoint_follower]: Following waypoint 64
+[waypoint_follower-5] [INFO] [1794918142.984588171] [waypoint_follower]: Following waypoint 65
+[waypoint_follower-5] [INFO] [1794918144.188889249] [waypoint_follower]: Following waypoint 66
+[waypoint_follower-5] [INFO] [1794918145.492608323] [waypoint_follower]: Following waypoint 67
+[waypoint_follower-5] [INFO] [1794918146.696605542] [waypoint_follower]: Following waypoint 68
+[waypoint_follower-5] [INFO] [1794918147.999856853] [waypoint_follower]: Following waypoint 69
+[waypoint_follower-5] [INFO] [1794918149.504975384] [waypoint_follower]: Following waypoint 70
+[waypoint_follower-5] [INFO] [1794918150.908616979] [waypoint_follower]: Following waypoint 71
+[waypoint_follower-5] [INFO] [1794918152.012712103] [waypoint_follower]: Following waypoint 72
+[traffic_signal-4] [INFO] [1794918153.315887737] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=110.0 s
+[waypoint_follower-5] [INFO] [1794918153.416785634] [waypoint_follower]: Traffic signal GREEN; speed limit 1.98 m/s
+[waypoint_follower-5] [INFO] [1794918153.617789203] [waypoint_follower]: Following waypoint 73
+[waypoint_follower-5] [INFO] [1794918155.221781330] [waypoint_follower]: Following waypoint 74
+[waypoint_follower-5] [INFO] [1794918156.625695855] [waypoint_follower]: Following waypoint 75
+[waypoint_follower-5] [INFO] [1794918157.930676183] [waypoint_follower]: Following waypoint 76
+[waypoint_follower-5] [INFO] [1794918159.334993316] [waypoint_follower]: Following waypoint 77
+[waypoint_follower-5] [INFO] [1794918160.638942425] [waypoint_follower]: Following waypoint 78
+[waypoint_follower-5] [INFO] [1794918162.042733508] [waypoint_follower]: Following waypoint 79
+[waypoint_follower-5] [INFO] [1794918163.547854431] [waypoint_follower]: Following waypoint 80
+[waypoint_follower-5] [INFO] [1794918165.052865132] [waypoint_follower]: Following waypoint 81
+[waypoint_follower-5] [INFO] [1794918166.557921748] [waypoint_follower]: Following waypoint 82
+[waypoint_follower-5] [INFO] [1794918168.162723642] [waypoint_follower]: Following waypoint 83
+[traffic_signal-4] [INFO] [1794918169.365419684] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=126.0 s
+[waypoint_follower-5] [INFO] [1794918169.466092007] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918169.666791864] [waypoint_follower]: Following waypoint 84
+[waypoint_follower-5] [INFO] [1794918171.171661531] [waypoint_follower]: Following waypoint 85
+[traffic_signal-4] [INFO] [1794918172.375781593] [traffic_signal]: Vehicle RED; pedestrian WALK at t=129.0 s
+[waypoint_follower-5] [INFO] [1794918172.475835905] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918172.675709157] [waypoint_follower]: Following waypoint 86
+[waypoint_follower-5] [INFO] [1794918174.080625144] [waypoint_follower]: Following waypoint 87
+[waypoint_follower-5] [INFO] [1794918175.485605306] [waypoint_follower]: Following waypoint 88
+[waypoint_follower-5] [INFO] [1794918176.990589976] [waypoint_follower]: Following waypoint 89
+[waypoint_follower-5] [INFO] [1794918178.393731831] [waypoint_follower]: Following waypoint 90
+[waypoint_follower-5] [INFO] [1794918179.897881166] [waypoint_follower]: Following waypoint 91
+[waypoint_follower-5] [INFO] [1794918180.699711075] [waypoint_follower]: Following waypoint 92
+[waypoint_follower-5] [INFO] [1794918181.803642505] [waypoint_follower]: Following waypoint 93
+[waypoint_follower-5] [INFO] [1794918182.907848807] [waypoint_follower]: Following waypoint 94
+[traffic_signal-4] [INFO] [1794918183.007772326] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=139.6 s
+[waypoint_follower-5] [INFO] [1794918184.411755368] [waypoint_follower]: Following waypoint 95
+[waypoint_follower-5] [INFO] [1794918185.915705000] [waypoint_follower]: Following waypoint 96
+[waypoint_follower-5] [INFO] [1794918187.321132408] [waypoint_follower]: Following waypoint 97
+[waypoint_follower-5] [INFO] [1794918187.421829482] [waypoint_follower]: Rearmed central signal for return approach
+[waypoint_follower-5] [INFO] [1794918188.624966394] [waypoint_follower]: Following waypoint 98
+[waypoint_follower-5] [INFO] [1794918190.232085925] [waypoint_follower]: Following waypoint 99
+[waypoint_follower-5] [INFO] [1794918191.635726717] [waypoint_follower]: Following waypoint 100
+[waypoint_follower-5] [INFO] [1794918191.835742164] [waypoint_follower]: Following waypoint 101
+[waypoint_follower-5] [INFO] [1794918193.740819729] [waypoint_follower]: Following waypoint 102
+[waypoint_follower-5] [INFO] [1794918195.446920448] [waypoint_follower]: Following waypoint 103
+[traffic_signal-4] [INFO] [1794918196.448625338] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=153.0 s
+[waypoint_follower-5] [INFO] [1794918196.549970635] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918197.051673169] [waypoint_follower]: Following waypoint 104
+[waypoint_follower-5] [INFO] [1794918198.556735676] [waypoint_follower]: Following waypoint 105
+[waypoint_follower-5] [INFO] [1794918200.161617756] [waypoint_follower]: Following waypoint 106
+[waypoint_follower-5] [INFO] [1794918201.664850342] [waypoint_follower]: Following waypoint 107
+[waypoint_follower-5] [INFO] [1794918202.870126270] [waypoint_follower]: Following waypoint 108
+[waypoint_follower-5] [INFO] [1794918204.174750521] [waypoint_follower]: Following waypoint 109
+[waypoint_follower-5] [INFO] [1794918205.378632150] [waypoint_follower]: Following waypoint 110
+[waypoint_follower-5] [INFO] [1794918206.883748629] [waypoint_follower]: Following waypoint 111
+[waypoint_follower-5] [INFO] [1794918208.288655209] [waypoint_follower]: Following waypoint 112
+[waypoint_follower-5] [INFO] [1794918209.793009223] [waypoint_follower]: Following waypoint 113
+[waypoint_follower-5] [INFO] [1794918211.196827902] [waypoint_follower]: Following waypoint 114
+[traffic_signal-4] [INFO] [1794918212.500805247] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=169.0 s
+[waypoint_follower-5] [INFO] [1794918212.601772617] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918212.602318861] [waypoint_follower]: Following waypoint 115
+[waypoint_follower-5] [INFO] [1794918214.005930064] [waypoint_follower]: Following waypoint 116
+[waypoint_follower-5] [INFO] [1794918215.409787292] [waypoint_follower]: Following waypoint 117
+[traffic_signal-4] [INFO] [1794918215.510483065] [traffic_signal]: Vehicle RED; pedestrian WALK at t=172.0 s
+[waypoint_follower-5] [INFO] [1794918215.610593343] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918216.814588734] [waypoint_follower]: Following waypoint 118
+[waypoint_follower-5] [INFO] [1794918218.218784934] [waypoint_follower]: Following waypoint 119
+[waypoint_follower-5] [INFO] [1794918219.523726770] [waypoint_follower]: Following waypoint 120
+[waypoint_follower-5] [INFO] [1794918220.826928308] [waypoint_follower]: Following waypoint 121
+[waypoint_follower-5] [INFO] [1794918222.131828709] [waypoint_follower]: Following waypoint 122
+[waypoint_follower-5] [INFO] [1794918223.435909427] [waypoint_follower]: Following waypoint 123
+[waypoint_follower-5] [INFO] [1794918224.739768306] [waypoint_follower]: Following waypoint 124
+[waypoint_follower-5] [INFO] [1794918226.043824898] [waypoint_follower]: Following waypoint 125
+[traffic_signal-4] [INFO] [1794918226.143813734] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=182.6 s
+[waypoint_follower-5] [INFO] [1794918227.148456616] [waypoint_follower]: Following waypoint 126
+[waypoint_follower-5] [INFO] [1794918228.149849765] [waypoint_follower]: Following waypoint 127
+[waypoint_follower-5] [INFO] [1794918229.253718339] [waypoint_follower]: Following waypoint 128
+[waypoint_follower-5] [INFO] [1794918230.055698249] [waypoint_follower]: Following waypoint 129
+[waypoint_follower-5] [INFO] [1794918231.059623926] [waypoint_follower]: Following waypoint 130
+[waypoint_follower-5] [INFO] [1794918232.262866652] [waypoint_follower]: Following waypoint 131
+[waypoint_follower-5] [INFO] [1794918233.566630018] [waypoint_follower]: Following waypoint 132
+[waypoint_follower-5] [INFO] [1794918234.769915843] [waypoint_follower]: Following waypoint 133
+[waypoint_follower-5] [INFO] [1794918236.175095113] [waypoint_follower]: Following waypoint 134
+[waypoint_follower-5] [INFO] [1794918237.578929349] [waypoint_follower]: Following waypoint 135
+[waypoint_follower-5] [INFO] [1794918238.881769607] [waypoint_follower]: Following waypoint 136
+[traffic_signal-4] [INFO] [1794918239.585640507] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=196.0 s
+[waypoint_follower-5] [INFO] [1794918239.685653814] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918239.986808925] [waypoint_follower]: Following waypoint 137
+[waypoint_follower-5] [INFO] [1794918241.691761480] [waypoint_follower]: Following waypoint 138
+[waypoint_follower-5] [INFO] [1794918243.396907843] [waypoint_follower]: Following waypoint 139
+[waypoint_follower-5] [INFO] [1794918245.000597463] [waypoint_follower]: Following waypoint 140
+[waypoint_follower-5] [INFO] [1794918246.504880305] [waypoint_follower]: Following waypoint 141
+[waypoint_follower-5] [INFO] [1794918247.911082420] [waypoint_follower]: Following waypoint 142
+[waypoint_follower-5] [INFO] [1794918249.415896305] [waypoint_follower]: Following waypoint 143
+[waypoint_follower-5] [INFO] [1794918250.919712063] [waypoint_follower]: Following waypoint 144
+[waypoint_follower-5] [INFO] [1794918252.423802404] [waypoint_follower]: Following waypoint 145
+[waypoint_follower-5] [INFO] [1794918253.827940945] [waypoint_follower]: Following waypoint 146
+[waypoint_follower-5] [INFO] [1794918255.232621400] [waypoint_follower]: Following waypoint 147
+[traffic_signal-4] [INFO] [1794918255.633645132] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=212.0 s
+[waypoint_follower-5] [INFO] [1794918255.734697961] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918256.535776663] [waypoint_follower]: Following waypoint 148
+[waypoint_follower-5] [INFO] [1794918257.941641634] [waypoint_follower]: Following waypoint 149
+[traffic_signal-4] [INFO] [1794918258.644159692] [traffic_signal]: Vehicle RED; pedestrian WALK at t=215.0 s
+[waypoint_follower-5] [INFO] [1794918258.744726920] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918259.345786504] [waypoint_follower]: Following waypoint 150
+[waypoint_follower-5] [INFO] [1794918260.750799514] [waypoint_follower]: Following waypoint 151
+[waypoint_follower-5] [INFO] [1794918262.154398743] [waypoint_follower]: Following waypoint 152
+[waypoint_follower-5] [INFO] [1794918263.559748455] [waypoint_follower]: Following waypoint 153
+[waypoint_follower-5] [INFO] [1794918264.975282232] [waypoint_follower]: Following waypoint 154
+[waypoint_follower-5] [INFO] [1794918266.379983570] [waypoint_follower]: Following waypoint 155
+[waypoint_follower-5] [INFO] [1794918267.786730952] [waypoint_follower]: Following waypoint 156
+[waypoint_follower-5] [INFO] [1794918268.687666439] [waypoint_follower]: Following waypoint 157
+[traffic_signal-4] [INFO] [1794918269.288754142] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=225.6 s
+[waypoint_follower-5] [INFO] [1794918269.690742992] [waypoint_follower]: Following waypoint 158
+[waypoint_follower-5] [INFO] [1794918270.993748762] [waypoint_follower]: Following waypoint 159
+[waypoint_follower-5] [INFO] [1794918274.104939696] [waypoint_follower]: Following waypoint 160
+[waypoint_follower-5] [INFO] [1794918275.608819164] [waypoint_follower]: Following waypoint 161
+[waypoint_follower-5] [INFO] [1794918277.013860740] [waypoint_follower]: Following waypoint 162
+[waypoint_follower-5] [INFO] [1794918278.416574917] [waypoint_follower]: Following waypoint 163
+[waypoint_follower-5] [INFO] [1794918280.323810251] [waypoint_follower]: Following waypoint 164
+[waypoint_follower-5] [INFO] [1794918281.626595631] [waypoint_follower]: Following waypoint 165
+[traffic_signal-4] [INFO] [1794918282.729481877] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=239.0 s
+[waypoint_follower-5] [INFO] [1794918282.829785181] [waypoint_follower]: Traffic signal GREEN; speed limit 1.99 m/s
+[waypoint_follower-5] [INFO] [1794918283.433596130] [waypoint_follower]: Following waypoint 166
+[waypoint_follower-5] [INFO] [1794918285.138698694] [waypoint_follower]: Following waypoint 167
+[waypoint_follower-5] [INFO] [1794918286.742864000] [waypoint_follower]: Following waypoint 168
+[waypoint_follower-5] [INFO] [1794918288.247798987] [waypoint_follower]: Following waypoint 169
+[waypoint_follower-5] [INFO] [1794918289.751682124] [waypoint_follower]: Following waypoint 170
+[waypoint_follower-5] [INFO] [1794918291.156675882] [waypoint_follower]: Following waypoint 171
+[waypoint_follower-5] [INFO] [1794918292.660882028] [waypoint_follower]: Following waypoint 172
+[waypoint_follower-5] [INFO] [1794918294.064775566] [waypoint_follower]: Following waypoint 173
+[waypoint_follower-5] [INFO] [1794918295.569821700] [waypoint_follower]: Following waypoint 174
+[waypoint_follower-5] [INFO] [1794918296.974023135] [waypoint_follower]: Following waypoint 175
+[waypoint_follower-5] [INFO] [1794918298.478652347] [waypoint_follower]: Following waypoint 176
+[traffic_signal-4] [INFO] [1794918298.778553931] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=255.0 s
+[waypoint_follower-5] [INFO] [1794918298.879755937] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918299.883606375] [waypoint_follower]: Following waypoint 177
+[waypoint_follower-5] [INFO] [1794918301.287425493] [waypoint_follower]: Following waypoint 178
+[traffic_signal-4] [INFO] [1794918301.788561294] [traffic_signal]: Vehicle RED; pedestrian WALK at t=258.0 s
+[waypoint_follower-5] [INFO] [1794918301.889830438] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918302.691813945] [waypoint_follower]: Following waypoint 179
+[waypoint_follower-5] [INFO] [1794918304.195886844] [waypoint_follower]: Following waypoint 180
+[waypoint_follower-5] [INFO] [1794918305.600641927] [waypoint_follower]: Following waypoint 181
+[waypoint_follower-5] [INFO] [1794918307.004661169] [waypoint_follower]: Following waypoint 182
+[waypoint_follower-5] [INFO] [1794918308.410693847] [waypoint_follower]: Following waypoint 183
+[waypoint_follower-5] [INFO] [1794918309.813784251] [waypoint_follower]: Following waypoint 184
+[waypoint_follower-5] [INFO] [1794918311.119000177] [waypoint_follower]: Following waypoint 185
+[traffic_signal-4] [INFO] [1794918312.421491321] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=268.6 s
+[waypoint_follower-5] [INFO] [1794918312.521578980] [waypoint_follower]: Following waypoint 186
+[waypoint_follower-5] [INFO] [1794918313.926569793] [waypoint_follower]: Following waypoint 187
+[waypoint_follower-5] [INFO] [1794918315.330855789] [waypoint_follower]: Following waypoint 188
+[waypoint_follower-5] [INFO] [1794918316.635777785] [waypoint_follower]: Following waypoint 189
+[waypoint_follower-5] [INFO] [1794918318.041117357] [waypoint_follower]: Following waypoint 190
+[waypoint_follower-5] [INFO] [1794918319.443722734] [waypoint_follower]: Following waypoint 191
+[waypoint_follower-5] [INFO] [1794918320.246042743] [waypoint_follower]: Following waypoint 192
+[waypoint_follower-5] [INFO] [1794918321.348766501] [waypoint_follower]: Following waypoint 193
+[waypoint_follower-5] [INFO] [1794918322.453671472] [waypoint_follower]: Following waypoint 194
+[waypoint_follower-5] [INFO] [1794918323.757868978] [waypoint_follower]: Following waypoint 195
+[waypoint_follower-5] [INFO] [1794918325.263096915] [waypoint_follower]: Following waypoint 196
+[traffic_signal-4] [INFO] [1794918325.863771075] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=282.0 s
+[waypoint_follower-5] [INFO] [1794918325.963739650] [waypoint_follower]: Traffic signal GREEN; speed limit 1.57 m/s
+[waypoint_follower-5] [INFO] [1794918326.565676124] [waypoint_follower]: Following waypoint 197
+[waypoint_follower-5] [INFO] [1794918327.768627808] [waypoint_follower]: Following waypoint 198
+[waypoint_follower-5] [INFO] [1794918329.073841617] [waypoint_follower]: Following waypoint 199
+[waypoint_follower-5] [INFO] [1794918330.578616122] [waypoint_follower]: Following waypoint 200
+[waypoint_follower-5] [INFO] [1794918332.484778271] [waypoint_follower]: Following waypoint 201
+[waypoint_follower-5] [INFO] [1794918333.990616535] [waypoint_follower]: Following waypoint 202
+[waypoint_follower-5] [INFO] [1794918335.493760421] [waypoint_follower]: Following waypoint 203
+[waypoint_follower-5] [INFO] [1794918336.897769362] [waypoint_follower]: Following waypoint 204
+[waypoint_follower-5] [INFO] [1794918338.301901542] [waypoint_follower]: Following waypoint 205
+[waypoint_follower-5] [INFO] [1794918339.706794414] [waypoint_follower]: Following waypoint 206
+[waypoint_follower-5] [INFO] [1794918341.109766257] [waypoint_follower]: Following waypoint 207
+[traffic_signal-4] [INFO] [1794918341.912514867] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=298.0 s
+[waypoint_follower-5] [INFO] [1794918342.012640392] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918342.415136757] [waypoint_follower]: Following waypoint 208
+[waypoint_follower-5] [INFO] [1794918343.819689138] [waypoint_follower]: Following waypoint 209
+[traffic_signal-4] [INFO] [1794918344.922401974] [traffic_signal]: Vehicle RED; pedestrian WALK at t=301.0 s
+[waypoint_follower-5] [INFO] [1794918345.023658983] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918345.323755469] [waypoint_follower]: Following waypoint 210
+[waypoint_follower-5] [INFO] [1794918346.827599032] [waypoint_follower]: Following waypoint 211
+[waypoint_follower-5] [INFO] [1794918348.232686227] [waypoint_follower]: Following waypoint 212
+[waypoint_follower-5] [INFO] [1794918349.736934534] [waypoint_follower]: Following waypoint 213
+[waypoint_follower-5] [INFO] [1794918351.240691736] [waypoint_follower]: Following waypoint 214
+[waypoint_follower-5] [INFO] [1794918352.745877418] [waypoint_follower]: Following waypoint 215
+[waypoint_follower-5] [INFO] [1794918354.150918693] [waypoint_follower]: Following waypoint 216
+[traffic_signal-4] [INFO] [1794918355.554639525] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=311.6 s
+[waypoint_follower-5] [INFO] [1794918355.656202990] [waypoint_follower]: Following waypoint 217
+[waypoint_follower-5] [INFO] [1794918357.160789297] [waypoint_follower]: Following waypoint 218
+[waypoint_follower-5] [INFO] [1794918358.564665724] [waypoint_follower]: Following waypoint 219
+[waypoint_follower-5] [INFO] [1794918359.467776950] [waypoint_follower]: Following waypoint 220
+[waypoint_follower-5] [INFO] [1794918360.470667887] [waypoint_follower]: Following waypoint 221
+[waypoint_follower-5] [INFO] [1794918361.574723624] [waypoint_follower]: Following waypoint 222
+[waypoint_follower-5] [INFO] [1794918362.777895933] [waypoint_follower]: Following waypoint 223
+[waypoint_follower-5] [INFO] [1794918364.181728989] [waypoint_follower]: Following waypoint 224
+[waypoint_follower-5] [INFO] [1794918365.486882058] [waypoint_follower]: Following waypoint 225
+[waypoint_follower-5] [INFO] [1794918365.586709739] [waypoint_follower]: Rearmed central signal for return approach
+[waypoint_follower-5] [INFO] [1794918366.589774790] [waypoint_follower]: Following waypoint 226
+[waypoint_follower-5] [INFO] [1794918367.793694205] [waypoint_follower]: Following waypoint 227
+[traffic_signal-4] [INFO] [1794918368.996672257] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=325.0 s
+[waypoint_follower-5] [INFO] [1794918368.996870194] [waypoint_follower]: Following waypoint 228
+[waypoint_follower-5] [INFO] [1794918369.097925119] [waypoint_follower]: Traffic signal GREEN; speed limit 1.92 m/s
+[waypoint_follower-5] [INFO] [1794918369.299990548] [waypoint_follower]: Following waypoint 229
+[waypoint_follower-5] [INFO] [1794918371.705701656] [waypoint_follower]: Following waypoint 230
+[waypoint_follower-5] [INFO] [1794918373.410768761] [waypoint_follower]: Following waypoint 231
+[waypoint_follower-5] [INFO] [1794918375.016097592] [waypoint_follower]: Following waypoint 232
+[waypoint_follower-5] [INFO] [1794918376.620828330] [waypoint_follower]: Following waypoint 233
+[waypoint_follower-5] [INFO] [1794918378.128397863] [waypoint_follower]: Following waypoint 234
+[waypoint_follower-5] [INFO] [1794918379.630918552] [waypoint_follower]: Following waypoint 235
+[waypoint_follower-5] [INFO] [1794918380.935659841] [waypoint_follower]: Following waypoint 236
+[waypoint_follower-5] [INFO] [1794918382.138782097] [waypoint_follower]: Following waypoint 237
+[waypoint_follower-5] [INFO] [1794918383.341862437] [waypoint_follower]: Following waypoint 238
+[waypoint_follower-5] [INFO] [1794918384.446030238] [waypoint_follower]: Following waypoint 239
+[traffic_signal-4] [INFO] [1794918385.046452566] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=341.0 s
+[waypoint_follower-5] [INFO] [1794918385.146512143] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918385.549598549] [waypoint_follower]: Following waypoint 240
+[waypoint_follower-5] [INFO] [1794918386.652682262] [waypoint_follower]: Following waypoint 241
+[waypoint_follower-5] [INFO] [1794918387.154709372] [waypoint_follower]: Following waypoint 242
+[waypoint_follower-5] [INFO] [1794918387.756878358] [waypoint_follower]: Following waypoint 243
+[traffic_signal-4] [INFO] [1794918388.057487844] [traffic_signal]: Vehicle RED; pedestrian WALK at t=344.0 s
+[waypoint_follower-5] [INFO] [1794918388.157735384] [waypoint_follower]: Traffic signal RED; speed limit 1.15 m/s
+[waypoint_follower-5] [INFO] [1794918388.458750115] [waypoint_follower]: Following waypoint 244
+[waypoint_follower-5] [INFO] [1794918389.160769958] [waypoint_follower]: Following waypoint 245
+[waypoint_follower-5] [INFO] [1794918389.862629460] [waypoint_follower]: Following waypoint 246
+[waypoint_follower-5] [INFO] [1794918390.564680638] [waypoint_follower]: Following waypoint 247
+[waypoint_follower-5] [INFO] [1794918391.267726897] [waypoint_follower]: Following waypoint 248
+[waypoint_follower-5] [INFO] [1794918391.969824834] [waypoint_follower]: Following waypoint 249
+[waypoint_follower-5] [INFO] [1794918392.569665762] [waypoint_follower]: Following waypoint 250
+[waypoint_follower-5] [INFO] [1794918394.275592151] [waypoint_follower]: Following waypoint 251
+[waypoint_follower-5] [INFO] [1794918395.881548854] [waypoint_follower]: Following waypoint 252
+[waypoint_follower-5] [INFO] [1794918397.385702104] [waypoint_follower]: Following waypoint 253
+[traffic_signal-4] [INFO] [1794918398.689563314] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=354.6 s
+[waypoint_follower-5] [INFO] [1794918398.991031731] [waypoint_follower]: Following waypoint 254
+[waypoint_follower-5] [INFO] [1794918400.494907953] [waypoint_follower]: Following waypoint 255
+[waypoint_follower-5] [INFO] [1794918401.898657493] [waypoint_follower]: Following waypoint 256
+[waypoint_follower-5] [INFO] [1794918403.503606197] [waypoint_follower]: Following waypoint 257
+[waypoint_follower-5] [INFO] [1794918405.009251328] [waypoint_follower]: Following waypoint 258
+[waypoint_follower-5] [INFO] [1794918406.514491808] [waypoint_follower]: Following waypoint 259
+[waypoint_follower-5] [INFO] [1794918408.017704374] [waypoint_follower]: Following waypoint 260
+[waypoint_follower-5] [INFO] [1794918409.624026022] [waypoint_follower]: Following waypoint 261
+[waypoint_follower-5] [INFO] [1794918411.127806456] [waypoint_follower]: Following waypoint 262
+[traffic_signal-4] [INFO] [1794918412.129442871] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=368.0 s
+[waypoint_follower-5] [INFO] [1794918412.230565159] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918412.632750299] [waypoint_follower]: Following waypoint 263
+[waypoint_follower-5] [INFO] [1794918414.135782940] [waypoint_follower]: Following waypoint 264
+[waypoint_follower-5] [INFO] [1794918415.441142637] [waypoint_follower]: Following waypoint 265
+[waypoint_follower-5] [INFO] [1794918416.645269945] [waypoint_follower]: Following waypoint 266
+[waypoint_follower-5] [INFO] [1794918417.949652638] [waypoint_follower]: Following waypoint 267
+[waypoint_follower-5] [INFO] [1794918419.151819116] [waypoint_follower]: Following waypoint 268
+[waypoint_follower-5] [INFO] [1794918420.556898479] [waypoint_follower]: Following waypoint 269
+[waypoint_follower-5] [INFO] [1794918421.057760956] [waypoint_follower]: Following waypoint 270
+[waypoint_follower-5] [INFO] [1794918421.660818782] [waypoint_follower]: Following waypoint 271
+[waypoint_follower-5] [INFO] [1794918422.361918822] [waypoint_follower]: Following waypoint 272
+[waypoint_follower-5] [INFO] [1794918423.063590410] [waypoint_follower]: Following waypoint 273
+[waypoint_follower-5] [INFO] [1794918423.665730319] [waypoint_follower]: Following waypoint 274
+[waypoint_follower-5] [INFO] [1794918424.468691970] [waypoint_follower]: Following waypoint 275
+[waypoint_follower-5] [INFO] [1794918425.170771849] [waypoint_follower]: Following waypoint 276
+[waypoint_follower-5] [INFO] [1794918425.972650607] [waypoint_follower]: Following waypoint 277
+[waypoint_follower-5] [INFO] [1794918426.574815722] [waypoint_follower]: Following waypoint 278
+[traffic_signal-4] [INFO] [1794918428.180760088] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=384.0 s
+[waypoint_follower-5] [INFO] [1794918428.280798594] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918428.281222478] [waypoint_follower]: Following waypoint 279
+[waypoint_follower-5] [INFO] [1794918429.785989761] [waypoint_follower]: Following waypoint 280
+[traffic_signal-4] [INFO] [1794918431.190730899] [traffic_signal]: Vehicle RED; pedestrian WALK at t=387.0 s
+[waypoint_follower-5] [INFO] [1794918431.290810694] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918431.291325933] [waypoint_follower]: Following waypoint 281
+[waypoint_follower-5] [INFO] [1794918432.695722114] [waypoint_follower]: Following waypoint 282
+[waypoint_follower-5] [INFO] [1794918434.099692241] [waypoint_follower]: Following waypoint 283
+[waypoint_follower-5] [INFO] [1794918435.502665695] [waypoint_follower]: Following waypoint 284
+[waypoint_follower-5] [INFO] [1794918436.806615650] [waypoint_follower]: Following waypoint 285
+[waypoint_follower-5] [INFO] [1794918438.211795602] [waypoint_follower]: Following waypoint 286
+[waypoint_follower-5] [INFO] [1794918439.515785628] [waypoint_follower]: Following waypoint 287
+[waypoint_follower-5] [INFO] [1794918440.820150071] [waypoint_follower]: Following waypoint 288
+[traffic_signal-4] [INFO] [1794918441.822782027] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=397.6 s
+[waypoint_follower-5] [INFO] [1794918442.223894913] [waypoint_follower]: Following waypoint 289
+[waypoint_follower-5] [INFO] [1794918443.626719066] [waypoint_follower]: Following waypoint 290
+[waypoint_follower-5] [INFO] [1794918444.128798130] [waypoint_follower]: Following waypoint 291
+[waypoint_follower-5] [INFO] [1794918444.831595006] [waypoint_follower]: Following waypoint 292
+[waypoint_follower-5] [INFO] [1794918445.432745036] [waypoint_follower]: Following waypoint 293
+[waypoint_follower-5] [INFO] [1794918446.136009823] [waypoint_follower]: Following waypoint 294
+[waypoint_follower-5] [INFO] [1794918446.939293639] [waypoint_follower]: Following waypoint 295
+[waypoint_follower-5] [INFO] [1794918447.640694187] [waypoint_follower]: Following waypoint 296
+[waypoint_follower-5] [INFO] [1794918448.342916185] [waypoint_follower]: Following waypoint 297
+[waypoint_follower-5] [INFO] [1794918448.944845459] [waypoint_follower]: Following waypoint 298
+[waypoint_follower-5] [INFO] [1794918449.546697991] [waypoint_follower]: Following waypoint 299
+[waypoint_follower-5] [INFO] [1794918451.150603430] [waypoint_follower]: Following waypoint 300
+[waypoint_follower-5] [INFO] [1794918452.555669211] [waypoint_follower]: Following waypoint 301
+[waypoint_follower-5] [INFO] [1794918454.061805864] [waypoint_follower]: Following waypoint 302
+[traffic_signal-4] [INFO] [1794918455.264934986] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=411.0 s
+[waypoint_follower-5] [INFO] [1794918455.364844998] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918455.464782039] [waypoint_follower]: Following waypoint 303
+[waypoint_follower-5] [INFO] [1794918456.868810331] [waypoint_follower]: Following waypoint 304
+[waypoint_follower-5] [INFO] [1794918458.273639030] [waypoint_follower]: Following waypoint 305
+[waypoint_follower-5] [INFO] [1794918459.579714593] [waypoint_follower]: Following waypoint 306
+[waypoint_follower-5] [INFO] [1794918461.082626661] [waypoint_follower]: Following waypoint 307
+[waypoint_follower-5] [INFO] [1794918462.587756771] [waypoint_follower]: Following waypoint 308
+[waypoint_follower-5] [INFO] [1794918464.193867904] [waypoint_follower]: Following waypoint 309
+[waypoint_follower-5] [INFO] [1794918465.697917246] [waypoint_follower]: Following waypoint 310
+[waypoint_follower-5] [INFO] [1794918467.201812996] [waypoint_follower]: Following waypoint 311
+[waypoint_follower-5] [INFO] [1794918468.708114177] [waypoint_follower]: Following waypoint 312
+[waypoint_follower-5] [INFO] [1794918470.311743552] [waypoint_follower]: Following waypoint 313
+[traffic_signal-4] [INFO] [1794918471.314553616] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=427.0 s
+[waypoint_follower-5] [INFO] [1794918471.414642546] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918471.816210901] [waypoint_follower]: Following waypoint 314
+[waypoint_follower-5] [INFO] [1794918473.221629081] [waypoint_follower]: Following waypoint 315
+[traffic_signal-4] [INFO] [1794918474.324499184] [traffic_signal]: Vehicle RED; pedestrian WALK at t=430.0 s
+[waypoint_follower-5] [INFO] [1794918474.424612778] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918474.624767956] [waypoint_follower]: Following waypoint 316
+[waypoint_follower-5] [INFO] [1794918476.029881308] [waypoint_follower]: Following waypoint 317
+[waypoint_follower-5] [INFO] [1794918477.634904904] [waypoint_follower]: Following waypoint 318
+[waypoint_follower-5] [INFO] [1794918478.136871199] [waypoint_follower]: Following waypoint 319
+[waypoint_follower-5] [INFO] [1794918478.739115454] [waypoint_follower]: Following waypoint 320
+[waypoint_follower-5] [INFO] [1794918479.440782497] [waypoint_follower]: Following waypoint 321
+[waypoint_follower-5] [INFO] [1794918480.042686559] [waypoint_follower]: Following waypoint 322
+[waypoint_follower-5] [INFO] [1794918480.745822032] [waypoint_follower]: Following waypoint 323
+[waypoint_follower-5] [INFO] [1794918481.446842568] [waypoint_follower]: Following waypoint 324
+[waypoint_follower-5] [INFO] [1794918482.148599762] [waypoint_follower]: Rearmed central signal for return approach
+[waypoint_follower-5] [INFO] [1794918482.149093839] [waypoint_follower]: Following waypoint 325
+[waypoint_follower-5] [INFO] [1794918482.851810287] [waypoint_follower]: Following waypoint 326
+[waypoint_follower-5] [INFO] [1794918483.453069889] [waypoint_follower]: Following waypoint 327
+[waypoint_follower-5] [INFO] [1794918484.557722872] [waypoint_follower]: Following waypoint 328
+[traffic_signal-4] [INFO] [1794918484.958767823] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=440.6 s
+[waypoint_follower-5] [INFO] [1794918485.661832501] [waypoint_follower]: Following waypoint 329
+[waypoint_follower-5] [INFO] [1794918487.065896949] [waypoint_follower]: Following waypoint 330
+[waypoint_follower-5] [INFO] [1794918488.669844879] [waypoint_follower]: Following waypoint 331
+[waypoint_follower-5] [INFO] [1794918490.174783335] [waypoint_follower]: Following waypoint 332
+[waypoint_follower-5] [INFO] [1794918491.679642232] [waypoint_follower]: Following waypoint 333
+[waypoint_follower-5] [INFO] [1794918493.286615729] [waypoint_follower]: Following waypoint 334
+[waypoint_follower-5] [INFO] [1794918494.788746776] [waypoint_follower]: Following waypoint 335
+[traffic_signal-4] [INFO] [1794918498.400738281] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=454.0 s
+[waypoint_follower-5] [INFO] [1794918498.500728457] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918499.403613800] [waypoint_follower]: Following waypoint 336
+[waypoint_follower-5] [INFO] [1794918501.107587776] [waypoint_follower]: Following waypoint 337
+[waypoint_follower-5] [INFO] [1794918502.613699204] [waypoint_follower]: Following waypoint 338
+[waypoint_follower-5] [INFO] [1794918504.017970533] [waypoint_follower]: Following waypoint 339
+[waypoint_follower-5] [INFO] [1794918505.422929325] [waypoint_follower]: Following waypoint 340
+[waypoint_follower-5] [INFO] [1794918506.927615466] [waypoint_follower]: Following waypoint 341
+[waypoint_follower-5] [INFO] [1794918508.331807821] [waypoint_follower]: Following waypoint 342
+[waypoint_follower-5] [INFO] [1794918509.735305203] [waypoint_follower]: Following waypoint 343
+[waypoint_follower-5] [INFO] [1794918511.139790162] [waypoint_follower]: Following waypoint 344
+[waypoint_follower-5] [INFO] [1794918512.544731534] [waypoint_follower]: Following waypoint 345
+[waypoint_follower-5] [INFO] [1794918513.947857212] [waypoint_follower]: Following waypoint 346
+[traffic_signal-4] [INFO] [1794918514.449728795] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=470.0 s
+[waypoint_follower-5] [INFO] [1794918514.550759410] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918515.352770744] [waypoint_follower]: Following waypoint 347
+[waypoint_follower-5] [INFO] [1794918516.656870987] [waypoint_follower]: Following waypoint 348
+[traffic_signal-4] [INFO] [1794918517.459427497] [traffic_signal]: Vehicle RED; pedestrian WALK at t=473.0 s
+[waypoint_follower-5] [INFO] [1794918517.559486027] [waypoint_follower]: Traffic signal RED; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918517.961726635] [waypoint_follower]: Following waypoint 349
+[waypoint_follower-5] [INFO] [1794918519.265891569] [waypoint_follower]: Following waypoint 350
+[waypoint_follower-5] [INFO] [1794918520.569563861] [waypoint_follower]: Following waypoint 351
+[waypoint_follower-5] [INFO] [1794918521.874081307] [waypoint_follower]: Following waypoint 352
+[waypoint_follower-5] [INFO] [1794918522.976655001] [waypoint_follower]: Following waypoint 353
+[waypoint_follower-5] [INFO] [1794918523.979740735] [waypoint_follower]: Following waypoint 354
+[waypoint_follower-5] [INFO] [1794918525.183639590] [waypoint_follower]: Following waypoint 355
+[waypoint_follower-5] [INFO] [1794918525.685721818] [waypoint_follower]: Following waypoint 356
+[waypoint_follower-5] [INFO] [1794918526.289059035] [waypoint_follower]: Following waypoint 357
+[waypoint_follower-5] [INFO] [1794918526.988708017] [waypoint_follower]: Following waypoint 358
+[waypoint_follower-5] [INFO] [1794918527.690651468] [waypoint_follower]: Following waypoint 359
+[traffic_signal-4] [INFO] [1794918528.093633780] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=483.6 s
+[waypoint_follower-5] [INFO] [1794918528.393556545] [waypoint_follower]: Following waypoint 360
+[waypoint_follower-5] [INFO] [1794918529.096070223] [waypoint_follower]: Following waypoint 361
+[waypoint_follower-5] [INFO] [1794918529.697787592] [waypoint_follower]: Following waypoint 362
+[waypoint_follower-5] [INFO] [1794918530.399834804] [waypoint_follower]: Following waypoint 363
+[waypoint_follower-5] [INFO] [1794918531.000777824] [waypoint_follower]: Following waypoint 364
+[waypoint_follower-5] [INFO] [1794918532.706756323] [waypoint_follower]: Following waypoint 365
+[waypoint_follower-5] [INFO] [1794918534.311677473] [waypoint_follower]: Following waypoint 366
+[waypoint_follower-5] [INFO] [1794918535.817976104] [waypoint_follower]: Following waypoint 367
+[waypoint_follower-5] [INFO] [1794918537.220978651] [waypoint_follower]: Following waypoint 368
+[waypoint_follower-5] [INFO] [1794918538.726777018] [waypoint_follower]: Following waypoint 369
+[waypoint_follower-5] [INFO] [1794918540.230922921] [waypoint_follower]: Following waypoint 370
+[traffic_signal-4] [INFO] [1794918541.534156245] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=497.0 s
+[waypoint_follower-5] [INFO] [1794918541.634566288] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918541.734852078] [waypoint_follower]: Following waypoint 371
+[waypoint_follower-5] [INFO] [1794918543.239988752] [waypoint_follower]: Following waypoint 372
+[waypoint_follower-5] [INFO] [1794918544.844867534] [waypoint_follower]: Following waypoint 373
+[waypoint_follower-5] [INFO] [1794918546.349797642] [waypoint_follower]: Following waypoint 374
+[waypoint_follower-5] [INFO] [1794918547.853793072] [waypoint_follower]: Following waypoint 375
+[waypoint_follower-5] [INFO] [1794918549.359649063] [waypoint_follower]: Following waypoint 376
+[waypoint_follower-5] [INFO] [1794918550.863682097] [waypoint_follower]: Following waypoint 377
+[waypoint_follower-5] [INFO] [1794918552.369877349] [waypoint_follower]: Following waypoint 378
+[waypoint_follower-5] [INFO] [1794918553.672813897] [waypoint_follower]: Following waypoint 379
+[waypoint_follower-5] [INFO] [1794918554.876627359] [waypoint_follower]: Following waypoint 380
+[waypoint_follower-5] [INFO] [1794918556.181056270] [waypoint_follower]: Following waypoint 381
+[waypoint_follower-5] [INFO] [1794918557.384241827] [waypoint_follower]: Following waypoint 382
+[traffic_signal-4] [INFO] [1794918557.585652165] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=513.0 s
+[waypoint_follower-5] [INFO] [1794918557.685878552] [waypoint_follower]: Traffic signal YELLOW; speed limit 1.56 m/s
+[waypoint_follower-5] [INFO] [1794918558.789771992] [waypoint_follower]: Following waypoint 383
+[waypoint_follower-5] [INFO] [1794918559.289873809] [waypoint_follower]: Following waypoint 384
+[waypoint_follower-5] [INFO] [1794918559.892832635] [waypoint_follower]: Following waypoint 385
+[traffic_signal-4] [INFO] [1794918560.593734655] [traffic_signal]: Vehicle RED; pedestrian WALK at t=516.0 s
+[waypoint_follower-5] [INFO] [1794918560.593869874] [waypoint_follower]: Following waypoint 386
+[waypoint_follower-5] [INFO] [1794918560.696003015] [waypoint_follower]: Traffic signal RED; speed limit 1.15 m/s
+[waypoint_follower-5] [INFO] [1794918561.296696321] [waypoint_follower]: Following waypoint 387
+[waypoint_follower-5] [INFO] [1794918561.999613016] [waypoint_follower]: Following waypoint 388
+[waypoint_follower-5] [INFO] [1794918562.700727184] [waypoint_follower]: Following waypoint 389
+[waypoint_follower-5] [INFO] [1794918563.503282700] [waypoint_follower]: Following waypoint 390
+[waypoint_follower-5] [INFO] [1794918564.206785561] [waypoint_follower]: Following waypoint 391
+[waypoint_follower-5] [INFO] [1794918564.806773902] [waypoint_follower]: Following waypoint 392
+[waypoint_follower-5] [INFO] [1794918566.512705447] [waypoint_follower]: Following waypoint 393
+[waypoint_follower-5] [INFO] [1794918568.217942307] [waypoint_follower]: Following waypoint 394
+[waypoint_follower-5] [INFO] [1794918569.723593729] [waypoint_follower]: Following waypoint 395
+[waypoint_follower-5] [INFO] [1794918571.227522416] [waypoint_follower]: Following waypoint 396
+[traffic_signal-4] [INFO] [1794918571.227688925] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=526.6 s
+[waypoint_follower-5] [INFO] [1794918572.732884703] [waypoint_follower]: Following waypoint 397
+[waypoint_follower-5] [INFO] [1794918574.237944258] [waypoint_follower]: Following waypoint 398
+[waypoint_follower-5] [INFO] [1794918575.641793887] [waypoint_follower]: Following waypoint 399
+[waypoint_follower-5] [INFO] [1794918577.145697115] [waypoint_follower]: Following waypoint 400
+[waypoint_follower-5] [INFO] [1794918578.549912459] [waypoint_follower]: Following waypoint 401
+[waypoint_follower-5] [INFO] [1794918580.054837242] [waypoint_follower]: Following waypoint 402
+[waypoint_follower-5] [INFO] [1794918581.460766015] [waypoint_follower]: Following waypoint 403
+[waypoint_follower-5] [INFO] [1794918582.963689423] [waypoint_follower]: Following waypoint 404
+[waypoint_follower-5] [INFO] [1794918584.368929818] [waypoint_follower]: Following waypoint 405
+[traffic_signal-4] [INFO] [1794918584.669744775] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=540.0 s
+[waypoint_follower-5] [INFO] [1794918584.770786927] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918585.874095939] [waypoint_follower]: Following waypoint 406
+[waypoint_follower-5] [INFO] [1794918587.276780177] [waypoint_follower]: Following waypoint 407
+[waypoint_follower-5] [INFO] [1794918588.680716829] [waypoint_follower]: Following waypoint 408
+[waypoint_follower-5] [INFO] [1794918590.185864423] [waypoint_follower]: Following waypoint 409
+[waypoint_follower-5] [INFO] [1794918591.590634602] [waypoint_follower]: Following waypoint 410
+[waypoint_follower-5] [INFO] [1794918593.096465283] [waypoint_follower]: Following waypoint 411
+[waypoint_follower-5] [INFO] [1794918594.398729290] [waypoint_follower]: Following waypoint 412
+[waypoint_follower-5] [INFO] [1794918595.702821782] [waypoint_follower]: Following waypoint 413
+[waypoint_follower-5] [INFO] [1794918597.105989172] [waypoint_follower]: Following waypoint 414
+[waypoint_follower-5] [INFO] [1794918598.410740290] [waypoint_follower]: Following waypoint 415
+[waypoint_follower-5] [INFO] [1794918599.714665806] [waypoint_follower]: Following waypoint 416
+[traffic_signal-4] [INFO] [1794918600.718475029] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=556.0 s
+[waypoint_follower-5] [INFO] [1794918600.818553568] [waypoint_follower]: Traffic signal YELLOW; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918601.018649322] [waypoint_follower]: Following waypoint 417
+[waypoint_follower-5] [INFO] [1794918602.523898524] [waypoint_follower]: Following waypoint 418
+[waypoint_follower-5] [INFO] [1794918603.024855997] [waypoint_follower]: Following waypoint 419
+[waypoint_follower-5] [INFO] [1794918603.630072624] [waypoint_follower]: Following waypoint 420
+[traffic_signal-4] [INFO] [1794918603.729430165] [traffic_signal]: Vehicle RED; pedestrian WALK at t=559.0 s
+[waypoint_follower-5] [INFO] [1794918603.829631077] [waypoint_follower]: Traffic signal RED; speed limit 1.15 m/s
+[waypoint_follower-5] [INFO] [1794918604.429643122] [waypoint_follower]: Following waypoint 421
+[waypoint_follower-5] [INFO] [1794918605.232654370] [waypoint_follower]: Following waypoint 422
+[waypoint_follower-5] [INFO] [1794918605.934658990] [waypoint_follower]: Following waypoint 423
+[waypoint_follower-5] [INFO] [1794918606.736808033] [waypoint_follower]: Following waypoint 424
+[waypoint_follower-5] [INFO] [1794918607.439007398] [waypoint_follower]: Following waypoint 425
+[waypoint_follower-5] [INFO] [1794918608.239841221] [waypoint_follower]: Following waypoint 426
+[waypoint_follower-5] [INFO] [1794918608.842691085] [waypoint_follower]: Following waypoint 427
+[waypoint_follower-5] [INFO] [1794918610.447885782] [waypoint_follower]: Following waypoint 428
+[waypoint_follower-5] [INFO] [1794918612.054783604] [waypoint_follower]: Following waypoint 429
+[waypoint_follower-5] [INFO] [1794918613.758575621] [waypoint_follower]: Following waypoint 430
+[traffic_signal-4] [INFO] [1794918614.359464173] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=569.6 s
+[waypoint_follower-5] [INFO] [1794918615.363087512] [waypoint_follower]: Following waypoint 431
+[waypoint_follower-5] [INFO] [1794918616.868837513] [waypoint_follower]: Following waypoint 432
+[waypoint_follower-5] [INFO] [1794918618.273882411] [waypoint_follower]: Following waypoint 433
+[waypoint_follower-5] [INFO] [1794918619.677585560] [waypoint_follower]: Following waypoint 434
+[waypoint_follower-5] [INFO] [1794918621.183062926] [waypoint_follower]: Following waypoint 435
+[waypoint_follower-5] [INFO] [1794918622.686897241] [waypoint_follower]: Following waypoint 436
+[waypoint_follower-5] [INFO] [1794918624.292796404] [waypoint_follower]: Following waypoint 437
+[waypoint_follower-5] [INFO] [1794918625.797662394] [waypoint_follower]: Following waypoint 438
+[waypoint_follower-5] [INFO] [1794918627.302673069] [waypoint_follower]: Following waypoint 439
+[traffic_signal-4] [INFO] [1794918627.803423521] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=583.0 s
+[waypoint_follower-5] [INFO] [1794918627.904558570] [waypoint_follower]: Traffic signal GREEN; speed limit 2.00 m/s
+[waypoint_follower-5] [INFO] [1794918628.806670756] [waypoint_follower]: Following waypoint 440
+[waypoint_follower-5] [INFO] [1794918630.310858736] [waypoint_follower]: Following waypoint 441
+[waypoint_follower-5] [INFO] [1794918631.814779804] [waypoint_follower]: Following waypoint 442
+[waypoint_follower-5] [INFO] [1794918633.219865895] [waypoint_follower]: Following waypoint 443
+[waypoint_follower-5] [INFO] [1794918634.625773317] [waypoint_follower]: Following waypoint 444
+[waypoint_follower-5] [INFO] [1794918636.129639308] [waypoint_follower]: Following waypoint 445
+[waypoint_follower-5] [INFO] [1794918637.633898210] [waypoint_follower]: Following waypoint 446
+[waypoint_follower-5] [INFO] [1794918638.134681639] [waypoint_follower]: Following waypoint 447
+[waypoint_follower-5] [INFO] [1794918638.736828880] [waypoint_follower]: Following waypoint 448
+[waypoint_follower-5] [INFO] [1794918639.439984566] [waypoint_follower]: Following waypoint 449
+[waypoint_follower-5] [INFO] [1794918640.141799456] [waypoint_follower]: Following waypoint 450
+[waypoint_follower-5] [INFO] [1794918640.843673931] [waypoint_follower]: Following waypoint 451
+[waypoint_follower-5] [INFO] [1794918641.545584804] [waypoint_follower]: Following waypoint 452
+[waypoint_follower-5] [INFO] [1794918642.147560676] [waypoint_follower]: Rearmed central signal for return approach
+[waypoint_follower-5] [INFO] [1794918642.248992308] [waypoint_follower]: Following waypoint 453
+[waypoint_follower-5] [INFO] [1794918642.848737777] [waypoint_follower]: Following waypoint 454
+[waypoint_follower-5] [INFO] [1794918643.552080759] [waypoint_follower]: Following waypoint 455
+[traffic_signal-4] [INFO] [1794918643.852745498] [traffic_signal]: Vehicle YELLOW; pedestrian DONT_WALK at t=599.0 s
+[waypoint_follower-5] [INFO] [1794918643.852892800] [waypoint_follower]: Final waypoint reached at x=-30.58, y=-2.01; vehicle stopped
+[traffic_signal-4] [INFO] [1794918646.862654843] [traffic_signal]: Vehicle RED; pedestrian WALK at t=602.0 s
+[route_monitor-6] [INFO] [1794918653.460792911] [route_monitor]: Route result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour_signal_long/grand_tour_signal/route.json; max corner error=1.56 m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [safety_monitor-10]: sending signal 'SIGINT' to process[safety_monitor-10]
+[INFO] [signal_crossing-9]: sending signal 'SIGINT' to process[signal_crossing-9]
+[INFO] [red_stop_monitor-8]: sending signal 'SIGINT' to process[red_stop_monitor-8]
+[INFO] [connected_lane_monitor-7]: sending signal 'SIGINT' to process[connected_lane_monitor-7]
+[INFO] [route_monitor-6]: sending signal 'SIGINT' to process[route_monitor-6]
+[INFO] [waypoint_follower-5]: sending signal 'SIGINT' to process[waypoint_follower-5]
+[INFO] [traffic_signal-4]: sending signal 'SIGINT' to process[traffic_signal-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1794918653.848511666] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [robot_state_publisher-2]: process has died [pid 31978, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --params-file /tmp/launch_params_7ef7xj84'].
+[connected_lane_monitor-7] [INFO] [1794918653.960547158] [connected_lane_monitor]: Painted-lane result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/connected_grand_tour_signal_long/grand_tour_signal/lane_lines.json; passed=True
+[INFO] [signal_crossing-9]: process has finished cleanly [pid 31992]
+[INFO] [red_stop_monitor-8]: process has finished cleanly [pid 31990]
+[INFO] [waypoint_follower-5]: process has finished cleanly [pid 31984]
+[INFO] [traffic_signal-4]: process has finished cleanly [pid 31982]
+[INFO] [connected_lane_monitor-7]: process has finished cleanly [pid 31988]
+[INFO] [safety_monitor-10]: process has finished cleanly [pid 31994]
+[INFO] [route_monitor-6]: process has finished cleanly [pid 31986]
+[INFO] [gzserver-1]: process has finished cleanly [pid 31976]

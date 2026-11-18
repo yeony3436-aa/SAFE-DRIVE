@@ -105,6 +105,97 @@ def main():
     write_route('straight_loop', straight,
                 extra_parameters={'max_lateral_acceleration': 0.45})
 
+    # Traverse the central left, straight and right movements in one mission,
+    # then visit the remaining southeast corner before returning to START.
+    east_south = approach + [(12.0, -1.75), (25.0, -1.75),
+                             (30.25, -1.75)]
+    east_south += arc((30.25, -5.75), 4.0, math.pi / 2, 0)
+    east_south += [(34.25, -20.0), (34.25, -40.0), (34.25, -50.25)]
+    east_south += arc((30.25, -50.25), 4.0, 0, -math.pi / 2)
+    east_south += [(-15.0, -54.25), (-30.25, -54.25)]
+    east_south += arc((-30.25, -50.25), 4.0, -math.pi / 2, -math.pi)
+    east_south += [(-34.25, -35.0), (-34.25, -15.0), (-34.25, -5.75)]
+    east_south += arc((-30.25, -5.75), 4.0, math.pi, math.pi / 2)
+    # A short straight exit, as in the right loop, lets the chassis align
+    # with the lane before the final stop instead of stopping mid-bend.
+    east_south += [(-27.0, -1.75)]
+    write_route('grand_tour', left + straight + right + east_south,
+                extra_parameters={
+                    'target_speed': 2.0,
+                    'max_linear_speed': 2.0,
+                    'path_heading_gain': 1.0,
+                    'max_lateral_acceleration': 0.33,
+                    'max_steer': 0.70,
+                })
+
+    # Integrated course over the whole map: accelerate on the straight road,
+    # turn left into the grid, left again, two right turns, the central
+    # signal, the unsignalized crossing with its mandatory stop, a right turn,
+    # the curve, and a final stop on the straight road.
+    straight_y = -101.75
+    course = [(-200.0, straight_y), (-120.0, straight_y), (-40.0, straight_y),
+              (-12.0, straight_y), (-1.75, straight_y)]
+    course += arc((-1.75, -96.25), 5.5, -math.pi / 2, 0)
+    course += [(3.75, -85.0), (3.75, -70.0), (3.75, -61.75)]
+    course += arc((-3.75, -61.75), 7.5, 0, math.pi / 2)
+    course += [(-15.0, -54.25), (-30.25, -54.25)]
+    course += arc((-30.25, -50.25), 4.0, -math.pi / 2, -math.pi)
+    course += [(-34.25, -35.0), (-34.25, -15.0), (-34.25, -5.75)]
+    course += arc((-30.25, -5.75), 4.0, math.pi, math.pi / 2)
+    course += [(-25.0, -1.75), (-15.0, -1.75), (-9.0, -1.75), (-1.75, -1.75),
+               (12.0, -1.75), (18.0, -1.75), (23.0, -1.75), (30.25, -1.75)]
+    # The grand tour's 4 m bend finishes inside the junction; wider bends
+    # (4.6 m, 5.5 m) left the inner rear corner over the east road's edge
+    # line where its paint starts (2026-11-17 course runs).
+    course += arc((30.25, -5.75), 4.0, math.pi / 2, 0)
+    course += [(34.25, -20.0), (34.25, -40.0), (34.25, -60.0)]
+    # Southbound lane of the curve: 1.75 m outside its 40 m centreline.
+    course += arc((76.0, -60.0), 41.75, math.pi, 1.5 * math.pi, segments=18)
+    course += [(90.0, straight_y), (110.0, straight_y)]
+    write_route('full_course', course, start=(-230.0, straight_y),
+                extra_parameters={
+                    'target_speed': 10.0,
+                    'max_linear_speed': 10.0,
+                    # Grid streets and the link keep the speed the grid routes
+                    # were validated at; the curve gets its own cap.
+                    # Tighter caps before the left turn off the straight road
+                    # and the right turn onto the east road, where 2 m/s ran
+                    # wide in the first course runs (2026-11-17).
+                    'speed_limit_zones': [-45.0, 45.0, -96.0, 62.0, 2.0,
+                                          30.0, 82.0, -97.0, -55.0, 4.0,
+                                          -12.0, 8.0, -106.0, -96.0, 1.2,
+                                          26.0, 40.0, -12.0, 2.0, 1.2,
+                                          # Signal approach at the validated
+                                          # 1.2 m/s: a red stop from 1.65 m/s
+                                          # rolled back 0.45 m and the steering
+                                          # then did not respond for ~30 s.
+                                          -32.0, -9.0, -4.0, 0.5, 1.2,
+                                          # Final approach: arrive slowly so the
+                                          # stop does not roll past the goal.
+                                          95.0, 120.0, -106.0, -96.0, 2.0],
+                    # Lane holding on the straight road only (it is lane-gated).
+                    'straight_tracking_enabled': True,
+                    'straight_end_x': -14.0,
+                    'straight_lane_y': straight_y,
+                    'straight_lateral_gain': 0.06,
+                    'straight_heading_gain': 0.7,
+                    'max_linear_deceleration': 0.8,
+                    'max_angular_speed': 2.5,
+                    'path_heading_gain': 1.0,
+                    'max_lateral_acceleration': 0.36,
+                    'max_steer': 0.70,
+                    'yield_enabled': True,
+                    'yield_line_x': 22.75,
+                    'yield_front_offset': 2.1,
+                    'yield_line_margin': 1.2,
+                    'yield_stop_min_gap': 0.6,
+                    'yield_timeout': 1.0,
+                    'yield_deceleration': 0.4,
+                    'yield_approach_window': 3.0,
+                    'yield_stop_speed': 0.15,
+                    'yield_hold_seconds': 1.5,
+                })
+
     outer_right = [(12.0, -1.75), (18.0, -1.75), (23.0, -1.75),
                    (29.65, -1.75)]
     outer_right += arc((29.65, -6.35), 4.6, math.pi / 2, 0)
@@ -115,8 +206,12 @@ def main():
                     'yield_line_x': 22.75,
                     'yield_front_offset': 2.1,
                     'yield_line_margin': 1.2,
+                    'yield_stop_min_gap': 0.6,
                     'yield_timeout': 1.0,
                     'yield_deceleration': 0.4,
+                    'yield_approach_window': 3.0,
+                    'yield_stop_speed': 0.15,
+                    'yield_hold_seconds': 1.5,
                 })
 
 

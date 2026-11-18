@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><clipPath id="c0"><rect x="1016.8" y="277.2" width="600" height="485" rx="16"/></clipPath></defs><rect width="1920" height="1080" fill="rgb(243, 238, 227)"/>
+<rect x="128" y="110.6" width="18" height="18" rx="9" fill="rgb(217, 96, 76)"/>
+<rect x="154" y="110.6" width="18" height="18" rx="9" fill="rgb(242, 184, 75)"/>
+<rect x="180" y="110.6" width="18" height="18" rx="9" fill="rgb(78, 154, 133)"/>
+<text x="214" y="130.6" font-family="Noto Sans KR" font-size="26" font-weight="500" fill="rgb(107, 119, 133)" xml:space="preserve">5. 시범 실험 결과</text>
+<text x="128" y="230.1" font-family="Noto Sans KR" font-size="56" font-weight="700" fill="rgb(47, 58, 70)" xml:space="preserve">가림 시범 실험: 결과를 보고 실험 설계를 고쳤다</text>
+<rect x="129" y="278.2" width="854.8" height="186.8" rx="19" fill="rgb(255, 253, 248)" stroke="rgb(228, 222, 210)" stroke-width="2"/>
+<rect x="162" y="307.2" width="284.7" height="40.8" rx="10" fill="rgb(228, 222, 210)"/>
+<text x="178" y="337.2" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="rgb(74, 85, 99)" xml:space="preserve">1차 · 항상 정지하는 차량</text>
+<text x="162" y="388.6" font-family="Noto Sans KR" font-size="26" font-weight="400" fill="rgb(74, 85, 99)" xml:space="preserve">16회 모두 위험 없음. 보행자가 도로에 있는 동안 차가 움직이지 않아 가림</text>
+<text x="162" y="427.6" font-family="Noto Sans KR" font-size="26" font-weight="400" fill="rgb(74, 85, 99)" xml:space="preserve">이 영향을 주지 못함</text>
+<rect x="129" y="483" width="854.8" height="186.8" rx="19" fill="rgb(255, 253, 248)" stroke="rgb(228, 222, 210)" stroke-width="2"/>
+<rect x="162" y="512" width="211.8" height="40.8" rx="10" fill="rgb(248, 227, 181)"/>
+<text x="178" y="542" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="rgb(122, 84, 16)" xml:space="preserve">2차 · 양보형 차량</text>
+<text x="162" y="593.4" font-family="Noto Sans KR" font-size="26" font-weight="400" fill="rgb(74, 85, 99)" xml:space="preserve">64회 중 위험 16%. 그러나 밴 간격과 상관없이 결과가 같음 → 원인: 진입</text>
+<text x="162" y="632.4" font-family="Noto Sans KR" font-size="26" font-weight="400" fill="rgb(74, 85, 99)" xml:space="preserve">후에는 보행자를 확인하지 않음</text>
+<rect x="129" y="687.8" width="854.8" height="186.8" rx="19" fill="rgb(227, 241, 236)" stroke="rgb(185, 220, 207)" stroke-width="2"/>
+<rect x="162" y="716.8" width="320.2" height="40.8" rx="10" fill="rgb(213, 235, 227)"/>
+<text x="178" y="746.8" font-family="Noto Sans KR" font-size="24" font-weight="700" fill="rgb(46, 100, 85)" xml:space="preserve">3차 · 진입 후 비상 정지 추가</text>
+<text x="162" y="798.2" font-family="Noto Sans KR" font-size="26" font-weight="400" fill="rgb(74, 85, 99)" xml:space="preserve">64회 중 위험 25% (모두 충돌). 빠를수록, 밴이 횡단보도에 가까울수록 위</text>
+<text x="162" y="837.2" font-family="Noto Sans KR" font-size="26" font-weight="400" fill="rgb(74, 85, 99)" xml:space="preserve">험 증가</text>
+<rect x="1016.8" y="277.2" width="600" height="485" rx="16" fill="rgb(255, 255, 255)"/>
+<g clip-path="url(#c0)"><svg x="1016.8" y="277.2" width="600" height="485" viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet" font-family="Noto Sans KR">
+<rect width="520" height="420" fill="#FFFFFF"/>
+<rect x="72.0" y="279.0" width="104.5" height="83.0" rx="5" fill="#4E9A85" fill-opacity="0.45"/>
+<text x="124.2" y="325.5" text-anchor="middle" font-size="14" fill="#2F3A46">0/4</text>
+<rect x="72.0" y="192.0" width="104.5" height="83.0" rx="5" fill="#4E9A85" fill-opacity="0.45"/>
+<text x="124.2" y="238.5" text-anchor="middle" font-size="14" fill="#2F3A46">0/4</text>
+<rect x="72.0" y="105.0" width="104.5" height="83.0" rx="5" fill="#4E9A85" fill-opacity="0.45"/>
+<text x="124.2" y="151.5" text-anchor="middle" font-size="14" fill="#2F3A46">0/4</text>
+<rect x="72.0" y="18.0" width="104.5" height="83.0" rx="5" fill="#4E9A85" fill-opacity="0.45"/>
+<text x="124.2" y="64.5" text-anchor="middle" font-size="14" fill="#2F3A46">0/4</text>
+<rect x="180.5" y="279.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="232.8" y="325.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<rect x="180.5" y="192.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="232.8" y="238.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<rect x="180.5" y="105.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="232.8" y="151.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<rect x="180.5" y="18.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="232.8" y="64.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<rect x="289.0" y="279.0" width="104.5" height="83.0" rx="5" fill="#D9604C" fill-opacity="0.68"/>
+<text x="341.2" y="325.5" text-anchor="middle" font-size="14" fill="#2F3A46">2/4</text>
+<rect x="289.0" y="192.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="341.2" y="238.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<rect x="289.0" y="105.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="341.2" y="151.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<rect x="289.0" y="18.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="341.2" y="64.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<rect x="397.5" y="279.0" width="104.5" height="83.0" rx="5" fill="#D9604C" fill-opacity="0.68"/>
+<text x="449.8" y="325.5" text-anchor="middle" font-size="14" fill="#2F3A46">2/4</text>
+<rect x="397.5" y="192.0" width="104.5" height="83.0" rx="5" fill="#D9604C" fill-opacity="0.68"/>
+<text x="449.8" y="238.5" text-anchor="middle" font-size="14" fill="#2F3A46">2/4</text>
+<rect x="397.5" y="105.0" width="104.5" height="83.0" rx="5" fill="#D9604C" fill-opacity="0.68"/>
+<text x="449.8" y="151.5" text-anchor="middle" font-size="14" fill="#2F3A46">2/4</text>
+<rect x="397.5" y="18.0" width="104.5" height="83.0" rx="5" fill="#F2B84B" fill-opacity="0.51"/>
+<text x="449.8" y="64.5" text-anchor="middle" font-size="14" fill="#2F3A46">1/4</text>
+<text x="70.0" y="384" text-anchor="middle" font-size="12" fill="#6B7785">1.0</text>
+<text x="62" y="368.0" text-anchor="end" font-size="12" fill="#6B7785">0.0</text>
+<text x="178.5" y="384" text-anchor="middle" font-size="12" fill="#6B7785">1.6</text>
+<text x="62" y="281.0" text-anchor="end" font-size="12" fill="#6B7785">0.8</text>
+<text x="287.0" y="384" text-anchor="middle" font-size="12" fill="#6B7785">2.2</text>
+<text x="62" y="194.0" text-anchor="end" font-size="12" fill="#6B7785">1.5</text>
+<text x="395.5" y="384" text-anchor="middle" font-size="12" fill="#6B7785">2.9</text>
+<text x="62" y="107.0" text-anchor="end" font-size="12" fill="#6B7785">2.2</text>
+<text x="504.0" y="384" text-anchor="middle" font-size="12" fill="#6B7785">3.5</text>
+<text x="62" y="20.0" text-anchor="end" font-size="12" fill="#6B7785">3.0</text>
+<text x="295.0" y="408" text-anchor="middle" font-size="14" fill="#2F3A46">자차 속도 (m/s)</text>
+<text x="18" y="182.0" text-anchor="middle" font-size="14" fill="#2F3A46" transform="rotate(-90 18 182.0)">밴-횡단보도 간격 (m)</text>
+</svg></g>
+<text x="1016.8" y="809.2" font-family="Noto Sans KR" font-size="24" font-weight="400" fill="rgb(107, 119, 133)" xml:space="preserve">3차 위험 지도 (칸 숫자 = 위험 / 실행, 보행자 출발 시점 4단계 합산)</text>
+<rect x="1017.8" y="836.8" width="773.2" height="92.4" rx="15" fill="rgb(255, 253, 248)" stroke="rgb(228, 222, 210)" stroke-width="2"/>
+<text x="1048.8" y="896.6" font-family="Noto Sans KR" font-size="32" font-weight="500" fill="rgb(47, 58, 70)" xml:space="preserve">측정 결과로 설계의 문제를 찾아 고쳤다</text></svg>

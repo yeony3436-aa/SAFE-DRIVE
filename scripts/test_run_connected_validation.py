@@ -30,6 +30,33 @@ class ConnectedResultTests(unittest.TestCase):
         results['lane_result_file']['passed'] = False
         self.assertFalse(observed_pass(case, results))
 
+    def test_grand_tour_requires_all_map_regions(self):
+        case = {'pedestrian': False, 'expected': {},
+                'required_regions_m': [[-36.0, 56.0], [36.0, -56.0]],
+                'region_radius_m': 9.0}
+        route = {'passed': True, 'trace_1hz': [
+            {'x': -34.0, 'y': 55.0}, {'x': 34.0, 'y': -54.0}]}
+        self.assertTrue(observed_pass(case, {'result_file': route}))
+        route['trace_1hz'].pop()
+        self.assertFalse(observed_pass(case, {'result_file': route}))
+
+    def test_signal_grand_tour_also_requires_regions(self):
+        case = {'pedestrian': True, 'expected': {'result_file': 'route.json'},
+                'required_regions_m': [[36.0, -56.0]],
+                'region_radius_m': 9.0}
+        results = {
+            'red_result_file': {'passed': True, 'end_sim_time': 10.0},
+            'pedestrian_result_file': {'completed': True},
+            'pedestrian_safety_file': {
+                'scenario_completed': True, 'collision': False,
+                'min_distance': 5.0},
+            'result_file': {'passed': True, 'end_sim_time': 100.0,
+                            'trace_1hz': [{'x': 34.0, 'y': -54.0}]},
+        }
+        self.assertTrue(observed_pass(case, results))
+        results['result_file']['trace_1hz'] = []
+        self.assertFalse(observed_pass(case, results))
+
     def test_red_requires_painted_lines(self):
         case = {'pedestrian': True, 'expected': {
             'lane_result_file': 'lane.json'}}

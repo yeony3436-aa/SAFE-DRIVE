@@ -1,0 +1,70 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/.ros/log/2026-11-16-02-57-12-247607-suyeon-IdeaPad-5-Pro-14ACN6-70443
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [70447]
+[INFO] [robot_state_publisher-2]: process started with pid [70449]
+[INFO] [spawn_entity.py-3]: process started with pid [70451]
+[INFO] [traffic_signal-4]: process started with pid [70453]
+[INFO] [sensor_perception-5]: process started with pid [70455]
+[INFO] [waypoint_follower-6]: process started with pid [70457]
+[INFO] [route_monitor-7]: process started with pid [70459]
+[robot_state_publisher-2] [INFO] [1794765432.971705702] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1794765432.971826222] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794765432.971839137] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1794765432.971846972] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1794765432.971854757] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1794765432.971862241] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794765432.971869936] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1794765432.971877831] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794765432.971884103] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1794765432.971890355] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1794765432.971897849] [robot_state_publisher]: got segment rear_right_wheel
+[spawn_entity.py-3] [INFO] [1794765433.795734442] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794765433.796109890] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794765433.798292763] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794765433.809208402] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794765433.809628194] [spawn_entity]: Waiting for service /spawn_entity
+[waypoint_follower-6] [INFO] [1794765433.811142580] [waypoint_follower]: Loaded 22 waypoints; target_speed=8.00 m/s
+[gzserver-1] [INFO] [1794765434.263920169] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1794765434.264537409] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794765434.314208980] [spawn_entity]: Calling service /spawn_entity
+[waypoint_follower-6] [INFO] [1794765434.367327712] [waypoint_follower]: Waiting for ego odometry
+[sensor_perception-5] [INFO] [1794765434.382117406] [camera_signal_perception]: Sensor observation UNKNOWN
+[traffic_signal-4] [INFO] [1794765434.484027106] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=0.0 s
+[gzserver-1] [INFO] [1794765435.086443314] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1794765435.240722168] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1794765435.247726158] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1794765435.363200356] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1794765435.364263749] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1794765435.366040937] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1794765435.366583775] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1794765435.368599779] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[traffic_signal-4] [INFO] [1794765435.389174593] [traffic_signal]: Ego odometry ready; starting signal cycle
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 70451]
+[traffic_signal-4] [INFO] [1794765435.421046705] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=0.0 s
+[waypoint_follower-6] [INFO] [1794765435.421352419] [waypoint_follower]: Traffic signal RED; speed limit 2.25 m/s
+[waypoint_follower-6] [INFO] [1794765435.421987854] [waypoint_follower]: Following waypoint 4
+[waypoint_follower-6] [INFO] [1794765435.521323961] [waypoint_follower]: Traffic signal UNKNOWN; speed limit 2.25 m/s
+[sensor_perception-5] [INFO] [1794765435.623440252] [camera_signal_perception]: Sensor observation GREEN
+[waypoint_follower-6] [INFO] [1794765435.722117770] [waypoint_follower]: Traffic signal GREEN; speed limit 2.25 m/s
+[waypoint_follower-6] [INFO] [1794765444.825316597] [waypoint_follower]: Following waypoint 5
+[sensor_perception-5] [INFO] [1794765449.327782833] [camera_signal_perception]: Sensor observation UNKNOWN
+[waypoint_follower-6] [INFO] [1794765449.427801215] [waypoint_follower]: Traffic signal UNKNOWN; speed limit 0.80 m/s
+[waypoint_follower-6] [INFO] [1794765449.927657676] [waypoint_follower]: Following waypoint 6
+[waypoint_follower-6] [INFO] [1794765452.430202007] [waypoint_follower]: Following waypoint 7
+[waypoint_follower-6] [INFO] [1794765454.231131652] [waypoint_follower]: Following waypoint 8
+[waypoint_follower-6] [INFO] [1794765456.231590297] [waypoint_follower]: Following waypoint 9
+[waypoint_follower-6] [INFO] [1794765458.432809614] [waypoint_follower]: Following waypoint 10
+[waypoint_follower-6] [INFO] [1794765460.533804895] [waypoint_follower]: Following waypoint 11
+[waypoint_follower-6] [INFO] [1794765462.335099886] [waypoint_follower]: Following waypoint 12
+[waypoint_follower-6] [INFO] [1794765464.035012583] [waypoint_follower]: Following waypoint 13
+[waypoint_follower-6] [INFO] [1794765469.138140445] [waypoint_follower]: Following waypoint 14
+[waypoint_follower-6] [INFO] [1794765473.540002329] [waypoint_follower]: Following waypoint 15
+[waypoint_follower-6] [INFO] [1794765478.142453610] [waypoint_follower]: Following waypoint 16
+[waypoint_follower-6] [INFO] [1794765482.644609968] [waypoint_follower]: Following waypoint 17
+[waypoint_follower-6] [INFO] [1794765487.046810086] [waypoint_follower]: Following waypoint 18
+[waypoint_follower-6] [INFO] [1794765490.047655751] [waypoint_follower]: Following waypoint 19
+[waypoint_follower-6] [INFO] [1794765493.249037576] [waypoint_follower]: Following waypoint 20
+[waypoint_follower-6] [INFO] [1794765496.852329691] [waypoint_follower]: Following waypoint 21
+[waypoint_follower-6] [INFO] [1794765499.454113051] [waypoint_follower]: Following waypoint 22
+[waypoint_follower-6] [INFO] [1794765503.455931446] [waypoint_follower]: Final waypoint reached at x=0.26, y=-29.31; vehicle stopped
+[route_monitor-7] [INFO] [1794765511.742733951] [route_monitor]: Route result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/lighting_update_20261116/signal_green_camera/route_result.json; max corner error=1.70 m

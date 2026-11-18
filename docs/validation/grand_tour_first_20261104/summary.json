@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "connected_scene_validation",
+  "started_utc": "2026-11-03T17:35:22+00:00",
+  "config_file": "/home/suyeon/workspace/SAFE_DRIVE/config/connected_validation.yaml",
+  "config_sha256": "0c3b2064321b2707b8b3a0d17072f03f9e3125aa1651147d30b824fd53f3820b",
+  "git_commit": "5369cdb066b8fe3e994fb443c90b29767267487d",
+  "working_tree_dirty": true,
+  "ros_distro": "humble",
+  "cases": [
+    {
+      "case": "grand_tour",
+      "passed": false,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/grand_tour_first_20261104/grand_tour/record.json",
+      "error": null
+    }
+  ],
+  "finished_utc": "2026-11-03T17:37:50+00:00",
+  "passed": false
+}

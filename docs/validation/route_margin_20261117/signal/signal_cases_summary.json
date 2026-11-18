@@ -1,0 +1,13 @@
+{
+  "timed_default_right_loop": {
+    "args": [],
+    "waited_for": [
+      "result"
+    ],
+    "missing": [],
+    "passed": true,
+    "median_real_time_factor": 0.8001561905000001,
+    "elapsed_wall_s": 187.3,
+    "our_nodes_died": []
+  }
+}

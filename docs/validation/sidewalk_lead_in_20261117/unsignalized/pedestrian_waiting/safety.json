@@ -1,0 +1,14 @@
+{
+  "collision": false,
+  "ego_speed_at_crossing_end_mps": 0.04630330884115763,
+  "ego_x_at_crossing_start_m": 31.495321713908616,
+  "emergency_braking": true,
+  "min_distance": 2.5119446566418535,
+  "min_ttc": 4.751987024919716,
+  "minimum_front_gap_during_crossing_m": -9.36725879928839,
+  "rear_clearance_at_crossing_start_m": 0.5953380288275347,
+  "scenario_completed": true,
+  "scenario_id": "UNSIGNALIZED-PEDESTRIAN_WAITING",
+  "state": "COMPLETED",
+  "end_sim_time": 36.0
+}

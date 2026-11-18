@@ -572,3 +572,162 @@ still recorded contact near the lane center, with front gap reduced from
 0.318 m to 0.166 m. The [new forward frame](quality_demo_visual_contact_radius_20261104/contact_camera.png)
 shows the pedestrian closer to the camera. The external GUI view remains
 unverified by this agent; visible contact quality is still in progress.
+
+## 2026-11-04 — one continuous connected-grid tour
+
+`connected_grand_tour.yaml` joins the central left, straight, and right
+movements with an additional southeast loop. The `grand_tour` case holds the
+central signal GREEN, starts at `(-30,-1.75) m`, and requires all 454
+waypoints before accepting its return to that starting point. It also checks
+the vicinity of all nine junctions, route corridor, final stop, and chassis
+overlap with paint on straight arms. This tests configured waypoint following;
+it does not make the unsignalized junctions traffic-rule aware.
+
+The [first run](grand_tour_first_20261104/summary.json) exposed an early
+completion decision when the vehicle passed its start between loops. The
+route monitor now gates completion on the follower's published waypoint
+index. With that gate, the [second run](grand_tour_progress_fix_20261104/summary.json)
+completed the route and visited every junction, but a south-road edge marking
+recorded one overlap sample, maximum `0.00445 m`. Slowing the curve profile
+then moved the limiting sample to the east-road right turn: the
+[third run](grand_tour_curve_cap_20261104/summary.json) recorded two samples,
+maximum `0.02003 m`. Increasing that turn's radius to 4.6 m worsened the
+[fourth run](grand_tour_east_radius_20261104/summary.json) to 131 overlap
+samples, maximum `0.35837 m`. All four runs are retained as failed candidates;
+route completion alone did not satisfy the independent painted-line check.
+
+The [fifth run](grand_tour_cap033_20261104/summary.json) restored the 4.0 m
+east turn and set the route's lateral-acceleration limit to 0.33 m/s². The
+fixed-GREEN grand tour **passed**: all nine junction regions were visited,
+the final goal distance was `0.148 m`, and final speed was `0.028 m/s`.
+Maximum chassis-corner route error was `1.618 m` against a `1.75 m` limit;
+there were zero route-corridor exits, zero centerline overlap samples, and
+zero lane-edge overlap samples. This one deterministic headless run validates
+the configured route under fixed GREEN. It is not a visual-quality check or
+proof of behavior at other speeds and signal phases.
+
+The first [cycling-signal tour](grand_tour_signal_20261104/summary.json)
+recorded an initial RED stop with `0.859 m` front clearance, a completed
+pedestrian crossing, no reported contact, and arrival `0.664 m` from the
+start. It failed the separate painted-line criterion at the last southwest
+turn: one edge-overlap sample measured `0.000855 m`. That run is retained as
+a failed integrated candidate; it does not establish repeated signal
+compliance at every later approach. The final southwest turn was moved
+slightly toward its lane interior for a fresh run.
+
+That [second cycling-signal run](grand_tour_signal_v2_20261104/summary.json)
+again passed route completion, initial RED stop, crossing completion, and no
+contact. It stopped `0.284 m` from the start. The lane-interior adjustment
+introduced 42 centerline-overlap samples, maximum `0.03427 m`, at the final
+southwest turn; one separate edge sample measured `0.00425 m` earlier on the
+south road. The adjustment was therefore reverted to the fixed-GREEN route
+that has a stored zero-overlap pass. The cycling-signal grand tour remains
+unverified as a complete lane-compliant case.
+
+## 2026-11-07 — mandatory stop at the unsignalized crossing
+
+The [two-case summary](unsignalized_stop_final_20261107/summary.json) and
+[per-run CSV](unsignalized_stop_final_20261107/runs.csv) record fresh headless
+Gazebo processes at the painted east-side line (`x=22.75 m`). Both cases
+requested 1.2 m/s. The acceptance rule was set before these runs: a measured
+stop of at least 1.0 s with the front at least 0.6 m behind the line, a fresh
+Gazebo model-state check at entry, no pedestrian contact, and route completion.
+The crossing case additionally required an active pedestrian stop, completed
+crossing, and actor position beyond `y=4.5 m` when the vehicle entered.
+
+| Case | Measured stop | State and actor at line entry | Minimum front gap while active | Contact | Route |
+| --- | ---: | --- | ---: | --- | --- |
+| Pedestrian crossing | 7.34 s (7.04 s while active) | `COMPLETED`, `y=5.2 m` | 0.977 m | no | passed |
+| No pedestrian | 1.92 s | `NO_PEDESTRIAN`, actor absent | not applicable | no | passed |
+
+Both entry checks had fresh model-state data. The crossing run's minimum
+actor-center distance was 7.338 m; the empty run has no pedestrian distance
+by definition. Both route monitors reached their goals with zero route
+corridor exits; maximum chassis-corner errors were 1.692 m and 1.626 m
+against a 1.75 m corridor. The median Gazebo real-time factors sampled during
+these individual runs were 0.791 and 0.789. The earlier
+`unsignalized_stop_check_20261107/` run tested the stop and release before the
+independent monitor required an actor-position check at entry; the final
+folder supersedes it for this result. After these runs, the runner was also
+given a configuration guard against pedestrian triggers below 8 m, which
+would start only after the mandatory stop; the tested default remains 9 m.
+
+The controller uses simulator model states and the configured pedestrian
+state, not camera or LiDAR perception. `collision` is a Gazebo contact event;
+minimum distance is between actor centers. These two deterministic headless
+runs validate the configured behavior, not pedestrian-detection accuracy,
+real-world safety, or GUI appearance. The pedestrian still has a fixed pose
+while its model moves across the road.
+
+## 2026-11-07 — camera and LiDAR driving decisions
+
+The [new summary](sensor_decisions_20261107/summary.json) and raw per-case
+JSON record three fresh headless Gazebo runs using `sensor_decision:=true`.
+The original stop, contact, route, and actor-at-entry acceptance checks were
+retained. The vehicle decision uses camera and LiDAR observations; independent
+monitors use Gazebo truth. Each run requested 1.2 m/s.
+
+| Case | Stop | Actor at line entry | Contact | Route |
+| --- | ---: | --- | --- | --- |
+| Pedestrian already crossing | 7.14 s | `COMPLETED`, `y=5.2 m` | no | passed |
+| Pedestrian waiting at curb | 1.94 s | `ARMED`, `y=-4.25 m` | no | passed |
+| Empty crossing | 1.94 s | no actor | no | passed |
+
+In the waiting case, an independent model-state monitor measured the vehicle
+center at `x=31.475 m` when crossing started and its rear 0.575 m beyond the
+painted crossing's far edge.
+It completed crossing later with a 2.50 m minimum measured actor-center
+distance. The crossing-first vehicle remained at least 0.977 m behind the
+line while the pedestrian was active. Median Gazebo real-time factors were
+0.812, 0.813, and 0.812 respectively. The camera node logged
+`PEDESTRIAN_CONFIRMED` in a separate live diagnostic crossing, and the
+[saved camera frame](sensor_decisions_20261107/pedestrian_camera_sample.png)
+and scan were used to calibrate its orange threshold.
+
+For the central signal, camera mode recognized fixed red and stopped with
+1.113 m front clearance before the line; fixed green led to full right-turn
+route completion. The [red stop result](sensor_decisions_20261107/signal_red_result.json),
+[green route result](sensor_decisions_20261107/signal_green_route.json), and
+camera node logs are stored with the summary. A first green attempt with the
+old near-side fixture lost the lamp near the line and stalled; moving the
+fixture beyond the crossing resolved this in the measured re-run. These
+tests validate one configured camera angle, lamp placement, pedestrian model,
+and LiDAR height. They do not establish general detection accuracy or GUI
+visual quality.
+
+## 2026-11-16 — pedestrian gait and unsignalized scene regression
+
+The procedural gait moves four visual-only limb links while the scenario
+manager moves the pedestrian. Gazebo link-state samples during `ACTIVE` showed
+188 samples and about 0.379 rad of observed angle variation for each leg.
+Three [forward-camera frames](pedestrian_gait_20261116/camera_active_2.png)
+were inspected and show changing leg poses. The original 0.28 m body collision
+cylinder remains the only pedestrian contact shape. This is a simple gait on
+the existing block model, not a realistic human animation.
+
+The [stored three-case summary](pedestrian_gait_20261116/summary.json) and raw
+per-case results all passed the existing criteria after the model change.
+Crossing-first stopped 7.14 s, kept 0.977 m minimum front gap while active,
+entered after `COMPLETED`, and finished the route without reported contact.
+Vehicle-first stopped 1.94 s, entered with the pedestrian `ARMED` at the curb,
+and the actor began crossing with 0.572 m of measured vehicle-rear clearance.
+The empty crossing stopped 1.94 s and finished the route. Median simulator
+real-time factors were 0.786, 0.786, and 0.812. The comparable pre-change
+crossing-first run measured 0.812; one run per condition cannot isolate the
+gait's performance cost from normal variation.
+
+The separate [contact-cut regression](pedestrian_gait_20261116/contact_cut/record.json)
+also passed: Gazebo reported contact, the scenario stopped on first contact,
+and the saved minimum front gap during crossing was 0.160 m. This verifies the
+contact event path after changing the model's physics setting; it does not
+establish visible mesh contact or impact dynamics.
+
+A separate GUI-enabled crossing run also passed the same behavior checks.
+The original [external Gazebo frame after crossing](pedestrian_gait_20261116/gui_after_crossing.png)
+kept the ego large but left the pedestrian small at the side of the frame.
+Changing only the connected world's GUI follow offset from `(-12, 0, 8)` to
+`(-10, -5, 6) m` placed the vehicle, yield line, and crossing actor together
+in a [frame during active crossing](pedestrian_gait_20261116/gui_active_three_quarter.png).
+That GUI-enabled rerun passed the same behavior checks. The frame shows the
+scene composition at one instant; full-motion presentation quality,
+contact-gap appearance, and impact behavior remain to be reviewed.

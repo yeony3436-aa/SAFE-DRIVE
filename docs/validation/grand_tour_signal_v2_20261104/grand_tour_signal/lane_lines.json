@@ -1,0 +1,34 @@
+{
+  "measurement": "chassis corners overlapping painted centerline or lane-edge footprints on marked straight arms; unpainted junctions excluded",
+  "markings_file": "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_sim/share/safe_drive_sim/config/connected_road_markings.json",
+  "markings_sha256": "1a3d94e86a2e6934f341d0a272cbe1870f9c2cad471d2aae4fabcacf387e4d3d",
+  "vehicle_length_m": 4.2,
+  "vehicle_width_m": 1.8,
+  "start_sim_time": 0.35500000000000004,
+  "end_sim_time": 610.015,
+  "odom_samples": 30484,
+  "checked_samples": 28556,
+  "checked_corners": 97479,
+  "centerline_overlap_samples": 42,
+  "edge_line_overlap_samples": 1,
+  "max_centerline_overlap_m": 0.034266275977392124,
+  "max_edge_line_overlap_m": 0.004250487714318574,
+  "worst_centerline_pose": {
+    "sim_time": 565.275,
+    "x": -34.123468521986915,
+    "y": -50.811445464459226,
+    "yaw": 2.110179732964338,
+    "road": "west",
+    "direction": "north"
+  },
+  "worst_edge_pose": {
+    "sim_time": 385.255,
+    "x": -3.510019900399148,
+    "y": -54.0195488008244,
+    "yaw": -2.691613144064255,
+    "road": "south",
+    "direction": "west"
+  },
+  "measurement_valid": true,
+  "passed": false
+}

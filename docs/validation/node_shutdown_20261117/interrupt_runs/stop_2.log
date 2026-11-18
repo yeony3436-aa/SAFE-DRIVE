@@ -1,0 +1,85 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/.ros/log/2026-11-17-13-43-09-226902-suyeon-IdeaPad-5-Pro-14ACN6-29914
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [29916]
+[INFO] [robot_state_publisher-2]: process started with pid [29918]
+[INFO] [spawn_entity.py-3]: process started with pid [29920]
+[INFO] [scenario_manager-4]: process started with pid [29922]
+[INFO] [safety_monitor-5]: process started with pid [29924]
+[INFO] [waypoint_follower-6]: process started with pid [29926]
+[INFO] [unsignalized_yield-7]: process started with pid [29928]
+[INFO] [unsignalized_yield_monitor-8]: process started with pid [29930]
+[INFO] [route_monitor-9]: process started with pid [29932]
+[robot_state_publisher-2] [INFO] [1794890589.979972261] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1794890589.980115015] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794890589.980137923] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1794890589.980152589] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1794890589.980167186] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1794890589.980181503] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794890589.980195611] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1794890589.980209998] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794890589.980224176] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1794890589.980238144] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1794890589.980252391] [robot_state_publisher]: got segment rear_right_wheel
+[unsignalized_yield-7] [INFO] [1794890590.476569115] [unsignalized_yield]: Yield release full_crossing; pedestrian direction +y; lane margin 1.00 m
+[unsignalized_yield-7] [INFO] [1794890590.609140157] [unsignalized_yield]: Pedestrian scenario state WAITING_FOR_EGO
+[unsignalized_yield-7] [INFO] [1794890590.609775701] [unsignalized_yield]: Crossing observation UNKNOWN
+[spawn_entity.py-3] [INFO] [1794890590.618836463] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794890590.619296149] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794890590.621274716] [spawn_entity]: Waiting for entity xml on robot_description
+[waypoint_follower-6] [INFO] [1794890590.623488365] [waypoint_follower]: Loaded 30 waypoints; target_speed=1.20 m/s
+[spawn_entity.py-3] [INFO] [1794890590.632435147] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[scenario_manager-4] [INFO] [1794890590.632618128] [scenario_manager]: UNSIGNALIZED-CROSSING-0001 state=WAITING_FOR_EGO
+[spawn_entity.py-3] [INFO] [1794890590.632824156] [spawn_entity]: Waiting for service /spawn_entity
+[scenario_manager-4] [INFO] [1794890590.633156804] [scenario_manager]: Loaded UNSIGNALIZED-CROSSING-0001 type=sudden_pedestrian seed=42
+[gzserver-1] [INFO] [1794890591.131101244] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1794890591.131756199] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794890591.137177841] [spawn_entity]: Calling service /spawn_entity
+[waypoint_follower-6] [INFO] [1794890591.236237240] [waypoint_follower]: Waiting for ego odometry
+[unsignalized_yield-7] [INFO] [1794890591.236404506] [unsignalized_yield]: Crossing observation EXPECTED_BUT_MISSING
+[gzserver-1] [INFO] [1794890591.344366838] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1794890592.056398624] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1794890592.063201158] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1794890592.178978823] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1794890592.180133333] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1794890592.182091062] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1794890592.182832683] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1794890592.184991478] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[scenario_manager-4] [INFO] [1794890592.206141401] [scenario_manager]: Pedestrian crossing configured at x=27.00 m
+[scenario_manager-4] [INFO] [1794890592.206785876] [scenario_manager]: UNSIGNALIZED-CROSSING-0001 state=ARMED
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 29920]
+[unsignalized_yield-7] [INFO] [1794890592.207266019] [unsignalized_yield]: Pedestrian scenario state ARMED
+[waypoint_follower-6] [INFO] [1794890592.244440725] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=REQUIRED
+[waypoint_follower-6] [INFO] [1794890592.245047487] [waypoint_follower]: Following waypoint 1
+[scenario_manager-4] [INFO] [1794890592.407346071] [scenario_manager]: Pedestrian spawned and scenario armed
+[gzserver-1] SAFE-Drive pedestrian appearance requested: walking_person_visual
+[unsignalized_yield-7] [INFO] [1794890592.471191827] [unsignalized_yield]: Crossing observation PEDESTRIAN_CLEAR
+[waypoint_follower-6] [INFO] [1794890592.570923059] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=CLEAR
+[gzserver-1] SAFE-Drive pedestrian appearance attached to safe_drive_pedestrian
+[waypoint_follower-6] [INFO] [1794890595.033543061] [waypoint_follower]: Following waypoint 2
+[waypoint_follower-6] [INFO] [1794890597.139222854] [waypoint_follower]: Following waypoint 3
+[waypoint_follower-6] [INFO] [1794890599.245213949] [waypoint_follower]: Following waypoint 4
+[waypoint_follower-6] [INFO] [1794890601.252027130] [waypoint_follower]: Following waypoint 5
+[scenario_manager-4] [INFO] [1794890601.954287179] [scenario_manager]: UNSIGNALIZED-CROSSING-0001 state=ACTIVE
+[unsignalized_yield-7] [INFO] [1794890601.955032604] [unsignalized_yield]: Pedestrian scenario state ACTIVE
+[unsignalized_yield-7] [INFO] [1794890601.955483602] [unsignalized_yield]: Crossing observation PEDESTRIAN_PRESENT
+[waypoint_follower-6] [INFO] [1794890602.053941907] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=REQUIRED
+[waypoint_follower-6] [INFO] [1794890604.361909457] [waypoint_follower]: Unsignalized crossing HOLDING; pedestrian=REQUIRED
+[waypoint_follower-6] [INFO] [1794890605.866515856] [waypoint_follower]: Unsignalized crossing WAITING_FOR_CLEAR; pedestrian=REQUIRED
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [route_monitor-9]: sending signal 'SIGINT' to process[route_monitor-9]
+[INFO] [unsignalized_yield_monitor-8]: sending signal 'SIGINT' to process[unsignalized_yield_monitor-8]
+[INFO] [unsignalized_yield-7]: sending signal 'SIGINT' to process[unsignalized_yield-7]
+[INFO] [waypoint_follower-6]: sending signal 'SIGINT' to process[waypoint_follower-6]
+[INFO] [safety_monitor-5]: sending signal 'SIGINT' to process[safety_monitor-5]
+[INFO] [scenario_manager-4]: sending signal 'SIGINT' to process[scenario_manager-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1794890607.043082880] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 29918]
+[INFO] [safety_monitor-5]: process has finished cleanly [pid 29924]
+[INFO] [unsignalized_yield_monitor-8]: process has finished cleanly [pid 29930]
+[INFO] [unsignalized_yield-7]: process has finished cleanly [pid 29928]
+[INFO] [route_monitor-9]: process has finished cleanly [pid 29932]
+[INFO] [waypoint_follower-6]: process has finished cleanly [pid 29926]
+[INFO] [scenario_manager-4]: process has finished cleanly [pid 29922]
+[INFO] [gzserver-1]: process has finished cleanly [pid 29916]

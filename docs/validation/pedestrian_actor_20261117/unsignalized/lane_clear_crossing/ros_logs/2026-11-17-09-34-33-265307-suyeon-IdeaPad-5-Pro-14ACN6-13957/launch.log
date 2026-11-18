@@ -1,0 +1,40 @@
+1794875673.2661748 [INFO] [launch]: All log files can be found below /home/suyeon/workspace/SAFE_DRIVE/docs/validation/pedestrian_actor_20261117/unsignalized/lane_clear_crossing/ros_logs/2026-11-17-09-34-33-265307-suyeon-IdeaPad-5-Pro-14ACN6-13957
+1794875673.2662871 [INFO] [launch]: Default logging verbosity is set to INFO
+1794875673.9718709 [INFO] [gzserver-1]: process started with pid [13959]
+1794875673.9721241 [INFO] [robot_state_publisher-2]: process started with pid [13961]
+1794875673.9722226 [INFO] [spawn_entity.py-3]: process started with pid [13963]
+1794875673.9723101 [INFO] [scenario_manager-4]: process started with pid [13965]
+1794875673.9723921 [INFO] [safety_monitor-5]: process started with pid [13967]
+1794875673.9724746 [INFO] [waypoint_follower-6]: process started with pid [13969]
+1794875673.9725542 [INFO] [sensor_perception-7]: process started with pid [13971]
+1794875673.9726307 [INFO] [unsignalized_yield_monitor-8]: process started with pid [13973]
+1794875673.9727309 [INFO] [route_monitor-9]: process started with pid [13975]
+1794875675.1570599 [gzserver-1] [INFO] [1794875675.156680803] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+1794875675.1575308 [gzserver-1] [INFO] [1794875675.157409013] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+1794875675.3691835 [gzserver-1] [INFO] [1794875675.368855746] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+1794875676.0842452 [gzserver-1] [INFO] [1794875676.083979619] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+1794875676.2064507 [gzserver-1] [WARN] [1794875676.206155458] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+1794875676.2072144 [gzserver-1] [INFO] [1794875676.207071692] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+1794875676.2089257 [gzserver-1] [INFO] [1794875676.208796040] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+1794875676.2095590 [gzserver-1] [INFO] [1794875676.209392242] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+1794875676.2121243 [gzserver-1] [INFO] [1794875676.211896695] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+1794875676.2291501 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 13963]
+1794875676.4359672 [gzserver-1] SAFE-Drive pedestrian appearance requested: walking_person_visual
+1794875676.9884493 [gzserver-1] SAFE-Drive pedestrian appearance attached to safe_drive_pedestrian
+1794875749.1795495 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1794875749.1823781 [INFO] [route_monitor-9]: sending signal 'SIGINT' to process[route_monitor-9]
+1794875749.1831067 [INFO] [unsignalized_yield_monitor-8]: sending signal 'SIGINT' to process[unsignalized_yield_monitor-8]
+1794875749.1839576 [INFO] [sensor_perception-7]: sending signal 'SIGINT' to process[sensor_perception-7]
+1794875749.1848831 [INFO] [waypoint_follower-6]: sending signal 'SIGINT' to process[waypoint_follower-6]
+1794875749.1858354 [INFO] [safety_monitor-5]: sending signal 'SIGINT' to process[safety_monitor-5]
+1794875749.1871550 [INFO] [scenario_manager-4]: sending signal 'SIGINT' to process[scenario_manager-4]
+1794875749.1885297 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1794875749.1896021 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1794875749.3021696 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 13961]
+1794875749.3681698 [INFO] [route_monitor-9]: process has finished cleanly [pid 13975]
+1794875749.3702118 [INFO] [sensor_perception-7]: process has finished cleanly [pid 13971]
+1794875749.3706577 [INFO] [unsignalized_yield_monitor-8]: process has finished cleanly [pid 13973]
+1794875749.3716424 [INFO] [safety_monitor-5]: process has finished cleanly [pid 13967]
+1794875749.3747652 [INFO] [waypoint_follower-6]: process has finished cleanly [pid 13969]
+1794875749.4055910 [ERROR] [scenario_manager-4]: process has died [pid 13965, exit code 1, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_scenario/lib/safe_drive_scenario/scenario_manager --ros-args -r __node:=scenario_manager --params-file /tmp/launch_params_h8vpxx1c'].
+1794875749.4732828 [INFO] [gzserver-1]: process has finished cleanly [pid 13959]

@@ -31,6 +31,51 @@ cases:
     expected:
       result_file: route.json
       lane_result_file: lane_lines.json
+  grand_tour:
+    route_config: connected_grand_tour.yaml
+    spawn_x: -30.0
+    fixed_state: GREEN
+    pedestrian: false
+    require_full_route_progress: true
+    region_radius_m: 9.0
+    required_regions_m:
+      - [-36.0, 56.0]
+      - [2.0, 56.0]
+      - [36.0, 56.0]
+      - [-36.0, 0.0]
+      - [2.0, 0.0]
+      - [36.0, 0.0]
+      - [-36.0, -56.0]
+      - [2.0, -56.0]
+      - [36.0, -56.0]
+    expected:
+      result_file: route.json
+      lane_result_file: lane_lines.json
+  grand_tour_signal:
+    route_config: connected_grand_tour.yaml
+    spawn_x: -30.0
+    fixed_state: ''
+    red_seconds: 24.0
+    pedestrian: true
+    monitor_red_stop: true
+    require_full_route_progress: true
+    region_radius_m: 9.0
+    required_regions_m:
+      - [-36.0, 56.0]
+      - [2.0, 56.0]
+      - [36.0, 56.0]
+      - [-36.0, 0.0]
+      - [2.0, 0.0]
+      - [36.0, 0.0]
+      - [-36.0, -56.0]
+      - [2.0, -56.0]
+      - [36.0, -56.0]
+    expected:
+      red_result_file: red_stop.json
+      pedestrian_result_file: crossing.json
+      pedestrian_safety_file: safety.json
+      result_file: route.json
+      lane_result_file: lane_lines.json
   continuous_right:
     route_config: connected_right_loop.yaml
     spawn_x: -16.0

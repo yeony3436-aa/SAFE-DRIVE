@@ -1,0 +1,61 @@
+# Repeatable cases at the same painted crossing and stop line.
+route_template: ros2_ws/src/safe_drive_control/config/connected_unsignalized_right_turn.yaml
+scenario_template: ros2_ws/src/safe_drive_scenario/config/unsignalized_crossing.yaml
+crossing_clear_y_m: 4.5
+# Approach-triggered actors start before the ego's mandatory stop near x=19.5 m.
+# With a sidewalk lead-in the trigger starts the sidewalk walk; the template's
+# sidewalk_approach_offset (mirrored for southbound) sets its length.
+minimum_trigger_distance_m: 8.0
+# lane_clear cases release once the pedestrian is this far beyond the edge of
+# the eastbound ego lane (y=0 centerline or y=-4 road edge) it walks toward,
+# and the monitor requires the same distance plus motion away at entry.
+lane_clear_margin_m: 1.0
+acceptance:
+  minimum_stop_seconds: 1.0
+  minimum_front_gap_while_active_m: 0.6
+cases:
+  # (1) Pedestrian walks north, away from the ego lane; wait for the whole road.
+  pedestrian_crossing:
+    pedestrian_present: true
+    sensor_decision: true
+    seed: 42
+    requested_speed_mps: 1.2
+    trigger_distance_m: 14.0
+    pedestrian_speed_mps: 1.0
+    yield_release: full_crossing
+    pedestrian_direction: northbound
+  # (2) Same pedestrian; proceed once it has left the ego lane.
+  lane_clear_crossing:
+    pedestrian_present: true
+    sensor_decision: true
+    seed: 42
+    requested_speed_mps: 1.2
+    trigger_distance_m: 14.0
+    pedestrian_speed_mps: 1.0
+    yield_release: lane_clear
+    pedestrian_direction: northbound
+  # (3) Pedestrian walks south, toward and through the ego lane.
+  approaching_crossing:
+    pedestrian_present: true
+    sensor_decision: true
+    seed: 42
+    requested_speed_mps: 1.2
+    trigger_distance_m: 14.0
+    pedestrian_speed_mps: 1.0
+    yield_release: lane_clear
+    pedestrian_direction: southbound
+  empty_crossing:
+    pedestrian_present: false
+    sensor_decision: true
+    seed: 42
+    requested_speed_mps: 1.2
+  pedestrian_waiting:
+    pedestrian_present: true
+    sensor_decision: true
+    seed: 42
+    requested_speed_mps: 1.2
+    trigger_distance_m: 9.0
+    pedestrian_speed_mps: 1.0
+    trigger_mode: after_vehicle
+    vehicle_clearance_distance_m: 4.4
+    timeout_s: 60.0

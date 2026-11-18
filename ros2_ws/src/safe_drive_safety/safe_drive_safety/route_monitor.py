@@ -8,11 +8,13 @@ from typing import Optional
 from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.node import Node
+from std_msgs.msg import Int32
 import yaml
 
 from safe_drive_safety.route_geometry import (
     extended_path, point_to_path_distance, vehicle_corners,
 )
+from safe_drive_safety.node_runner import init_ros, spin_until_stopped
 
 
 class RouteMonitor(Node):
@@ -24,6 +26,7 @@ class RouteMonitor(Node):
         self.declare_parameter('vehicle_length', 4.2)
         self.declare_parameter('vehicle_width', 1.8)
         self.declare_parameter('goal_tolerance', 0.75)
+        self.declare_parameter('require_full_route_progress', False)
         route_file = Path(str(self.get_parameter('route_file').value))
         config = yaml.safe_load(route_file.read_text())
         params = config['waypoint_follower']['ros__parameters']
@@ -37,6 +40,9 @@ class RouteMonitor(Node):
         self._length = float(self.get_parameter('vehicle_length').value)
         self._width = float(self.get_parameter('vehicle_width').value)
         self._goal_tolerance = float(self.get_parameter('goal_tolerance').value)
+        self._require_full_route_progress = bool(
+            self.get_parameter('require_full_route_progress').value)
+        self._waypoint_index = -1
         self._samples = 0
         self._outside_samples = 0
         self._severe_outside_samples = 0
@@ -53,6 +59,13 @@ class RouteMonitor(Node):
         self._goal_region_exited = False
         self._finished = False
         self.create_subscription(Odometry, '/safe_drive/ego/odom', self._on_odom, 10)
+        if self._require_full_route_progress:
+            self.create_subscription(
+                Int32, '/safe_drive/ego/waypoint_index',
+                self._on_waypoint_index, 10)
+
+    def _on_waypoint_index(self, message: Int32) -> None:
+        self._waypoint_index = max(self._waypoint_index, message.data)
 
     def _on_odom(self, message: Odometry) -> None:
         if self._finished:
@@ -117,7 +130,10 @@ class RouteMonitor(Node):
             self.get_logger().error(f'Route corridor exited: {self._output_file}')
             self._finished = True
             return
-        if (self._goal_region_exited
+        route_progress_complete = (
+            not self._require_full_route_progress
+            or self._waypoint_index >= len(self._waypoints) - 3)
+        if (self._goal_region_exited and route_progress_complete
                 and goal_distance <= max(1.0, self._goal_tolerance)
                 and self._near_goal_stamp is None):
             self._near_goal_stamp = stamp
@@ -156,12 +172,10 @@ class RouteMonitor(Node):
 
 
 def main(args: Optional[list[str]] = None) -> None:
-    rclpy.init(args=args)
+    init_ros(args)
     node = RouteMonitor()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_stopped(node)
     finally:
         node.destroy_node()
         if rclpy.ok():

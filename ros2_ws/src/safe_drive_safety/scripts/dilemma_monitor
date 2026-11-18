@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""ROS executable for yellow-light dilemma measurement."""
+
+from safe_drive_safety.dilemma_monitor import main
+
+
+if __name__ == '__main__':
+    main()

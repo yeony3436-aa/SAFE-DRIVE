@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "unsignalized_crossing_validation",
+  "started_utc": "2026-11-07T10:40:03+00:00",
+  "config": {
+    "route_template": "ros2_ws/src/safe_drive_control/config/connected_unsignalized_right_turn.yaml",
+    "scenario_template": "ros2_ws/src/safe_drive_scenario/config/unsignalized_crossing.yaml",
+    "crossing_clear_y_m": 4.5,
+    "acceptance": {
+      "minimum_stop_seconds": 1.0,
+      "minimum_front_gap_while_active_m": 0.6
+    },
+    "cases": {
+      "pedestrian_crossing": {
+        "pedestrian_present": true,
+        "seed": 42,
+        "requested_speed_mps": 1.2,
+        "trigger_distance_m": 9.0,
+        "pedestrian_speed_mps": 1.0
+      },
+      "empty_crossing": {
+        "pedestrian_present": false,
+        "seed": 42,
+        "requested_speed_mps": 1.2
+      }
+    }
+  },
+  "config_sha256": "3d9f92ce96a208a260ac9181959e6512aa3a18790ccb764ff386e5a3deee100a",
+  "route_template_sha256": "cb937b39e21649edfaaafd98ecf475c2f77a53bb9addbeff0bc6bb04b5d91a74",
+  "scenario_template_sha256": "f4b95f0cac20ef20f7e2bd13a0c7d7207e405f74ebbe6f9ecbd9247b4c1b26f7",
+  "world_sha256": "8e9e123c2c76b242030f132d4b23b120cd02d421f6115e476fcd0d570dd9a9a3",
+  "git_commit": "5369cdb066b8fe3e994fb443c90b29767267487d",
+  "working_tree_dirty": true,
+  "gui": false,
+  "runs": [
+    {
+      "case": "pedestrian_crossing",
+      "passed": true,
+      "record_file": "pedestrian_crossing/record.json",
+      "error": null
+    },
+    {
+      "case": "empty_crossing",
+      "passed": true,
+      "record_file": "empty_crossing/record.json",
+      "error": null
+    }
+  ],
+  "finished_utc": "2026-11-07T10:42:49+00:00",
+  "all_passed": true
+}

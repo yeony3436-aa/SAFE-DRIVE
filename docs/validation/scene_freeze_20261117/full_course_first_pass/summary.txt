@@ -1,0 +1,4 @@
+wall 301 rtf 0.801
+route {'end_sim_time': 294.534, 'goal_reached': True, 'max_speed_mps': 8.13, 'max_corner_error_m': 1.608, 'outside_corridor_samples': 0, 'passed': True}
+lanes {'end_sim_time': 295.734, 'centerline_overlap_samples': 0, 'edge_line_overlap_samples': 0, 'max_edge_line_overlap_m': 0.0, 'passed': True}
+red {'signal_observed': 'RED', 'end_sim_time': 161.394, 'minimum_front_gap_m': 0.879, 'max_speed_mps': 1.006, 'reason': 'stopped_with_margin', 'passed': True}

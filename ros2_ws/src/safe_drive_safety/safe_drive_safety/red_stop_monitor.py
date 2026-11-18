@@ -1,6 +1,7 @@
 """Save a fixed-red stop-line result independently of the route controller."""
 
 import json
+import math
 from pathlib import Path
 from typing import Optional
 
@@ -11,6 +12,7 @@ from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import String
 
 from safe_drive_safety.red_stop import RedStopObservation
+from safe_drive_safety.node_runner import init_ros, spin_until_stopped
 
 
 class RedStopMonitor(Node):
@@ -46,6 +48,12 @@ class RedStopMonitor(Node):
         if self._finished:
             return
         stamp = message.header.stamp.sec + message.header.stamp.nanosec / 1e9
+        q = message.pose.pose.orientation
+        yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+        # Only the eastbound approach lane belongs to this signal; the same x
+        # range on the straight road or side streets carries no stop line.
+        if abs(message.pose.pose.position.y + 1.75) >= 2.0 or math.cos(yaw) <= 0.5:
+            return
         result = self._observation.observe(
             stamp, message.pose.pose.position.x,
             message.twist.twist.linear.x, self._signal,
@@ -62,12 +70,10 @@ class RedStopMonitor(Node):
 
 
 def main(args: Optional[list[str]] = None) -> None:
-    rclpy.init(args=args)
+    init_ros(args)
     node = RedStopMonitor()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_stopped(node)
     finally:
         node.destroy_node()
         if rclpy.ok():

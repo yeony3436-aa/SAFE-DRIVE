@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""Executable entry point for the camera and LiDAR observation node."""
+
+from safe_drive_control.sensor_perception_node import main
+
+
+if __name__ == '__main__':
+    main()

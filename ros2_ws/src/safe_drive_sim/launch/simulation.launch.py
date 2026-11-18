@@ -78,7 +78,7 @@ def generate_launch_description() -> LaunchDescription:
         for name, default in (
             ('camera_rate_hz', '10'), ('camera_width', '320'),
             ('camera_height', '240'), ('lidar_rate_hz', '10'),
-            ('lidar_samples', '360'))
+            ('lidar_samples', '360'), ('lidar_noise_stddev', '0.0'))
     ]
 
     vehicle_xacro = PathJoinSubstitution([
@@ -93,6 +93,7 @@ def generate_launch_description() -> LaunchDescription:
         ' camera_height:=', LaunchConfiguration('camera_height'),
         ' lidar_rate_hz:=', LaunchConfiguration('lidar_rate_hz'),
         ' lidar_samples:=', LaunchConfiguration('lidar_samples'),
+        ' lidar_noise_stddev:=', LaunchConfiguration('lidar_noise_stddev'),
     ])
 
     gazebo = IncludeLaunchDescription(

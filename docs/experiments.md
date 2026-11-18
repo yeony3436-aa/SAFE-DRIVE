@@ -1,5 +1,12 @@
 # Risk-Scenario Exploration and Validation
 
+The proposed next research milestone is a **sensor-based, closed-loop risk
+comparison** with a local condition-setting and replay dashboard. Its
+experiment protocol, data contract, UI screens, and acceptance order are in
+[research-dashboard-plan.md](research-dashboard-plan.md). This is a design
+direction; the existing comparison below still uses a pedestrian-unaware
+controller and must not be relabeled as the new study.
+
 The project topic is risk-scenario exploration. The current implementation
 priority is to validate the ROS 2 / Gazebo scene so each later search run has
 repeatable conditions and measured outcomes. Scene-validation results are
@@ -95,6 +102,26 @@ distance below 3.0 m. The current scenario draws no random values, so the
 seed is recorded but has no behavioral effect. Neither validation runner
 measures a true simulator real-time factor.
 
+The separate `config/unsignalized_validation.yaml` and
+`scripts/run_unsignalized_validation.py` define three controlled scene checks:
+a crossing pedestrian, a pedestrian waiting for the vehicle, and an empty
+crossing. All require a measured stop
+before the same painted line, a fresh Gazebo actor check at entry, route
+completion, and no pedestrian contact. The crossing-first case additionally
+requires an active-phase stop and actor clearance beyond the road edge. The
+vehicle-first case requires the actor to remain at the curb until the vehicle
+rear clears the painted crossing, followed by a completed crossing. The
+vehicle decision comes from camera and LiDAR; the actor checks are independent
+simulator-truth acceptance measurements. Requested ego speed, trigger mode, and
+walking speed are configuration values; the runner retains generated YAML,
+raw outcomes, seed, wall duration, and Gazebo real-time-factor samples only
+when `--save` or `--output-dir` is requested. Default runs use temporary
+files and print a brief result. This
+is environment and controller validation, not a Random/Adaptive search trial.
+These cases confirm a limited sensor-driven behavior in the fixed scene;
+they do not measure camera or LiDAR precision and recall across varied
+objects or lighting. See the [stored sensor-decision results](validation/sensor_decisions_20261107/summary.json).
+
 The separate measured comparison is implemented by
 `scripts/run_risk_exploration.py` and `config/risk_exploration.yaml`. The
 configuration fixes three parameter ranges, a crossing position, a collision
@@ -154,20 +181,36 @@ initialization. Larger budgets and independent scenario variation are needed
 before an efficiency claim; the present pedestrian scenario has no random
 draw and the default budget is only four runs per method and seed.
 
-### Optional live dashboard for a scenario-search demonstration
+### Planned live web dashboard
+
+The [revised dashboard plan](research-dashboard-plan.md) makes replay depend
+on time-stamped recorded camera frames and telemetry, adds local condition
+setting and opt-in persistence, and keeps the browser separate from risk
+calculation. The earlier display requirements below remain useful but are not
+yet implemented.
 
 The search backend is implemented. Runs may look similar in Gazebo while search
-covers different parameter combinations. Show the simulator beside a live dashboard
-so an audience can see what is being tested and what the measurements show.
+covers different parameter combinations. A web dashboard is requested for the
+simulation demonstration; it has not yet been implemented. It should show the
+simulator beside live measurements and the saved result of each run.
 
-The dashboard could show:
+The initial display should show:
+
+- Ego speed measured from `/safe_drive/ego/odom`, in m/s and km/h (multiply
+  m/s by 3.6). Label it as measured speed, separate from requested speed.
+- The published `/safe_drive/safety/ttc` value in seconds, with a clear
+  unavailable state for NaN or when the safety monitor is not running. This
+  is line-of-sight TTC, not a path-intersection prediction.
+- `/safe_drive/vehicle_signal/state` when the signal scene is active, plus
+  the latest saved route, stop, contact, and minimum-distance outcomes.
+
+Later scenario-search views may include:
 
 - A grid heatmap of two selected scenario parameters, with the third fixed or
   filtered. Distinguish untested cells from measured cells and display the
   recorded outcome or risk score for each visited cell.
-- The current run's measured TTC over simulation time. Mark periods when TTC
-  is undefined rather than drawing an invented value; label it as the existing
-  line-of-sight TTC, not a collision prediction.
+- A history of measured TTC over simulation time, leaving gaps when it is
+  undefined instead of drawing invented values.
 - The cumulative count of scenarios meeting a risk threshold defined before
   the run, alongside completed runs and the total search budget.
 
@@ -178,3 +221,63 @@ only displays them. Plotly or Streamlit are possible implementation choices
 after the repeatable validation and search backend exist. A saved-run replay
 can support a reliable demo, but it must be labeled as replay rather than live
 simulation.
+
+## Sensor-based risk search (in progress, 2026-11-17)
+
+`scripts/run_risk_search.py` compares Random sampling, Adaptive Grid
+Refinement and a reference grid under one configuration file:
+
+- `config/risk_search_occluded.yaml`: pedestrian behind a stopped van at the
+  outer crossing; the ego decides from camera and LiDAR. Variables: requested
+  ego speed, the ego distance at which the pedestrian starts walking, and the
+  gap between the van's rear and the crosswalk. LiDAR noise and seeded scan
+  dropout are fixed, so repeated conditions can differ.
+- `config/risk_search_dilemma.yaml`: the central signal turns yellow at a
+  chosen distance; variables are requested speed, onset distance and yellow
+  duration; a pedestrian starts on WALK after the all-red interval.
+
+Every selected condition starts a fresh Gazebo process; risk comes from the
+independent monitors (collision, ego-pedestrian centre distance below a
+threshold, and for the dilemma family a red-light violation). Both search
+methods are scored on the same evaluation grid as cumulative unique risky
+cells per run. Bounds and thresholds are provisional until a pilot sweep and
+are frozen before the comparison; no comparison result exists yet.
+
+
+### Frozen comparison settings (2026-11-18)
+
+Pilot sweeps (`data/experiments/pilot_*`, 4 cells per variable, 64 runs each)
+were used only to choose ranges; they are not part of the comparison.
+
+| Family | Ranges | Pilot basis | Config SHA-256 |
+| --- | --- | --- | --- |
+| occluded_crossing | speed 1.0-3.5 m/s, pedestrian start 8-20 m, van gap 0-3 m; pedestrian 1.0 m/s; LiDAR noise 0.02 m, scan drop 0.1 | pilot_occluded_v2: 16/64 risky, rising with speed and smaller gap | `3ea2430b…aa2ee08a` |
+| yellow_dilemma | speed 2.5-6.0 m/s, yellow onset 1-7 m before the line, yellow 1-4 s | pilot_dilemma: 8/61 valid runs risky, all at onset ~3.4 m and >= 3.5 m/s; onset >= 8 m always stopped | `9ad9c021…5e885` |
+
+Risk rule, fixed before the runs: collision, or ego-pedestrian centre distance
+below 2.5 m, or (dilemma) a red-light violation. Evaluation grid: 5 cells per
+variable. Budget: 50 runs per method per seed, seeds 11, 23 and 37, giving
+600 runs. `scripts/run_main_experiments.sh` runs them, interleaving families
+by seed; results go to `data/experiments/main_*`. Status: started
+2026-11-18 04:02, in progress; no comparison result is reported yet.
+
+### Main comparison result (2026-11-18)
+
+The 600 runs finished at 09:19. Details, figures and per-seed counts are in
+`docs/validation/main_experiment_20261118/README.md`.
+
+| Family | Random | Adaptive |
+| --- | --- | --- |
+| yellow_dilemma | 23.0 ± 2.0 | 17.7 ± 0.6 |
+| occluded_crossing | 11.0 ± 1.7 | 10.3 ± 1.5 |
+
+Values are unique risky cells after 50 runs, mean ± sd over seeds 11/23/37,
+on the 5×5×5 evaluation grid.
+
+- **Outcome:** Adaptive did not find more risky cells than Random under the pre-declared metric.
+  - Yellow dilemma: Random found more for every seed.
+  - Occluded crossing: the two methods overlap.
+- **Descriptive measure:** Adaptive put more of its runs in risky conditions.
+  - Yellow: 134/150 vs 76/150. Occluded: 74/150 vs 34/150.
+  - However, it visited fewer evaluation cells: 20 vs about 43 (yellow) and about 26 vs about 43 (occluded).
+- **Invalid runs:** 14 runs ended in a `gzserver` segfault and count against the budget.

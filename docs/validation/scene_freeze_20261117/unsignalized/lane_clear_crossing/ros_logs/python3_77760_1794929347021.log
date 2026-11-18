@@ -1,0 +1,40 @@
+[INFO] [1794929347.158886824] [waypoint_follower]: Loaded 30 waypoints; target_speed=1.20 m/s
+[INFO] [1794929348.378532343] [waypoint_follower]: Waiting for ego odometry
+[INFO] [1794929349.307214180] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=REQUIRED
+[INFO] [1794929349.307718129] [waypoint_follower]: Following waypoint 1
+[INFO] [1794929350.932859388] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=CLEAR
+[INFO] [1794929352.437020573] [waypoint_follower]: Following waypoint 2
+[INFO] [1794929354.545896115] [waypoint_follower]: Following waypoint 3
+[INFO] [1794929356.651847722] [waypoint_follower]: Following waypoint 4
+[INFO] [1794929358.658225252] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=REQUIRED
+[INFO] [1794929358.658873067] [waypoint_follower]: Following waypoint 5
+[INFO] [1794929361.766754082] [waypoint_follower]: Unsignalized crossing HOLDING; pedestrian=REQUIRED
+[INFO] [1794929363.271972500] [waypoint_follower]: Unsignalized crossing WAITING_FOR_CLEAR; pedestrian=REQUIRED
+[INFO] [1794929364.176470834] [waypoint_follower]: Unsignalized crossing RELEASED; pedestrian=CLEAR
+[INFO] [1794929365.178722751] [waypoint_follower]: Following waypoint 6
+[INFO] [1794929366.482795929] [waypoint_follower]: Unsignalized crossing ENTERED; pedestrian=CLEAR
+[INFO] [1794929368.290046305] [waypoint_follower]: Following waypoint 7
+[INFO] [1794929370.596043869] [waypoint_follower]: Following waypoint 8
+[INFO] [1794929372.902827589] [waypoint_follower]: Following waypoint 9
+[INFO] [1794929375.109772923] [waypoint_follower]: Following waypoint 10
+[INFO] [1794929375.912796778] [waypoint_follower]: Following waypoint 11
+[INFO] [1794929376.715824789] [waypoint_follower]: Following waypoint 12
+[INFO] [1794929377.619094545] [waypoint_follower]: Following waypoint 13
+[INFO] [1794929378.420948232] [waypoint_follower]: Following waypoint 14
+[INFO] [1794929379.324159122] [waypoint_follower]: Following waypoint 15
+[INFO] [1794929380.127001151] [waypoint_follower]: Following waypoint 16
+[INFO] [1794929380.927734882] [waypoint_follower]: Following waypoint 17
+[INFO] [1794929381.832251507] [waypoint_follower]: Following waypoint 18
+[INFO] [1794929382.633851998] [waypoint_follower]: Following waypoint 19
+[INFO] [1794929385.041822266] [waypoint_follower]: Following waypoint 20
+[INFO] [1794929387.348956474] [waypoint_follower]: Following waypoint 21
+[INFO] [1794929389.555561791] [waypoint_follower]: Following waypoint 22
+[INFO] [1794929391.761735333] [waypoint_follower]: Following waypoint 23
+[INFO] [1794929394.370768915] [waypoint_follower]: Following waypoint 24
+[INFO] [1794929396.879174259] [waypoint_follower]: Following waypoint 25
+[INFO] [1794929399.388148261] [waypoint_follower]: Following waypoint 26
+[INFO] [1794929401.996639553] [waypoint_follower]: Following waypoint 27
+[INFO] [1794929404.505874056] [waypoint_follower]: Following waypoint 28
+[INFO] [1794929407.014871336] [waypoint_follower]: Following waypoint 29
+[INFO] [1794929409.624914709] [waypoint_follower]: Following waypoint 30
+[INFO] [1794929412.238960256] [waypoint_follower]: Final waypoint reached at x=34.25, y=-34.34; vehicle stopped

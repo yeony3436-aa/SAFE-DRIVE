@@ -5,4 +5,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 /.aws
+/data/unsignalized_runs.sqlite3*
 /ros2_ws/symlink_install_manifest.txt
+/data/experiments/
+/data/recordings/

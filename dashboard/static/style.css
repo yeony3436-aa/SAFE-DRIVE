@@ -1,0 +1,49 @@
+:root {
+  --bg: #FBF8F1; --panel: #FFFFFF; --ink: #2F3A46; --muted: #6B7785; --line: #E4DED2;
+  --safe: #4E9A85; --near: #F2B84B; --risk: #D9604C; --idle: #8E9AAB; --accent: #3D6B8E;
+  --safe-bg: #E3F1EC; --near-bg: #FCF0D6; --risk-bg: #F8E1DC;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.6 "Pretendard", "Noto Sans KR", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 20px; padding: 14px 28px;
+  border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+.lights { display: flex; gap: 4px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+nav a { color: var(--muted); text-decoration: none; margin-right: 18px; padding-bottom: 4px; }
+nav a.active { color: var(--ink); border-bottom: 2px solid var(--accent); }
+.mode { margin-left: auto; font-size: 12px; color: var(--muted); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 999px; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 60px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.grid { display: grid; gap: 16px; }
+.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.metric .label { color: var(--muted); font-size: 13px; }
+.metric .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 1px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge.risky { background: var(--risk-bg); color: #8E3524; }
+.badge.near { background: var(--near-bg); color: #7A5410; }
+.badge.safe { background: var(--safe-bg); color: #2E6455; }
+.badge.invalid { background: #EEF0F3; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); padding: 6px 8px; }
+td { border-bottom: 1px solid var(--line); padding: 6px 8px; font-variant-numeric: tabular-nums; }
+tr.clickable:hover { background: #F6F2E9; cursor: pointer; }
+select, button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+pre { background: #F4F0E6; border-radius: 8px; padding: 12px; overflow: auto; font-size: 12px; }
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.note { font-size: 12px; color: var(--muted); }
+svg text { font-family: inherit; }
+.method-card .label { color: var(--muted); font-size: 13px; }
+.method-card .value { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.method-card .value small { font-size: 16px; color: var(--muted); font-weight: 500; }
+@media (max-width: 760px) { .cols-4, .cols-2 { grid-template-columns: 1fr; } header { flex-wrap: wrap; } }

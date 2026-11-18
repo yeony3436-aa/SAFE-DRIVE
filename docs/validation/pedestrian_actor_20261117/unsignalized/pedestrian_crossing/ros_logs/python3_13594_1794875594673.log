@@ -1,0 +1,5 @@
+[INFO] [1794875595.628286864] [crossing_sensor_perception]: Sensor observation UNKNOWN
+[INFO] [1794875596.751149999] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR
+[INFO] [1794875606.534161088] [crossing_sensor_perception]: Sensor observation PEDESTRIAN_CONFIRMED
+[INFO] [1794875614.156542663] [crossing_sensor_perception]: Sensor observation CROSSING_OCCUPIED
+[INFO] [1794875615.358179451] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR

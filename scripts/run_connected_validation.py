@@ -45,6 +45,15 @@ def observed_pass(case: dict, results: dict) -> bool:
                    or 'lane_result_file' not in case['expected']
                    or results.get('lane_result_file', {}).get(
                        'passed') is True)
+    route = results.get('result_file', {})
+    regions_passed = True
+    if 'required_regions_m' in case:
+        trace = route.get('trace_1hz', [])
+        radius = float(case['region_radius_m'])
+        regions_passed = all(
+            any(math.dist((sample['x'], sample['y']), region) <= radius
+                for sample in trace)
+            for region in case['required_regions_m'])
     if case['pedestrian']:
         red = results.get('red_result_file', {})
         crossing = results.get('pedestrian_result_file', {})
@@ -93,7 +102,7 @@ def observed_pass(case: dict, results: dict) -> bool:
                 and isinstance(end_speed, (int, float))
                 and gap >= float(case['minimum_pedestrian_front_gap_m'])
                 and abs(end_speed) <= float(case['maximum_crossing_end_speed_mps']))
-        return (lane_passed and route_passed and chronological
+        return (lane_passed and regions_passed and route_passed and chronological
                 and late_valid and pedestrian_stop_valid
                 and red.get('passed') is True
                 and (contact_end or (crossing.get('completed') is True
@@ -102,8 +111,8 @@ def observed_pass(case: dict, results: dict) -> bool:
                      or safety.get('collision') is False)
                 and isinstance(safety.get('min_distance'), (int, float))
                 and math.isfinite(safety['min_distance']))
-    return (lane_passed
-            and results.get('result_file', {}).get('passed') is True)
+    return (lane_passed and regions_passed
+            and route.get('passed') is True)
 
 
 def launch_command(case: dict, expected: dict, gui: bool) -> list[str]:
@@ -116,11 +125,14 @@ def launch_command(case: dict, expected: dict, gui: bool) -> list[str]:
         f"route_config:={case['route_config']}",
         *([f"fixed_state:={case['fixed_state']}"]
           if case['fixed_state'] else []),
+        f"red_seconds:={case.get('red_seconds', 12.0)}",
         'monitor_red_stop:=' + str(case.get(
             'monitor_red_stop', False)).lower(),
         f"pedestrian:={str(case['pedestrian']).lower()}",
         f"pedestrian_stop:={str(case.get('pedestrian_stop', False)).lower()}",
         f"pedestrian_stop_margin:={case.get('pedestrian_stop_margin', 0.6)}",
+        'require_full_route_progress:=' + str(case.get(
+            'require_full_route_progress', False)).lower(),
         'crossing_config:=' + case.get(
             'crossing_config', 'signal_crossing.yaml'),
         *[f'{argument}:={path}' for argument, path in expected.items()],

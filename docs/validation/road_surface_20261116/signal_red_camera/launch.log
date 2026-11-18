@@ -1,0 +1,136 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/.ros/log/2026-11-16-03-45-20-567926-suyeon-IdeaPad-5-Pro-14ACN6-80463
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [80467]
+[INFO] [robot_state_publisher-2]: process started with pid [80469]
+[INFO] [spawn_entity.py-3]: process started with pid [80471]
+[INFO] [traffic_signal-4]: process started with pid [80473]
+[INFO] [sensor_perception-5]: process started with pid [80475]
+[INFO] [waypoint_follower-6]: process started with pid [80477]
+[INFO] [route_monitor-7]: process started with pid [80479]
+[INFO] [red_stop_monitor-8]: process started with pid [80481]
+[robot_state_publisher-2] [INFO] [1794768321.293342867] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1794768321.293487193] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794768321.293502150] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1794768321.293510516] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1794768321.293518891] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1794768321.293526375] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794768321.293533708] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1794768321.293541192] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794768321.293548546] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1794768321.293555759] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1794768321.293563804] [robot_state_publisher]: got segment rear_right_wheel
+[spawn_entity.py-3] [INFO] [1794768321.768739472] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794768321.769197635] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794768321.771252006] [spawn_entity]: Waiting for entity xml on robot_description
+[waypoint_follower-6] [INFO] [1794768321.842713617] [waypoint_follower]: Loaded 22 waypoints; target_speed=8.00 m/s
+[spawn_entity.py-3] [INFO] [1794768321.856163940] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794768321.856478609] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1794768322.300742846] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1794768322.301315249] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794768322.360156346] [spawn_entity]: Calling service /spawn_entity
+[waypoint_follower-6] [INFO] [1794768322.404650890] [waypoint_follower]: Waiting for ego odometry
+[sensor_perception-5] [INFO] [1794768322.420030764] [camera_signal_perception]: Sensor observation UNKNOWN
+[gzserver-1] [INFO] [1794768322.522783833] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1794768323.233244453] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1794768323.239693111] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1794768323.353738252] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1794768323.354559033] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1794768323.356209711] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1794768323.356705754] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1794768323.358441388] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 80471]
+[traffic_signal-4] [INFO] [1794768323.395799469] [traffic_signal]: Ego odometry ready; starting signal cycle
+[traffic_signal-4] [INFO] [1794768323.406073186] [traffic_signal]: Vehicle RED; pedestrian WALK at t=0.0 s
+[waypoint_follower-6] [INFO] [1794768323.406437036] [waypoint_follower]: Traffic signal UNKNOWN; speed limit 2.25 m/s
+[waypoint_follower-6] [INFO] [1794768323.406910588] [waypoint_follower]: Following waypoint 4
+[sensor_perception-5] [INFO] [1794768323.606744019] [camera_signal_perception]: Sensor observation RED
+[waypoint_follower-6] [INFO] [1794768323.706212184] [waypoint_follower]: Traffic signal RED; speed limit 2.25 m/s
+[red_stop_monitor-8] [INFO] [1794768338.081346161] [red_stop_monitor]: Red stop result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/road_surface_20261116/signal_red_camera/red_result.json; passed=True; gap=1.11 m
+[robot_state_publisher-2] [INFO] [1794768340.388627007] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_monitor-7] Traceback (most recent call last):
+[route_monitor-7]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/route_monitor", line 8, in <module>
+[route_monitor-7]     main()
+[route_monitor-7]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/local/lib/python3.10/dist-packages/safe_drive_safety/route_monitor.py", line 177, in main
+[route_monitor-7]     rclpy.spin(node)
+[route_monitor-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[route_monitor-7]     executor.spin_once()
+[route_monitor-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[route_monitor-7]     self._spin_once_impl(timeout_sec)
+[route_monitor-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[route_monitor-7]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[route_monitor-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[route_monitor-7]     return next(self._cb_iter)
+[route_monitor-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+[route_monitor-7]     wait_set = _rclpy.WaitSet(
+[route_monitor-7] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[sensor_perception-5] Traceback (most recent call last):
+[sensor_perception-5]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/lib/safe_drive_control/sensor_perception", line 8, in <module>
+[sensor_perception-5]     main()
+[sensor_perception-5]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/local/lib/python3.10/dist-packages/safe_drive_control/sensor_perception_node.py", line 143, in main
+[sensor_perception-5]     rclpy.spin(node)
+[sensor_perception-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[sensor_perception-5]     executor.spin_once()
+[sensor_perception-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[sensor_perception-5]     self._spin_once_impl(timeout_sec)
+[sensor_perception-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[sensor_perception-5]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[sensor_perception-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[sensor_perception-5]     return next(self._cb_iter)
+[sensor_perception-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[sensor_perception-5]     raise ExternalShutdownException()
+[sensor_perception-5] rclpy.executors.ExternalShutdownException
+[red_stop_monitor-8] Traceback (most recent call last):
+[red_stop_monitor-8]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/red_stop_monitor", line 8, in <module>
+[red_stop_monitor-8]     main()
+[red_stop_monitor-8]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/local/lib/python3.10/dist-packages/safe_drive_safety/red_stop_monitor.py", line 68, in main
+[red_stop_monitor-8]     rclpy.spin(node)
+[red_stop_monitor-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[red_stop_monitor-8]     executor.spin_once()
+[red_stop_monitor-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[red_stop_monitor-8]     self._spin_once_impl(timeout_sec)
+[red_stop_monitor-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[red_stop_monitor-8]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[red_stop_monitor-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[red_stop_monitor-8]     return next(self._cb_iter)
+[red_stop_monitor-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[red_stop_monitor-8]     raise ExternalShutdownException()
+[red_stop_monitor-8] rclpy.executors.ExternalShutdownException
+[waypoint_follower-6] Traceback (most recent call last):
+[waypoint_follower-6]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/lib/safe_drive_control/waypoint_follower", line 7, in <module>
+[waypoint_follower-6]     main()
+[waypoint_follower-6]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/local/lib/python3.10/dist-packages/safe_drive_control/waypoint_follower.py", line 371, in main
+[waypoint_follower-6]     rclpy.spin(node)
+[waypoint_follower-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[waypoint_follower-6]     executor.spin_once()
+[waypoint_follower-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[waypoint_follower-6]     self._spin_once_impl(timeout_sec)
+[waypoint_follower-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[waypoint_follower-6]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[waypoint_follower-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[waypoint_follower-6]     return next(self._cb_iter)
+[waypoint_follower-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[waypoint_follower-6]     raise ExternalShutdownException()
+[waypoint_follower-6] rclpy.executors.ExternalShutdownException
+[traffic_signal-4] Traceback (most recent call last):
+[traffic_signal-4]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_scenario/lib/safe_drive_scenario/traffic_signal", line 8, in <module>
+[traffic_signal-4]     main()
+[traffic_signal-4]   File "/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_scenario/local/lib/python3.10/dist-packages/safe_drive_scenario/traffic_signal_node.py", line 162, in main
+[traffic_signal-4]     rclpy.spin(node)
+[traffic_signal-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[traffic_signal-4]     executor.spin_once()
+[traffic_signal-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[traffic_signal-4]     self._spin_once_impl(timeout_sec)
+[traffic_signal-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[traffic_signal-4]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[traffic_signal-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[traffic_signal-4]     return next(self._cb_iter)
+[traffic_signal-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[traffic_signal-4]     raise ExternalShutdownException()
+[traffic_signal-4] rclpy.executors.ExternalShutdownException
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 80469]
+[ERROR] [red_stop_monitor-8]: process has died [pid 80481, exit code 1, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/red_stop_monitor --ros-args -r __node:=red_stop_monitor --params-file /home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/share/safe_drive_safety/config/red_stop_monitor.yaml --params-file /tmp/launch_params_35voi25n'].
+[ERROR] [waypoint_follower-6]: process has died [pid 80477, exit code 1, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/lib/safe_drive_control/waypoint_follower --ros-args -r __node:=waypoint_follower --params-file /home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/share/safe_drive_control/config/right_turn.yaml --params-file /home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/share/safe_drive_control/config/signal_controller.yaml --params-file /tmp/launch_params_4g_l2iw6'].
+[ERROR] [route_monitor-7]: process has died [pid 80479, exit code 1, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_safety/lib/safe_drive_safety/route_monitor --ros-args -r __node:=route_monitor --params-file /tmp/launch_params_7i6j6wyq'].
+[ERROR] [sensor_perception-5]: process has died [pid 80475, exit code 1, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_control/lib/safe_drive_control/sensor_perception --ros-args -r __node:=camera_signal_perception --params-file /tmp/launch_params_v70_xor2'].
+[ERROR] [traffic_signal-4]: process has died [pid 80473, exit code 1, cmd '/home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_scenario/lib/safe_drive_scenario/traffic_signal --ros-args -r __node:=traffic_signal --params-file /home/suyeon/workspace/SAFE_DRIVE/ros2_ws/install/safe_drive_scenario/share/safe_drive_scenario/config/traffic_signal.yaml --params-file /tmp/launch_params_hkulnwqv'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 80467]

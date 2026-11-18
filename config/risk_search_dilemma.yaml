@@ -1,0 +1,23 @@
+# Random vs adaptive selection of risky conditions: yellow-light dilemma zone.
+# Frozen 2026-11-18 from pilot_dilemma (64 runs): risk appeared only with yellow
+# onset ~3.4 m before the line at >= 3.5 m/s; every onset >= 8 m stopped safely.
+# Ranges narrowed to that boundary; yellow duration showed no effect, kept 1-4 s.
+family: yellow_dilemma
+route_template: ros2_ws/src/safe_drive_control/config/fast_straight.yaml
+spawn_x: -38.0
+all_red_seconds: 1.0
+pedestrian: true            # signal pedestrian starts on WALK after the all-red
+parameters:
+  ego_speed_mps: [2.5, 6.0]             # requested cruise speed
+  yellow_trigger_distance_m: [1.0, 7.0] # ego front to stop line at yellow onset
+  yellow_seconds: [1.0, 4.0]
+fixed:
+  yellow_comfort_deceleration_mps2: 3.0
+risk:
+  collision_is_risk: true
+  red_light_violation_is_risk: true
+  minimum_distance_below_m: 2.5
+cells_per_dimension: 5
+adaptive_max_depth: 3
+budget_per_method: 50
+seeds: [11, 23, 37]

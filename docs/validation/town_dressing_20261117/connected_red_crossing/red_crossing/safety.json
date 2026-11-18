@@ -1,0 +1,14 @@
+{
+  "collision": false,
+  "ego_speed_at_crossing_end_mps": 0.9833918185028416,
+  "ego_x_at_crossing_start_m": -29.973104949027448,
+  "emergency_braking": false,
+  "min_distance": 17.96279846140718,
+  "min_ttc": 19.752517885786283,
+  "minimum_front_gap_during_crossing_m": 14.465876051982397,
+  "rear_clearance_at_crossing_start_m": -28.873104949027447,
+  "scenario_completed": true,
+  "scenario_id": "SIGNAL-CROSSING-0001",
+  "state": "COMPLETED",
+  "end_sim_time": 9.8
+}

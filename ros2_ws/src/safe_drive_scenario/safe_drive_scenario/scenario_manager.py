@@ -14,11 +14,13 @@ from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import String
 
+from safe_drive_scenario.occluder import OCCLUDER_MODEL_NAME, occluder_sdf
 from safe_drive_scenario.sudden_pedestrian import (
     load_sudden_pedestrian_config,
     ScenarioState,
     SuddenPedestrianScenario,
 )
+from safe_drive_scenario.node_runner import init_ros, spin_until_stopped
 
 
 class ScenarioManager(Node):
@@ -41,10 +43,12 @@ class ScenarioManager(Node):
         self._spawn_requested = False
         self._spawned = False
         self._set_state_pending = False
-        self._last_requested_y: Optional[float] = None
+        self._last_requested_xy: Optional[tuple[float, float]] = None
         self._last_update_time = None
         self._last_published_state: Optional[ScenarioState] = None
         self._pedestrian_name = 'safe_drive_pedestrian'
+        self._occluder_requested = False
+        self._occluder_ready = self._config.occluder is None
 
         latched_qos = QoSProfile(depth=1)
         latched_qos.durability = DurabilityPolicy.TRANSIENT_LOCAL
@@ -80,6 +84,13 @@ class ScenarioManager(Node):
             'pedestrian_speed': self._config.pedestrian_speed,
             'pedestrian_spawn_distance': self._config.pedestrian_spawn_distance,
             'trigger_distance': self._config.trigger_distance,
+            'trigger_mode': self._config.trigger_mode,
+            'vehicle_clearance_distance': self._config.vehicle_clearance_distance,
+            'pedestrian_start_y': self._config.pedestrian_start_y,
+            'pedestrian_end_y': self._config.pedestrian_end_y,
+            'sidewalk_approach_offset': self._config.sidewalk_approach_offset,
+            'occluder': self._occluder_record(),
+            'crossing_x': self._scenario.crossing_x,
         }, sort_keys=True)
         self._current_publisher.publish(message)
 
@@ -101,6 +112,7 @@ class ScenarioManager(Node):
             self.get_logger().info(
                 f'Pedestrian crossing configured at x={self._scenario.crossing_x:.2f} m'
             )
+            self._publish_current_scenario()
             self._publish_state()
 
     def _update(self) -> None:
@@ -128,13 +140,18 @@ class ScenarioManager(Node):
 
         previous_state = self._scenario.state
         self._scenario.step(self._ego_x, elapsed)
-        if self._scenario.pedestrian_y != self._last_requested_y:
+        if self._pedestrian_xy() != self._last_requested_xy:
             self._set_pedestrian_pose()
         if self._scenario.state != previous_state:
             self._publish_state()
 
     def _request_spawn(self) -> None:
         if self._spawn_requested or not self._spawn_client.service_is_ready():
+            return
+        # Insert the occluder first. Spawning it while the pedestrian's
+        # appearance plugin inserts its actor crashed gzserver (2026-11-17).
+        if not self._occluder_ready:
+            self._request_occluder_spawn()
             return
         assert self._scenario.crossing_x is not None
         request = SpawnEntity.Request()
@@ -160,16 +177,63 @@ class ScenarioManager(Node):
             self._spawn_requested = False
             return
         self._spawned = True
-        self._last_requested_y = self._scenario.pedestrian_y
+        self._last_requested_xy = self._pedestrian_xy()
         self._last_update_time = self.get_clock().now()
         self.get_logger().info('Pedestrian spawned and scenario armed')
 
+    def _occluder_record(self) -> dict | None:
+        occluder = self._config.occluder
+        if occluder is None or self._scenario.crossing_x is None:
+            return None
+        return {'center_x': occluder.center_x(self._scenario.crossing_x),
+                'center_y': occluder.center_y, 'length': occluder.length,
+                'width': occluder.width, 'height': occluder.height,
+                'footprint': occluder.footprint(self._scenario.crossing_x)}
+
+    def _request_occluder_spawn(self) -> None:
+        occluder = self._config.occluder
+        if occluder is None or self._occluder_requested:
+            return
+        assert self._scenario.crossing_x is not None
+        request = SpawnEntity.Request()
+        request.name = OCCLUDER_MODEL_NAME
+        request.xml = occluder_sdf(occluder)
+        request.reference_frame = 'world'
+        request.initial_pose.position.x = occluder.center_x(self._scenario.crossing_x)
+        request.initial_pose.position.y = occluder.center_y
+        request.initial_pose.orientation.w = 1.0
+        self._occluder_requested = True
+        self._spawn_client.call_async(request).add_done_callback(
+            self._on_occluder_spawned)
+
+    def _on_occluder_spawned(self, future) -> None:
+        try:
+            response = future.result()
+        except Exception as error:  # pragma: no cover - ROS service failure path
+            self.get_logger().error(f'Occluder spawn service failed: {error}')
+            self._occluder_requested = False
+            return
+        if not response.success:
+            self.get_logger().error(f'Occluder spawn rejected: {response.status_message}')
+            self._occluder_requested = False
+            return
+        self._occluder_ready = True
+        footprint = self._occluder_record()['footprint']
+        self.get_logger().info(
+            'Occluder spawned: x={:.2f}..{:.2f} m, y={:.2f}..{:.2f} m'.format(*footprint))
+        self._publish_current_scenario()
+
+    def _pedestrian_xy(self) -> tuple[float, float]:
+        assert self._scenario.pedestrian_x is not None
+        return (float(self._scenario.pedestrian_x), float(self._scenario.pedestrian_y))
+
     def _pedestrian_pose(self) -> Pose:
         pose = Pose()
-        pose.position.x = float(self._scenario.crossing_x)
-        pose.position.y = self._scenario.pedestrian_y
-        pose.orientation.z = math.sin(math.pi / 4.0)
-        pose.orientation.w = math.cos(math.pi / 4.0)
+        pose.position.x, pose.position.y = self._pedestrian_xy()
+        # Face along the sidewalk, then across the road (+y is yaw +90 degrees).
+        yaw = self._scenario.heading
+        pose.orientation.z = math.sin(yaw / 2.0)
+        pose.orientation.w = math.cos(yaw / 2.0)
         return pose
 
     def _set_pedestrian_pose(self) -> None:
@@ -181,7 +245,7 @@ class ScenarioManager(Node):
         request.state.pose = self._pedestrian_pose()
         request.state.reference_frame = 'world'
         self._set_state_pending = True
-        self._last_requested_y = self._scenario.pedestrian_y
+        self._last_requested_xy = self._pedestrian_xy()
         future = self._set_state_client.call_async(request)
         future.add_done_callback(self._on_set_state_complete)
 
@@ -191,20 +255,18 @@ class ScenarioManager(Node):
             response = future.result()
         except Exception as error:  # pragma: no cover - ROS service failure path
             self.get_logger().error(f'Pedestrian state update failed: {error}')
-            self._last_requested_y = None
+            self._last_requested_xy = None
             return
         if not response.success:
             self.get_logger().error('Gazebo rejected pedestrian state update')
-            self._last_requested_y = None
+            self._last_requested_xy = None
 
 
 def main(args: Optional[list[str]] = None) -> None:
-    rclpy.init(args=args)
+    init_ros(args)
     node = ScenarioManager()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_stopped(node)
     finally:
         node.destroy_node()
         if rclpy.ok():

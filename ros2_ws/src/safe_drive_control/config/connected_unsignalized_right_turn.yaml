@@ -81,5 +81,9 @@ waypoint_follower:
     yield_line_x: 22.75
     yield_front_offset: 2.1
     yield_line_margin: 1.2
+    yield_stop_min_gap: 0.6
     yield_timeout: 1.0
     yield_deceleration: 0.4
+    yield_approach_window: 3.0
+    yield_stop_speed: 0.15
+    yield_hold_seconds: 1.5

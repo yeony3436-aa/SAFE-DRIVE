@@ -1,0 +1,12 @@
+[INFO] [1794898274.185529564] [robot_state_publisher]: got segment base_footprint
+[INFO] [1794898274.185635050] [robot_state_publisher]: got segment base_link
+[INFO] [1794898274.185648069] [robot_state_publisher]: got segment camera_link
+[INFO] [1794898274.185659128] [robot_state_publisher]: got segment camera_optical_frame
+[INFO] [1794898274.185669908] [robot_state_publisher]: got segment front_left_wheel
+[INFO] [1794898274.185680338] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[INFO] [1794898274.185690907] [robot_state_publisher]: got segment front_right_wheel
+[INFO] [1794898274.185701687] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[INFO] [1794898274.185712116] [robot_state_publisher]: got segment lidar_link
+[INFO] [1794898274.185722826] [robot_state_publisher]: got segment rear_left_wheel
+[INFO] [1794898274.185733185] [robot_state_publisher]: got segment rear_right_wheel
+[INFO] [1794898352.688666682] [rclcpp]: signal_handler(SIGINT/SIGTERM)

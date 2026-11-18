@@ -1,0 +1,59 @@
+{
+  "random": {
+    "per_seed": {
+      "11": {
+        "unique_risky_cells": 23,
+        "unique_risky_cells_at_25": 12,
+        "risky_runs": 26,
+        "invalid_runs": 1,
+        "visited_cells": 45
+      },
+      "23": {
+        "unique_risky_cells": 25,
+        "unique_risky_cells_at_25": 13,
+        "risky_runs": 27,
+        "invalid_runs": 3,
+        "visited_cells": 40
+      },
+      "37": {
+        "unique_risky_cells": 21,
+        "unique_risky_cells_at_25": 9,
+        "risky_runs": 23,
+        "invalid_runs": 3,
+        "visited_cells": 43
+      }
+    },
+    "mean_unique_risky_cells": 23,
+    "stdev_unique_risky_cells": 2.0,
+    "union_risky_cells_over_seeds": 54
+  },
+  "adaptive": {
+    "per_seed": {
+      "11": {
+        "unique_risky_cells": 18,
+        "unique_risky_cells_at_25": 10,
+        "risky_runs": 46,
+        "invalid_runs": 0,
+        "visited_cells": 20
+      },
+      "23": {
+        "unique_risky_cells": 18,
+        "unique_risky_cells_at_25": 10,
+        "risky_runs": 45,
+        "invalid_runs": 1,
+        "visited_cells": 20
+      },
+      "37": {
+        "unique_risky_cells": 17,
+        "unique_risky_cells_at_25": 10,
+        "risky_runs": 43,
+        "invalid_runs": 3,
+        "visited_cells": 20
+      }
+    },
+    "mean_unique_risky_cells": 17.666666666666668,
+    "stdev_unique_risky_cells": 0.5773502691896257,
+    "union_risky_cells_over_seeds": 18
+  },
+  "note": "Scene-specific simulation results under a fixed controller; not real-world accident rates."
+}

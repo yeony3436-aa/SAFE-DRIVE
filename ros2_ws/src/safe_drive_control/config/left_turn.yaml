@@ -1,3 +1,7 @@
+# Tuned for the 390 m approach of signal_intersection.world: launch with
+# world_file:=signal_intersection.world spawn_x:=-210. From a start near
+# the connected grid's signal (x=-30) the ego enters the turn too fast;
+# use connected_right_loop.yaml or connected_left_loop.yaml there.
 waypoint_follower:
   ros__parameters:
     use_sim_time: true

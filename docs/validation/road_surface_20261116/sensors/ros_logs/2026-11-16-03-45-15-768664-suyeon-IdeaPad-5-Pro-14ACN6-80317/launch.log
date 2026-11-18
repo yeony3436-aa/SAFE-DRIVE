@@ -1,0 +1,20 @@
+1794768315.7695875 [INFO] [launch]: All log files can be found below /home/suyeon/workspace/SAFE_DRIVE/docs/validation/road_surface_20261116/sensors/ros_logs/2026-11-16-03-45-15-768664-suyeon-IdeaPad-5-Pro-14ACN6-80317
+1794768315.7697146 [INFO] [launch]: Default logging verbosity is set to INFO
+1794768316.2862754 [INFO] [gzserver-1]: process started with pid [80319]
+1794768316.2864435 [INFO] [robot_state_publisher-2]: process started with pid [80321]
+1794768316.2865181 [INFO] [spawn_entity.py-3]: process started with pid [80323]
+1794768317.5442555 [gzserver-1] [INFO] [1794768317.543931077] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+1794768317.5445712 [gzserver-1] [INFO] [1794768317.544422501] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+1794768317.6081278 [gzserver-1] [INFO] [1794768317.607834755] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+1794768318.2812006 [gzserver-1] [INFO] [1794768318.280947978] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+1794768318.4013174 [gzserver-1] [WARN] [1794768318.401029028] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+1794768318.4019279 [gzserver-1] [INFO] [1794768318.401809534] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+1794768318.4033675 [gzserver-1] [INFO] [1794768318.403272165] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+1794768318.4037974 [gzserver-1] [INFO] [1794768318.403702728] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+1794768318.4056559 [gzserver-1] [INFO] [1794768318.405523559] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+1794768318.4236186 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 80323]
+1794768319.6128922 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1794768319.6145468 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1794768319.6149411 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1794768319.7191360 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 80321]
+1794768319.8072524 [INFO] [gzserver-1]: process has finished cleanly [pid 80319]

@@ -1,0 +1,7 @@
+runs 64, valid 61, risky 8 (13%), collisions 5
+minimum distance m: min 0.23, quartiles 6.67, 7.16, 7.38, max 8.60
+dilemma outcomes: {'STOPPED_BEFORE_LINE': 50, 'ENTERED_ON_RED': 1, 'ENTERED_ON_YELLOW': 10}
+risky share by variable band:
+  ego_speed_mps: 2.0-3.0: 0/15, 3.0-4.0: 4/16, 4.0-5.0: 1/15, 5.0-6.0: 3/15
+  yellow_trigger_distance_m: 1.0-5.8: 8/15, 5.8-10.5: 0/15, 10.5-15.2: 0/16, 15.2-20.0: 0/15
+  yellow_seconds: 1.0-1.8: 3/15, 1.8-2.5: 2/15, 2.5-3.2: 1/15, 3.2-4.0: 2/16

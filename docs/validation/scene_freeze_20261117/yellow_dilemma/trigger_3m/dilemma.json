@@ -1,0 +1,17 @@
+{
+  "stop_line_x_m": -9.25,
+  "front_offset_m": 2.1,
+  "yellow_onset_sim_time": 5.837,
+  "yellow_onset_front_distance_m": 2.85541433934506,
+  "yellow_onset_speed_mps": 5.102331081307831,
+  "stop_line_crossing_sim_time": 6.417,
+  "signal_at_stop_line_crossing": "YELLOW",
+  "speed_at_stop_line_crossing_mps": 4.963730632530485,
+  "max_deceleration_after_yellow_mps2": 0.33719057782220874,
+  "minimum_front_distance_to_line_m": -4.914194941973271,
+  "final_speed_mps": 4.689740722989353,
+  "end_sim_time": 7.417,
+  "outcome": "ENTERED_ON_YELLOW",
+  "red_light_violation": false,
+  "measurement": "odometry x plus configured front offset; published vehicle signal"
+}

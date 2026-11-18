@@ -1,0 +1,16 @@
+scenario:
+  id: UNSIGNALIZED-PEDESTRIAN_CROSSING_MODEL_STATE
+  type: sudden_pedestrian
+  seed: 42
+  parameters:
+    ego_speed: 1.2
+    pedestrian_speed: 1.0
+    pedestrian_spawn_distance: 17.0
+    trigger_distance: 9.0
+    trigger_mode: approach
+  environment:
+    pedestrian_start_y: -4.25
+    pedestrian_end_y: 5.2
+    update_rate_hz: 20.0
+  termination:
+    timeout: 35.0

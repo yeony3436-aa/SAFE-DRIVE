@@ -1,0 +1,45 @@
+{
+  "started_utc": "2026-11-15T17:53:45.026176+00:00",
+  "finished_utc": "2026-11-15T17:53:49.308239+00:00",
+  "command": [
+    "ros2",
+    "launch",
+    "safe_drive_sim",
+    "simulation.launch.py",
+    "gui:=false",
+    "spawn_x:=-15",
+    "spawn_y:=-1.75"
+  ],
+  "target_world_xy_m": [
+    -3.0,
+    -4.65
+  ],
+  "image_messages": 12,
+  "scan_messages": 12,
+  "image_frame": "camera_optical_frame",
+  "scan_frame": "lidar_link",
+  "camera_info_frame": "camera_optical_frame",
+  "image_size": [
+    320,
+    240
+  ],
+  "image_encoding": "rgb8",
+  "image_rate_sim_hz": 10.0,
+  "scan_rate_sim_hz": 10.0,
+  "scan_samples": 360,
+  "red_pixels": 474,
+  "target_sector_range_m": 11.99288558959961,
+  "real_time_factor_samples": [
+    0.8612957000000001,
+    0.9433748670000001,
+    0.083588538,
+    0.882593837,
+    0.8711158040000001,
+    0.8747574730000001,
+    0.938663062,
+    0.9341036570000001
+  ],
+  "elapsed_wall_seconds": 4.299,
+  "passed": true
+}
+rc=0

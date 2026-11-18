@@ -19,8 +19,8 @@ Gazebo Classic road + crossing + visual roadside props
   └── odometry + route geometry → route monitor → saved JSON result
 
 Separate compact intersection launch:
-  traffic-signal timer → ROS String state → waypoint speed limit
-                       └→ Gazebo visible bulb positions
+  traffic-signal timer → ROS String state → eastbound waypoint speed limit
+                       └→ eastbound and westbound visible bulb positions
                        └→ signal crossing pedestrian on WALK
   RED state + ego odometry → red-stop monitor → saved JSON result
 ```
@@ -62,12 +62,24 @@ the actual maximum speed plus independent route, red-stop, and connected-road
 painted-line measurements. The line monitor uses the generated marking
 inventory and odometry-derived chassis corners. It reports line overlap on
 painted straight arms; junction gaps have no painted line to check.
+For a route that revisits its starting position, the follower publishes its
+current `/safe_drive/ego/waypoint_index`. The route monitor can require the
+final waypoints before accepting destination arrival. The connected grand
+tour enables this gate and checks recorded odometry against all nine grid
+junction regions. On repeated eastbound approaches to the central stop line,
+the follower clears an earlier green-entry permission after it returns to the
+approach lane behind the line. The signal remains the single source of truth
+for the subsequent stop or entry decision. The outer eight junctions still
+have no corresponding stop rules.
 
 The Prius exterior and selected MCity surface textures are visual-only assets;
 their source and license are recorded in [the asset inventory](asset-inventory.md).
-The road contact surface and pedestrian collision cylinder are unchanged. The
-pedestrian has a fixed walking pose without articulated gait animation. It is
-a pose-driven static model, so its collision surface disables contact force
+The road contact surface and pedestrian collision cylinder are unchanged.
+Since 2026-11-17 the pedestrian body has no visuals; its
+`safe_drive_pedestrian_appearance` plugin inserts a collision-free skinned
+actor (`walking_person_visual`) that follows the body, plays a walking clip
+advanced by distance moved, and plays a standing clip when the body stops.
+The body is pose-driven, so its collision surface disables contact force
 while retaining contact checks. The contact flag denotes geometric contact;
 this scene does not simulate a credible pedestrian-vehicle impact response.
 The opt-in quality-demo follower subscribes to `/safe_drive/scenario/state`
@@ -80,9 +92,10 @@ state and Gazebo-contact decisions, not sensor-based pedestrian perception.
 
 The Gazebo vehicle carries a 320×240 forward camera and a 360-sample planar
 LiDAR, both at 10 Hz by default. ROS topics, fixed frames, launch parameters,
-and a static target validation are documented in [sensors](sensors.md).
+and sensor-decision validation are documented in [sensors](sensors.md).
 Gazebo publishes a real-time-factor sample on `/performance_metrics`; the
-sensor validation captures it. Neither sensor currently feeds the controller.
+sensor validation captures it. Optional scene-calibrated perception now feeds
+the controller at the central signal and outer crossing.
 
 The scenario manager moves the pedestrian through
 `/safe_drive/gazebo/set_entity_state` and pauses progression if that service
@@ -122,38 +135,68 @@ YAML, per-run records, and aggregate JSON/CSV are retained. The controller
 does not react to pedestrian observations, so these measurements characterize
 that fixed controller in this scene.
 
-`signal_intersection.launch.py` uses a separate four-way road world. One phase
-clock drives the roadside three-aspect vehicle signal and curbside two-aspect
+`signal_intersection.launch.py` opens `connected_road.world` by default since
+2026-11-17 (previously the separate four-way `signal_intersection.world`,
+still selectable with `world_file`). One phase
+clock drives the two opposing east-west vehicle signal faces and the curbside
 pedestrian signal. It publishes `/safe_drive/vehicle_signal/state` and
-`/safe_drive/pedestrian_signal/state` separately. The waypoint follower
-subscribes only to the vehicle topic, and limits speed using odometry, the
+`/safe_drive/pedestrian_signal/state` separately. In `connected_road.world`
+the same node also drives north-south faces (added 2026-11-18) and publishes
+their indication on `/safe_drive/vehicle_signal/north_south_state`. That
+phase is derived from the east-west phase (`cross_street_state`): green only
+inside the east-west red after 1 s all-red, then yellow and 1 s all-red. In
+the timed cycle this gives 7 s green and 3 s yellow; a held or
+dilemma-triggered red keeps it green. Lamps move one at a time, and only
+after ego odometry exists. The waypoint follower
+subscribes only to the east-west vehicle topic, and limits speed using odometry, the
 `x=-9.25 m` stop line, and the vehicle's 2.1 m front offset. Missing or stale
 vehicle signal data commands a stop before the line. Straight, right-turn, and
-left-turn waypoint files use the same intersection world. The independent
+left-turn movements in the grid use the `connected_*_loop.yaml` routes (the
+default is the right loop from `x=-27 m`); `straight_track.yaml` uses the
+separate straight road. `right_turn.yaml` and `left_turn.yaml` remain tuned
+for the 390 m approach of `signal_intersection.world`. The independent
 `curve_course.world` exercises a gentle bend. The optional intersection
 pedestrian starts only from the published `WALK` indication and continues
 through clearance after entry. Geometry is documented in
 [road layout](road-layout.md).
-The `world_file:=connected_road.world` launch option selects a 3×3 connected
-road grid that reuses this central signal and crossing. Three configured
+The westbound face and its stop line complete the visual scene; no westbound
+vehicle decision or compliance measurement is implemented.
+`connected_road.world` is a connected road grid that reuses this central signal and crossing. Three configured
 routes exercise a right turn, left turn, or straight movement and return to
-the start. Only the central eastbound approach has controlled stop/go logic;
-the other junctions are unsignalized. The route monitor arms loop completion
+the start. The central eastbound approach has traffic-signal stop/go logic;
+the outer east-side crossing has a separate unsignalized stop check. Other
+junctions remain uncontrolled. The route monitor arms loop completion
 after the vehicle first leaves the goal area.
 At the outer east-side junction, `unsignalized_right_turn.launch.py` runs the
-pedestrian scenario without a vehicle signal node. `unsignalized_yield` maps
-scenario state to `/safe_drive/ego/yield_required` (`std_msgs/msg/Bool`). The
-waypoint follower applies a configured speed cap before the yield line, and
-`unsignalized_yield_monitor` independently records stop duration, minimum
-front gap, and entry after the crossing clears. This is a limited
-scenario-state-driven response, not camera or LiDAR perception.
+pedestrian scenario without a vehicle signal node. The controller always
+stops at the `x=22.75 m` painted line for at least the configured hold time.
+The original `unsignalized_yield` checks fresh Gazebo model states and the configured
+scenario state, then publishes `/safe_drive/ego/yield_required`
+(`std_msgs/msg/Bool`) and `/safe_drive/ego/crossing_observation`
+(`std_msgs/msg/String`). Missing model-state data blocks entry. The separate
+yield monitor uses odometry, scenario state, and contact events to record the
+stop duration, line clearance, entry state, and pedestrian contact. The
+decision is simulator-ground-truth-based in that original mode. With
+`sensor_decision:=true`, `safe_drive_control/sensor_perception` publishes the
+same Bool from odometry, camera images, and LiDAR scans; it does not subscribe
+to Gazebo model state or scenario state. Its image topic separately reports
+orange pedestrian-model confirmation. The validation runner selects this
+sensor mode for its three cases. Independent monitors keep using simulator
+truth to measure stop, line entry, and contact.
+The unsignalized validation runner uses temporary files by default. Its
+explicit `--save` option writes the configuration, generated YAML, raw
+measurements, and launch log to local SQLite. Listing and clearing those
+records are CLI operations; no web server is involved.
 For a fixed-red run, the red-stop monitor subscribes independently to the
 vehicle signal and odometry, then saves a stop-line JSON result after a stable
 stop. It does not control the vehicle.
 The pedestrian signal crossing node saves its start signal and completion
 time; the safety monitor can save independent actor-center distance, TTC,
-and contact results. The ego responds only to the vehicle signal, not to
-observed pedestrian position or camera/LiDAR data.
+and contact results. The ego follows `/safe_drive/vehicle_signal/state` by
+default. With `signal_source:=camera`, it follows the image-derived
+`/safe_drive/vehicle_signal/observed_state`. The visible lamp and ground-truth
+ROS state keep their common source in `traffic_signal_node`; the image-derived
+observation does not read the state topic.
 The bend world is generated from
 `ros2_ws/src/safe_drive_sim/scripts/generate_curve_course.py` and uses simple
 road collision segments. The simulator launch preserves Gazebo's built-in
@@ -161,12 +204,18 @@ model and shader paths alongside the local materials.
 
 ## Target integration
 
+The next sensor-loop experiment and local web replay architecture are specified
+in [research-dashboard-plan.md](research-dashboard-plan.md). The diagram below
+includes planned flows; it is not a claim that the dashboard or replay recorder
+already runs.
+
 ```text
 Scenario configuration ───────────────┐
 Traffic-signal state ─→ visible signal ├─→ vehicle behavior
 Pedestrian state ──────→ visible actor ┘
-Camera + LiDAR ────────────────────────→ ROS 2 sensor topics
+Camera + LiDAR ─→ optional perception node ─→ signal/yield inputs
 Gazebo ground truth + contact ─────────→ validation metrics
+Odometry + live TTC + signal state ────→ planned web dashboard
 Vehicle and scenario outcomes ─────────→ saved validation results
 Configured parameter set + seed ───────→ repeat runner
 Saved outcomes ─────────────────────────→ risk criterion + next search point
@@ -174,11 +223,11 @@ Saved outcomes ─────────────────────�
 
 The signal must have one state source for its appearance, ROS output, and
 controller decisions. A crossing scenario should explicitly define whether it
-is triggered by distance, signal phase, or both. The controller's use of sensors
-versus simulator ground truth must be stated precisely. The intersection
-pedestrian is signal-aware; the separate sudden-pedestrian scenario remains
-distance-triggered. The waypoint follower uses the vehicle signal topic but
-is not sensor-based.
+is triggered by distance, signal phase, or vehicle clearance. The controller's
+use of sensors versus simulator ground truth must be stated precisely. The
+intersection pedestrian is signal-aware; the separate sudden-pedestrian
+scenario uses approach distance or rear-clearance triggering. The waypoint
+follower uses the selected signal and yield topics.
 
 Keep current packages stable and add packages only when implementation warrants
 them. Evaluate radar separately: a ground-truth
@@ -189,8 +238,11 @@ range/velocity approximation is not a physical radar simulation.
 Use simulator ground truth to check behavior and calculate metrics. Report
 route completion, red stop-line compliance, collision, pedestrian clearance,
 sensor availability, and simulator performance from actual runs. Keep raw
-measurements separate from pass/fail results. A dashboard may later display
-these results, but does not calculate them.
+measurements separate from pass/fail results. The planned web dashboard will
+display odometry speed, the published line-of-sight TTC, vehicle-signal state,
+and saved outcomes. The safety monitor publishes NaN when TTC is undefined;
+the web display should show an unavailable state rather than zero. The
+dashboard does not calculate risk or provide driving commands.
 The fixed-signal and crossing records validate scene components. The separate
 small search loop varies a sudden-pedestrian parameter space and passes
 measured results to Random Sampling or an adaptive selector. Its default

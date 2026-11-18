@@ -1,0 +1,81 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/.ros/log/2026-11-17-16-49-27-557756-suyeon-IdeaPad-5-Pro-14ACN6-15917
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [15919]
+[INFO] [robot_state_publisher-2]: process started with pid [15921]
+[INFO] [spawn_entity.py-3]: process started with pid [15923]
+[INFO] [traffic_signal-4]: process started with pid [15925]
+[INFO] [waypoint_follower-5]: process started with pid [15927]
+[INFO] [route_monitor-6]: process started with pid [15929]
+[INFO] [connected_lane_monitor-7]: process started with pid [15931]
+[robot_state_publisher-2] [INFO] [1794901768.290232031] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1794901768.290409921] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794901768.290426264] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1794901768.290439534] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1794901768.290451966] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1794901768.290465795] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794901768.290478577] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1794901768.290490659] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1794901768.290503929] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1794901768.290516850] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1794901768.290530121] [robot_state_publisher]: got segment rear_right_wheel
+[waypoint_follower-5] [INFO] [1794901768.680549530] [waypoint_follower]: Loaded 22 waypoints; target_speed=8.00 m/s
+[spawn_entity.py-3] [INFO] [1794901768.794508737] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794901768.794870244] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794901768.797079025] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794901768.808393222] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794901768.808665260] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1794901779.849157335] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1794901779.931068102] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1794901779.937830185] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[waypoint_follower-5] [INFO] [1794901780.067216997] [waypoint_follower]: Waiting for ego odometry
+[gzserver-1] [INFO] [1794901780.892337236] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1794901783.350097784] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1794901783.429753083] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1794901783.700362001] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1794901783.710827608] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1794901783.734737573] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1794901783.742051080] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1794901783.768772170] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[waypoint_follower-5] [INFO] [1794901783.819942136] [waypoint_follower]: Traffic signal UNKNOWN; speed limit 2.36 m/s
+[waypoint_follower-5] [INFO] [1794901783.826355153] [waypoint_follower]: Following waypoint 4
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 15923]
+[traffic_signal-4] [INFO] [1794901784.011798763] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=0.0 s
+[traffic_signal-4] [INFO] [1794901784.030763965] [traffic_signal]: Ego odometry ready; starting signal cycle
+[waypoint_follower-5] [INFO] [1794901784.174921119] [waypoint_follower]: Traffic signal RED; speed limit 2.36 m/s
+[traffic_signal-4] [INFO] [1794901784.176457184] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=0.0 s
+[waypoint_follower-5] [INFO] [1794901784.366619265] [waypoint_follower]: Traffic signal GREEN; speed limit 2.36 m/s
+[waypoint_follower-5] [INFO] [1794901799.807564555] [waypoint_follower]: Following waypoint 5
+[waypoint_follower-5] [INFO] [1794901805.427820859] [waypoint_follower]: Following waypoint 6
+[waypoint_follower-5] [INFO] [1794901807.936177489] [waypoint_follower]: Following waypoint 7
+[waypoint_follower-5] [INFO] [1794901809.743132666] [waypoint_follower]: Following waypoint 8
+[waypoint_follower-5] [INFO] [1794901811.649590906] [waypoint_follower]: Following waypoint 9
+[waypoint_follower-5] [INFO] [1794901813.656385086] [waypoint_follower]: Following waypoint 10
+[waypoint_follower-5] [INFO] [1794901815.763774375] [waypoint_follower]: Following waypoint 11
+[waypoint_follower-5] [INFO] [1794901817.770937507] [waypoint_follower]: Following waypoint 12
+[waypoint_follower-5] [INFO] [1794901819.676693805] [waypoint_follower]: Following waypoint 13
+[waypoint_follower-5] [INFO] [1794901825.296709327] [waypoint_follower]: Following waypoint 14
+[waypoint_follower-5] [INFO] [1794901830.215372878] [waypoint_follower]: Following waypoint 15
+[waypoint_follower-5] [INFO] [1794901834.833292427] [waypoint_follower]: Following waypoint 16
+[waypoint_follower-5] [INFO] [1794901839.451620861] [waypoint_follower]: Following waypoint 17
+[waypoint_follower-5] [INFO] [1794901843.968523009] [waypoint_follower]: Following waypoint 18
+[waypoint_follower-5] [INFO] [1794901847.079139139] [waypoint_follower]: Following waypoint 19
+[waypoint_follower-5] [INFO] [1794901850.089012819] [waypoint_follower]: Following waypoint 20
+[waypoint_follower-5] [INFO] [1794901854.003210723] [waypoint_follower]: Following waypoint 21
+[waypoint_follower-5] [INFO] [1794901856.612124345] [waypoint_follower]: Following waypoint 22
+[waypoint_follower-5] [INFO] [1794901861.328465160] [waypoint_follower]: Final waypoint reached at x=0.24, y=-29.30; vehicle stopped
+[route_monitor-6] [INFO] [1794901869.474394256] [route_monitor]: Route result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/signal/fixed_green_right_turn/route_result.json; max corner error=1.50 m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [connected_lane_monitor-7]: sending signal 'SIGINT' to process[connected_lane_monitor-7]
+[INFO] [route_monitor-6]: sending signal 'SIGINT' to process[route_monitor-6]
+[INFO] [waypoint_follower-5]: sending signal 'SIGINT' to process[waypoint_follower-5]
+[INFO] [traffic_signal-4]: sending signal 'SIGINT' to process[traffic_signal-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1794901870.356844834] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[connected_lane_monitor-7] [INFO] [1794901870.458077477] [connected_lane_monitor]: Painted-lane result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/straight_road_map_20261117/signal/fixed_green_right_turn/lane_lines.json; passed=False
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 15921]
+[INFO] [waypoint_follower-5]: process has finished cleanly [pid 15927]
+[INFO] [route_monitor-6]: process has finished cleanly [pid 15929]
+[INFO] [traffic_signal-4]: process has finished cleanly [pid 15925]
+[INFO] [connected_lane_monitor-7]: process has finished cleanly [pid 15931]
+[INFO] [gzserver-1]: process has finished cleanly [pid 15919]
