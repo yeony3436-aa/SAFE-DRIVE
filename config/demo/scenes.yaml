@@ -84,7 +84,7 @@ occluded_safe:
     seed: 11009
   done: safety.json
 occluded_reactive:
-  title: '가려진 보행자 · 반응형 보행자: 같은 조건, 보행자가 차 앞에서 기다림'
+  title: '가려진 보행자 · 반응형 보행자: 같은 조건, 보행자가 기다린 뒤 정지한 차 뒤로 돌아감'
   source: occluded_contact with scenario.parameters.reaction.enabled
   launch: unsignalized_right_turn.launch.py
   files: [route.yaml, scenario.yaml]

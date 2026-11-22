@@ -1,0 +1,12 @@
+Running pedestrian_crossing
+pedestrian_crossing: PASS; stop=5.94 s; entry=COMPLETED; contact=False; route_completed=True
+Running lane_clear_crossing
+lane_clear_crossing: PASS; stop=2.74 s; entry=ACTIVE; contact=False; route_completed=True
+Running approaching_crossing
+approaching_crossing: PASS; stop=6.32 s; entry=COMPLETED; contact=False; route_completed=True
+Running empty_crossing
+empty_crossing: PASS; stop=1.96 s; entry=NO_PEDESTRIAN; contact=False; route_completed=True
+Running pedestrian_waiting
+pedestrian_waiting: PASS; stop=1.96 s; entry=ARMED; contact=False; route_completed=True
+Detailed files: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/unsignalized_after
+exit 0

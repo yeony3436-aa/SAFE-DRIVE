@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "connected_scene_validation",
+  "started_utc": "2026-11-22T19:13:30+00:00",
+  "config_file": "/home/suyeon/workspace/SAFE_DRIVE/config/connected_validation.yaml",
+  "config_sha256": "087a4a964b334de93e5ca899ff1d556bb78b0b5ce69e39a1eb3a2fc4e7e7011f",
+  "git_commit": "f5545896f1acfed571a0176f3340941e2a062735",
+  "working_tree_dirty": true,
+  "ros_distro": "humble",
+  "cases": [
+    {
+      "case": "red_crossing",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/red_crossing/record.json",
+      "error": null
+    },
+    {
+      "case": "green_left",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/green_left/record.json",
+      "error": null
+    },
+    {
+      "case": "green_right",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/green_right/record.json",
+      "error": null
+    },
+    {
+      "case": "green_straight",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/green_straight/record.json",
+      "error": null
+    },
+    {
+      "case": "grand_tour",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/grand_tour/record.json",
+      "error": null
+    },
+    {
+      "case": "grand_tour_signal",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/grand_tour_signal/record.json",
+      "error": null
+    },
+    {
+      "case": "continuous_right",
+      "passed": false,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/continuous_right/record.json",
+      "error": null
+    },
+    {
+      "case": "continuous_late_crossing",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/continuous_late_crossing/record.json",
+      "error": null
+    }
+  ],
+  "finished_utc": "2026-11-22T19:49:24+00:00",
+  "passed": false
+}

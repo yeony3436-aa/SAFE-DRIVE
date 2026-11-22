@@ -1829,3 +1829,17 @@ GUI 화면에서 횡단보도 막대 방향과 차량용 3등 신호기의 외�
   - `scripts/run_demo.py <장면>` 한 줄로 발표 장면을 띄운다. 설정은 `config/demo/`에 있다.
 - 테스트: colcon 149개, scripts 45개 통과.
 - 자료: `docs/validation/visual_polish_20261122/`, `docs/validation/group1_fixes_20261122/`.
+
+## 2026-11-23 — 외형 변경 후 회귀와 시연 장면 확인
+
+- 커밋 `f554589` 이후 새 맵에서 돌린 결과
+  - 연결 회귀 8건: 7건 통과(`grand_tour` 두 건은 700 s 제한으로 첫 시도에 통과).
+    `continuous_right`는 경계선 0.86 mm 겹침 한 샘플로 다시 실패했다. 외형 변경 전과 같은
+    값이다.
+  - 비신호 회귀 5건: 모두 첫 시도에 통과했다.
+- `run_demo.py`로 아직 안 띄운 장면 4개를 화면 없이 실행했다. 모두 정상 종료했다.
+  - `full_course`: 294 s에 목표에 도착했고, 주행 통로를 벗어난 샘플은 없다.
+  - `dilemma_collision`: 충돌을 재현했다. 접촉 속도 2.42 m/s, 최소 거리 0.78 m(저장 0.51 m).
+  - `dilemma_safe`, `occluded_safe`: 충돌 없음. 최소 거리 7.11 / 7.12 m로 저장 결과와 같다.
+- `occluded_reactive` 장면 설명을 실제 동작(기다린 뒤 차 뒤로 돌아감)에 맞게 고쳤다.
+- 자료: `docs/validation/visual_polish_20261122/` (`connected_after/`, `unsignalized_after/`, `demo/`).

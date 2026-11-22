@@ -1,0 +1,16 @@
+{
+  "collision": false,
+  "ego_speed_at_crossing_end_mps": 0.6035446910090264,
+  "ego_speed_at_first_contact_mps": null,
+  "ego_x_at_crossing_start_m": 15.619636476389724,
+  "emergency_braking": true,
+  "min_body_clearance_m": 4.730098516892341,
+  "min_distance": 7.121633480654788,
+  "min_ttc": 8.940711487373985,
+  "minimum_front_gap_during_crossing_m": 4.749930473310261,
+  "rear_clearance_at_crossing_start_m": -15.280347208691357,
+  "scenario_completed": true,
+  "scenario_id": "UNSIGNALIZED-RUN_009",
+  "state": "COMPLETED",
+  "end_sim_time": 17.1
+}

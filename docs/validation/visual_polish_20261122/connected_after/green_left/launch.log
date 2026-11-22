@@ -1,0 +1,162 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/.ros/log/2026-11-23-04-14-00-521461-suyeon-IdeaPad-5-Pro-14ACN6-109198
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [109209]
+[INFO] [robot_state_publisher-2]: process started with pid [109211]
+[INFO] [spawn_entity.py-3]: process started with pid [109213]
+[INFO] [traffic_signal-4]: process started with pid [109215]
+[INFO] [waypoint_follower-5]: process started with pid [109217]
+[INFO] [route_monitor-6]: process started with pid [109219]
+[INFO] [connected_lane_monitor-7]: process started with pid [109221]
+[robot_state_publisher-2] [INFO] [1795374841.247816731] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795374841.247959383] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795374841.247971457] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795374841.247979512] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1795374841.247987477] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1795374841.247995272] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1795374841.248002376] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1795374841.248009810] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1795374841.248016883] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1795374841.248023817] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1795374841.248030479] [robot_state_publisher]: got segment rear_right_wheel
+[spawn_entity.py-3] [INFO] [1795374841.747407705] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795374841.747781670] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1795374841.749382291] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1795374841.760237627] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795374841.760533383] [spawn_entity]: Waiting for service /spawn_entity
+[waypoint_follower-5] [INFO] [1795374841.765927467] [waypoint_follower]: Loaded 100 waypoints; target_speed=1.20 m/s
+[gzserver-1] [INFO] [1795374842.795148194] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1795374842.795714918] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[waypoint_follower-5] [INFO] [1795374842.898621650] [waypoint_follower]: Waiting for ego odometry
+[spawn_entity.py-3] [INFO] [1795374843.015491358] [spawn_entity]: Calling service /spawn_entity
+[traffic_signal-4] [INFO] [1795374843.016259707] [traffic_signal]: Vehicle RED; pedestrian DONT_WALK at t=0.0 s; north-south RED
+[gzserver-1] [INFO] [1795374843.284876262] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1795374843.604409549] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1795374843.611186897] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1795374843.724645876] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1795374843.725545106] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1795374843.727172678] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1795374843.727657264] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1795374843.729472204] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 109213]
+[traffic_signal-4] [INFO] [1795374843.749851619] [traffic_signal]: Ego odometry ready; starting signal cycle
+[waypoint_follower-5] [INFO] [1795374843.831499166] [waypoint_follower]: Traffic signal RED; speed limit 1.20 m/s
+[waypoint_follower-5] [INFO] [1795374843.831977190] [waypoint_follower]: Following waypoint 1
+[traffic_signal-4] [INFO] [1795374843.931535362] [traffic_signal]: Vehicle GREEN; pedestrian DONT_WALK at t=0.0 s; north-south RED
+[waypoint_follower-5] [INFO] [1795374844.031504587] [waypoint_follower]: Traffic signal GREEN; speed limit 1.20 m/s
+[waypoint_follower-5] [INFO] [1795374846.732787173] [waypoint_follower]: Following waypoint 2
+[waypoint_follower-5] [INFO] [1795374849.434601233] [waypoint_follower]: Following waypoint 3
+[waypoint_follower-5] [INFO] [1795374851.935451938] [waypoint_follower]: Following waypoint 4
+[waypoint_follower-5] [INFO] [1795374854.437614854] [waypoint_follower]: Following waypoint 5
+[waypoint_follower-5] [INFO] [1795374857.037575349] [waypoint_follower]: Following waypoint 6
+[waypoint_follower-5] [INFO] [1795374859.540566404] [waypoint_follower]: Following waypoint 7
+[waypoint_follower-5] [INFO] [1795374861.539598345] [waypoint_follower]: Following waypoint 8
+[waypoint_follower-5] [INFO] [1795374863.640594715] [waypoint_follower]: Following waypoint 9
+[waypoint_follower-5] [INFO] [1795374865.641436459] [waypoint_follower]: Following waypoint 10
+[waypoint_follower-5] [INFO] [1795374868.042592189] [waypoint_follower]: Following waypoint 11
+[waypoint_follower-5] [INFO] [1795374870.543485780] [waypoint_follower]: Following waypoint 12
+[waypoint_follower-5] [INFO] [1795374872.944436861] [waypoint_follower]: Following waypoint 13
+[waypoint_follower-5] [INFO] [1795374873.944511748] [waypoint_follower]: Following waypoint 14
+[waypoint_follower-5] [INFO] [1795374875.044872041] [waypoint_follower]: Following waypoint 15
+[waypoint_follower-5] [INFO] [1795374876.145522100] [waypoint_follower]: Following waypoint 16
+[waypoint_follower-5] [INFO] [1795374877.346751174] [waypoint_follower]: Following waypoint 17
+[waypoint_follower-5] [INFO] [1795374878.546482732] [waypoint_follower]: Following waypoint 18
+[waypoint_follower-5] [INFO] [1795374879.746535346] [waypoint_follower]: Following waypoint 19
+[waypoint_follower-5] [INFO] [1795374881.047598332] [waypoint_follower]: Following waypoint 20
+[waypoint_follower-5] [INFO] [1795374882.448600103] [waypoint_follower]: Following waypoint 21
+[waypoint_follower-5] [INFO] [1795374883.749463664] [waypoint_follower]: Following waypoint 22
+[waypoint_follower-5] [INFO] [1795374886.650881949] [waypoint_follower]: Following waypoint 23
+[waypoint_follower-5] [INFO] [1795374889.150427804] [waypoint_follower]: Following waypoint 24
+[waypoint_follower-5] [INFO] [1795374891.651602950] [waypoint_follower]: Following waypoint 25
+[waypoint_follower-5] [INFO] [1795374893.952592458] [waypoint_follower]: Following waypoint 26
+[waypoint_follower-5] [INFO] [1795374896.454425910] [waypoint_follower]: Following waypoint 27
+[waypoint_follower-5] [INFO] [1795374898.754408905] [waypoint_follower]: Following waypoint 28
+[waypoint_follower-5] [INFO] [1795374901.155817111] [waypoint_follower]: Following waypoint 29
+[waypoint_follower-5] [INFO] [1795374903.757529156] [waypoint_follower]: Following waypoint 30
+[waypoint_follower-5] [INFO] [1795374906.358512016] [waypoint_follower]: Following waypoint 31
+[waypoint_follower-5] [INFO] [1795374908.958443685] [waypoint_follower]: Following waypoint 32
+[waypoint_follower-5] [INFO] [1795374911.459493528] [waypoint_follower]: Following waypoint 33
+[waypoint_follower-5] [INFO] [1795374914.061445129] [waypoint_follower]: Following waypoint 34
+[waypoint_follower-5] [INFO] [1795374916.562531429] [waypoint_follower]: Following waypoint 35
+[waypoint_follower-5] [INFO] [1795374919.162504481] [waypoint_follower]: Following waypoint 36
+[waypoint_follower-5] [INFO] [1795374921.664996718] [waypoint_follower]: Following waypoint 37
+[waypoint_follower-5] [INFO] [1795374923.766374695] [waypoint_follower]: Following waypoint 38
+[waypoint_follower-5] [INFO] [1795374925.867143331] [waypoint_follower]: Following waypoint 39
+[waypoint_follower-5] [INFO] [1795374927.967433167] [waypoint_follower]: Following waypoint 40
+[waypoint_follower-5] [INFO] [1795374930.067541878] [waypoint_follower]: Following waypoint 41
+[waypoint_follower-5] [INFO] [1795374932.169802574] [waypoint_follower]: Following waypoint 42
+[waypoint_follower-5] [INFO] [1795374933.470141381] [waypoint_follower]: Following waypoint 43
+[waypoint_follower-5] [INFO] [1795374934.970622940] [waypoint_follower]: Following waypoint 44
+[waypoint_follower-5] [INFO] [1795374936.571238489] [waypoint_follower]: Following waypoint 45
+[waypoint_follower-5] [INFO] [1795374938.171674789] [waypoint_follower]: Following waypoint 46
+[waypoint_follower-5] [INFO] [1795374939.771512406] [waypoint_follower]: Following waypoint 47
+[waypoint_follower-5] [INFO] [1795374941.471443290] [waypoint_follower]: Following waypoint 48
+[waypoint_follower-5] [INFO] [1795374943.071513775] [waypoint_follower]: Following waypoint 49
+[waypoint_follower-5] [INFO] [1795374944.572667899] [waypoint_follower]: Following waypoint 50
+[waypoint_follower-5] [INFO] [1795374946.173611974] [waypoint_follower]: Following waypoint 51
+[waypoint_follower-5] [INFO] [1795374948.775574728] [waypoint_follower]: Following waypoint 52
+[waypoint_follower-5] [INFO] [1795374951.076550113] [waypoint_follower]: Following waypoint 53
+[waypoint_follower-5] [INFO] [1795374953.476643348] [waypoint_follower]: Following waypoint 54
+[waypoint_follower-5] [INFO] [1795374955.776555871] [waypoint_follower]: Following waypoint 55
+[waypoint_follower-5] [INFO] [1795374958.078548252] [waypoint_follower]: Following waypoint 56
+[waypoint_follower-5] [INFO] [1795374960.279483166] [waypoint_follower]: Following waypoint 57
+[waypoint_follower-5] [INFO] [1795374962.580512667] [waypoint_follower]: Following waypoint 58
+[waypoint_follower-5] [INFO] [1795374964.780704099] [waypoint_follower]: Following waypoint 59
+[waypoint_follower-5] [INFO] [1795374966.981477950] [waypoint_follower]: Following waypoint 60
+[waypoint_follower-5] [INFO] [1795374969.182445329] [waypoint_follower]: Following waypoint 61
+[waypoint_follower-5] [INFO] [1795374971.383606688] [waypoint_follower]: Following waypoint 62
+[waypoint_follower-5] [INFO] [1795374973.684567196] [waypoint_follower]: Following waypoint 63
+[waypoint_follower-5] [INFO] [1795374975.085541097] [waypoint_follower]: Following waypoint 64
+[waypoint_follower-5] [INFO] [1795374976.486634805] [waypoint_follower]: Following waypoint 65
+[waypoint_follower-5] [INFO] [1795374978.087622503] [waypoint_follower]: Following waypoint 66
+[waypoint_follower-5] [INFO] [1795374979.688598113] [waypoint_follower]: Following waypoint 67
+[waypoint_follower-5] [INFO] [1795374981.388512795] [waypoint_follower]: Following waypoint 68
+[waypoint_follower-5] [INFO] [1795374982.988656243] [waypoint_follower]: Following waypoint 69
+[waypoint_follower-5] [INFO] [1795374984.689362159] [waypoint_follower]: Following waypoint 70
+[waypoint_follower-5] [INFO] [1795374986.290474378] [waypoint_follower]: Following waypoint 71
+[waypoint_follower-5] [INFO] [1795374987.890453850] [waypoint_follower]: Following waypoint 72
+[waypoint_follower-5] [INFO] [1795374990.291412015] [waypoint_follower]: Following waypoint 73
+[waypoint_follower-5] [INFO] [1795374992.693492077] [waypoint_follower]: Following waypoint 74
+[waypoint_follower-5] [INFO] [1795374994.993580461] [waypoint_follower]: Following waypoint 75
+[waypoint_follower-5] [INFO] [1795374997.193511360] [waypoint_follower]: Following waypoint 76
+[waypoint_follower-5] [INFO] [1795374999.395532952] [waypoint_follower]: Following waypoint 77
+[waypoint_follower-5] [INFO] [1795375001.596687604] [waypoint_follower]: Following waypoint 78
+[waypoint_follower-5] [INFO] [1795375003.798708903] [waypoint_follower]: Following waypoint 79
+[waypoint_follower-5] [INFO] [1795375006.399470031] [waypoint_follower]: Following waypoint 80
+[waypoint_follower-5] [INFO] [1795375008.900429078] [waypoint_follower]: Following waypoint 81
+[waypoint_follower-5] [INFO] [1795375011.400465017] [waypoint_follower]: Following waypoint 82
+[waypoint_follower-5] [INFO] [1795375014.003191162] [waypoint_follower]: Following waypoint 83
+[waypoint_follower-5] [INFO] [1795375016.502448510] [waypoint_follower]: Following waypoint 84
+[waypoint_follower-5] [INFO] [1795375019.003812848] [waypoint_follower]: Following waypoint 85
+[waypoint_follower-5] [INFO] [1795375021.403512514] [waypoint_follower]: Following waypoint 86
+[waypoint_follower-5] [INFO] [1795375023.904848193] [waypoint_follower]: Following waypoint 87
+[waypoint_follower-5] [INFO] [1795375026.305575162] [waypoint_follower]: Following waypoint 88
+[waypoint_follower-5] [INFO] [1795375028.705580986] [waypoint_follower]: Following waypoint 89
+[waypoint_follower-5] [INFO] [1795375031.108635470] [waypoint_follower]: Following waypoint 90
+[waypoint_follower-5] [INFO] [1795375033.508548271] [waypoint_follower]: Following waypoint 91
+[waypoint_follower-5] [INFO] [1795375034.809471850] [waypoint_follower]: Following waypoint 92
+[waypoint_follower-5] [INFO] [1795375036.309585378] [waypoint_follower]: Following waypoint 93
+[waypoint_follower-5] [INFO] [1795375037.909609646] [waypoint_follower]: Following waypoint 94
+[waypoint_follower-5] [INFO] [1795375039.509545611] [waypoint_follower]: Following waypoint 95
+[waypoint_follower-5] [INFO] [1795375041.010661814] [waypoint_follower]: Following waypoint 96
+[waypoint_follower-5] [INFO] [1795375042.610456027] [waypoint_follower]: Rearmed central signal for return approach
+[waypoint_follower-5] [INFO] [1795375042.610955005] [waypoint_follower]: Following waypoint 97
+[waypoint_follower-5] [INFO] [1795375044.312492227] [waypoint_follower]: Following waypoint 98
+[waypoint_follower-5] [INFO] [1795375045.913659824] [waypoint_follower]: Following waypoint 99
+[waypoint_follower-5] [INFO] [1795375047.513457714] [waypoint_follower]: Following waypoint 100
+[waypoint_follower-5] [INFO] [1795375047.913412257] [waypoint_follower]: Final waypoint reached at x=-30.66, y=-1.59; vehicle stopped
+[route_monitor-6] [INFO] [1795375057.411415706] [route_monitor]: Route result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/green_left/route.json; max corner error=1.53 m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [connected_lane_monitor-7]: sending signal 'SIGINT' to process[connected_lane_monitor-7]
+[INFO] [route_monitor-6]: sending signal 'SIGINT' to process[route_monitor-6]
+[INFO] [waypoint_follower-5]: sending signal 'SIGINT' to process[waypoint_follower-5]
+[INFO] [traffic_signal-4]: sending signal 'SIGINT' to process[traffic_signal-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1795375057.567970238] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [robot_state_publisher-2]: process has died [pid 109211, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --params-file /tmp/launch_params_xq018l6o'].
+[connected_lane_monitor-7] [INFO] [1795375057.671049899] [connected_lane_monitor]: Painted-lane result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/connected_after/green_left/lane_lines.json; passed=True
+[INFO] [waypoint_follower-5]: process has finished cleanly [pid 109217]
+[INFO] [traffic_signal-4]: process has finished cleanly [pid 109215]
+[INFO] [route_monitor-6]: process has finished cleanly [pid 109219]
+[INFO] [connected_lane_monitor-7]: process has finished cleanly [pid 109221]
+[INFO] [gzserver-1]: process has finished cleanly [pid 109209]
