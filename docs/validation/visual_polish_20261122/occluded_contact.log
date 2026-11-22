@@ -1,0 +1,97 @@
+가려진 보행자 · 위험: 3.2 m/s, 밴 간격 1.1 m, 보행자 출발 15.5 m
+[INFO] [launch]: All log files can be found below /home/suyeon/.ros/log/2026-11-22-09-20-21-530756-suyeon-IdeaPad-5-Pro-14ACN6-48465
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [48468]
+[INFO] [robot_state_publisher-2]: process started with pid [48470]
+[INFO] [spawn_entity.py-3]: process started with pid [48472]
+[INFO] [scenario_manager-4]: process started with pid [48474]
+[INFO] [safety_monitor-5]: process started with pid [48476]
+[INFO] [waypoint_follower-6]: process started with pid [48478]
+[INFO] [sensor_perception-7]: process started with pid [48480]
+[INFO] [unsignalized_yield_monitor-8]: process started with pid [48482]
+[INFO] [route_monitor-9]: process started with pid [48484]
+[robot_state_publisher-2] [INFO] [1795306822.255054553] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795306822.255208659] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795306822.255225813] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795306822.255233849] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1795306822.255241986] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1795306822.255249080] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1795306822.255256474] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1795306822.255263789] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1795306822.255271053] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1795306822.255278007] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1795306822.255285312] [robot_state_publisher]: got segment rear_right_wheel
+[scenario_manager-4] [INFO] [1795306822.854447002] [scenario_manager]: UNSIGNALIZED-RUN_057 state=WAITING_FOR_EGO
+[scenario_manager-4] [INFO] [1795306822.855168905] [scenario_manager]: Loaded UNSIGNALIZED-RUN_057 type=sudden_pedestrian seed=11057
+[waypoint_follower-6] [INFO] [1795306822.907172218] [waypoint_follower]: Loaded 30 waypoints; target_speed=3.19 m/s
+[spawn_entity.py-3] [INFO] [1795306822.914349165] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795306822.914691644] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1795306822.916245669] [spawn_entity]: Waiting for entity xml on robot_description
+[gzserver-1] [INFO] [1795306823.926529332] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1795306823.927140515] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[waypoint_follower-6] [INFO] [1795306824.030131260] [waypoint_follower]: Waiting for ego odometry
+[sensor_perception-7] [INFO] [1795306824.045427832] [crossing_sensor_perception]: Sensor observation UNKNOWN
+[spawn_entity.py-3] [INFO] [1795306825.896145730] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795306825.896481626] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1795306825.899551991] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795306825.998020993] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1795306826.230078773] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1795306826.237334103] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1795306826.351084054] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1795306826.351933140] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1795306826.353686219] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1795306826.354238395] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1795306826.356345517] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 48472]
+[scenario_manager-4] [INFO] [1795306826.376764703] [scenario_manager]: Pedestrian crossing configured at x=27.00 m
+[scenario_manager-4] [INFO] [1795306826.377310286] [scenario_manager]: UNSIGNALIZED-RUN_057 state=ARMED
+[waypoint_follower-6] [INFO] [1795306826.458386480] [waypoint_follower]: Unsignalized crossing YIELDING; pedestrian=REQUIRED
+[waypoint_follower-6] [INFO] [1795306826.458893927] [waypoint_follower]: Following waypoint 1
+[sensor_perception-7] [INFO] [1795306826.556951464] [crossing_sensor_perception]: Dropped 1/3 scans
+[scenario_manager-4] [INFO] [1795306826.596605446] [scenario_manager]: Occluder spawned: x=19.27..24.07 m, y=0.75..2.75 m
+[scenario_manager-4] [INFO] [1795306826.813828893] [scenario_manager]: Pedestrian spawned and scenario armed
+[gzserver-1] SAFE-Drive pedestrian appearance requested: walking_person_visual
+[gzserver-1] SAFE-Drive pedestrian appearance attached to safe_drive_pedestrian
+[sensor_perception-7] [INFO] [1795306827.983490808] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR
+[waypoint_follower-6] [INFO] [1795306828.083643365] [waypoint_follower]: Unsignalized crossing PROCEEDING; pedestrian=CLEAR
+[waypoint_follower-6] [INFO] [1795306828.283640294] [waypoint_follower]: Following waypoint 2
+[waypoint_follower-6] [INFO] [1795306829.385316020] [waypoint_follower]: Following waypoint 3
+[waypoint_follower-6] [INFO] [1795306830.186005444] [waypoint_follower]: Following waypoint 4
+[waypoint_follower-6] [INFO] [1795306831.085492287] [waypoint_follower]: Following waypoint 5
+[waypoint_follower-6] [INFO] [1795306831.985682076] [waypoint_follower]: Following waypoint 6
+[unsignalized_yield_monitor-8] [INFO] [1795306832.319085287] [unsignalized_yield_monitor]: Yield result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/occluded_contact/yield.json; passed=False
+[waypoint_follower-6] [INFO] [1795306832.385478951] [waypoint_follower]: Unsignalized crossing ENTERED; pedestrian=CLEAR
+[scenario_manager-4] [INFO] [1795306832.386028381] [scenario_manager]: UNSIGNALIZED-RUN_057 state=ACTIVE
+[waypoint_follower-6] [INFO] [1795306832.986754186] [waypoint_follower]: Following waypoint 7
+[sensor_perception-7] [INFO] [1795306832.986754677] [crossing_sensor_perception]: Sensor observation CROSSING_OCCUPIED
+[waypoint_follower-6] [INFO] [1795306833.086895622] [waypoint_follower]: Unsignalized crossing EMERGENCY_STOP; pedestrian=REQUIRED
+[sensor_perception-7] [INFO] [1795306833.586229122] [crossing_sensor_perception]: Dropped 4/69 scans
+[waypoint_follower-6] [INFO] [1795306833.888225286] [waypoint_follower]: Following waypoint 8
+[waypoint_follower-6] [INFO] [1795306835.489668853] [waypoint_follower]: Following waypoint 9
+[gzserver-1] SAFE-Drive pedestrian appearance: impact at ego speed 0.00676289 m/s; visual stop against the car only, contact measurement unchanged
+[waypoint_follower-6] [WARN] [1795306838.195971512] [waypoint_follower]: Pedestrian contact at -0.01 m/s; stopping and holding (stop_on_pedestrian_contact)
+[unsignalized_yield_monitor-8] [WARN] [1795306838.196041731] [unsignalized_yield_monitor]: Pedestrian contact after the yield result was saved; see the safety monitor result
+[safety_monitor-5] [WARN] [1795306838.211137094] [safety_monitor]: First pedestrian contact; ego speed 0.01 m/s
+[sensor_perception-7] [INFO] [1795306841.193837868] [crossing_sensor_perception]: Dropped 11/145 scans
+[sensor_perception-7] [INFO] [1795306842.095624991] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR
+[scenario_manager-4] [INFO] [1795306842.896423468] [scenario_manager]: UNSIGNALIZED-RUN_057 state=COMPLETED
+[safety_monitor-5] [INFO] [1795306842.897465444] [safety_monitor]: Safety result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/occluded_contact/safety.json
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [route_monitor-9]: sending signal 'SIGINT' to process[route_monitor-9]
+[INFO] [unsignalized_yield_monitor-8]: sending signal 'SIGINT' to process[unsignalized_yield_monitor-8]
+[INFO] [sensor_perception-7]: sending signal 'SIGINT' to process[sensor_perception-7]
+[INFO] [waypoint_follower-6]: sending signal 'SIGINT' to process[waypoint_follower-6]
+[INFO] [safety_monitor-5]: sending signal 'SIGINT' to process[safety_monitor-5]
+[INFO] [scenario_manager-4]: sending signal 'SIGINT' to process[scenario_manager-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1795306847.361463392] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 48470]
+[INFO] [waypoint_follower-6]: process has finished cleanly [pid 48478]
+[INFO] [sensor_perception-7]: process has finished cleanly [pid 48480]
+[INFO] [safety_monitor-5]: process has finished cleanly [pid 48476]
+[INFO] [route_monitor-9]: process has finished cleanly [pid 48484]
+[INFO] [unsignalized_yield_monitor-8]: process has finished cleanly [pid 48482]
+[INFO] [scenario_manager-4]: process has finished cleanly [pid 48474]
+[INFO] [gzserver-1]: process has finished cleanly [pid 48468]
+result: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/visual_polish_20261122/occluded_contact/safety.json

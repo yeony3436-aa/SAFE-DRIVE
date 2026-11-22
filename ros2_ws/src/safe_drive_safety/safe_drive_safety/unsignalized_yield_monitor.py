@@ -61,6 +61,7 @@ class UnsignalizedYieldMonitor(Node):
         self._speed_reference: Optional[tuple[float, float]] = None
         self._output_file = Path(str(self.get_parameter('output_file').value))
         self._result_saved = False
+        self._late_contact_logged = False
         qos = QoSProfile(depth=1)
         qos.durability = DurabilityPolicy.TRANSIENT_LOCAL
         self.create_subscription(String, '/safe_drive/scenario/state',
@@ -80,8 +81,13 @@ class UnsignalizedYieldMonitor(Node):
     def _on_contacts(self, message: ContactsState) -> None:
         if pedestrian_contact(message.states):
             self._observation.collision = True
-            if self._result_saved:
-                self.get_logger().error('Pedestrian contact after yield result was saved')
+            if self._result_saved and not self._late_contact_logged:
+                # The yield result covers only the approach up to line entry or
+                # timeout; later contact is recorded by the safety monitor.
+                self._late_contact_logged = True
+                self.get_logger().warning(
+                    'Pedestrian contact after the yield result was saved; '
+                    'see the safety monitor result')
 
     def _on_models(self, message: ModelStates) -> None:
         now = self.get_clock().now()
@@ -125,6 +131,9 @@ class UnsignalizedYieldMonitor(Node):
         if self._result_saved:
             return
         result = self._observation.result()
+        result['collision_window'] = (
+            'until this result was saved (yield-line entry or timeout); '
+            'later contact is in the safety monitor result')
         self._output_file.parent.mkdir(parents=True, exist_ok=True)
         self._output_file.write_text(json.dumps(result, indent=2) + '\n')
         self._result_saved = True

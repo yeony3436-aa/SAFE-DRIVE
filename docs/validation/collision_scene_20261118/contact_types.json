@@ -1,0 +1,43 @@
+{
+  "source": "data/experiments/contact_audit_20261118/contact_speed.json",
+  "impact_speed_min_mps": 1.0,
+  "note": "Post-hoc replay measurement; the predefined risk label is unchanged. impact: ego at or above the threshold at first contact; stopped_contact: slower ego.",
+  "experiments": {
+    "main_dilemma": {
+      "adaptive": {
+        "runs": 150,
+        "risky": 134,
+        "stored_collisions": 111,
+        "impact": 111,
+        "safe": 12,
+        "invalid": 4
+      },
+      "random": {
+        "runs": 150,
+        "risky": 76,
+        "stored_collisions": 33,
+        "impact": 33,
+        "safe": 67,
+        "invalid": 7
+      }
+    },
+    "main_occluded": {
+      "adaptive": {
+        "runs": 150,
+        "safe": 73,
+        "risky": 74,
+        "stored_collisions": 73,
+        "stopped_contact": 72,
+        "invalid": 3,
+        "not_reproduced": 1
+      },
+      "random": {
+        "runs": 150,
+        "safe": 116,
+        "risky": 34,
+        "stored_collisions": 32,
+        "stopped_contact": 32
+      }
+    }
+  }
+}

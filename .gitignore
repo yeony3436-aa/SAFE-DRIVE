@@ -9,3 +9,4 @@ __pycache__/
 /ros2_ws/symlink_install_manifest.txt
 /data/experiments/
 /data/recordings/
+/data/demo/

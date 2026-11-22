@@ -71,6 +71,18 @@ python3 ../scripts/run_risk_search.py --config ../config/risk_search_occluded.ya
 python3 ../dashboard/server.py   # http://127.0.0.1:8765
 ```
 
+Presentation scenes launch with one command from the sourced `ros2_ws` shell.
+Scene parameters are frozen in `config/demo/scenes.yaml`, and results go to
+`data/demo/<scene>/`:
+
+```bash
+python3 ../scripts/run_demo.py --list
+python3 ../scripts/run_demo.py dilemma_collision
+```
+
+The collision scenes use the demo-only `stop_on_contact:=true`, so the ego
+holds after contact. Measurements before contact match the stored pilot run.
+
 To rerun a connected-scene check from the sourced `ros2_ws` shell, use a new
 output directory for each invocation:
 
@@ -401,14 +413,31 @@ ros2 topic echo --once --full-length --qos-reliability reliable \
   fixed traffic lamps and corroborates the orange pedestrian model; planar
   LiDAR detects crossing occupancy. [Sensor validation](docs/sensors.md)
   records frames, rates, samples, and limits.
+- **Main experiment complete (2026-11-18):** Random vs Adaptive with equal
+  budgets, 600 runs, seeds 11/23/37, yellow-light dilemma and occluded
+  pedestrian. On the predefined metric (risk cells found on the 5×5×5 grid):
+  - dilemma: Random 23.0 ± 2.0, Adaptive 17.7 ± 0.6;
+  - occluded: Random 11.0 ± 1.7, Adaptive 10.3 ± 1.5.
+
+  Adaptive did not find more risk cells. It did produce a higher share of
+  risky runs, concentrated in fewer cells. 14 runs were invalid because of
+  gzserver crashes. See
+  [main experiment](docs/validation/main_experiment_20261118/README.md).
+- **Collision audit (2026-11-19):** all 249 stored collisions were replayed to
+  measure ego speed at first contact.
+  - All 104 reproduced occluded collisions were contacts with an ego that had
+    already stopped (below 0.1 m/s).
+  - All 144 dilemma collisions were moving impacts (1.92–3.98 m/s).
+
+  The pedestrian does not react to the car. See
+  [collision scene audit](docs/validation/collision_scene_20261118/README.md).
+- **Implemented dashboard** (`dashboard/server.py`): shows stored main
+  experiment results, namely the risk-cell metric, discovery curves and the
+  risky-scene table. It displays saved monitor results and does not
+  calculate risk. Live ego speed and TTC display remain planned.
 - **Planned environment extensions:** broader integrated validation and
   perception checks across varied objects, lighting, and geometry.
   Radar is optional.
-- **Planned web dashboard:** show measured ego speed from odometry in m/s and
-  km/h, live TTC when available, signal state, and saved run outcomes. TTC is
-  unavailable outside the relevant pedestrian measurement; the screen must
-  show this explicitly rather than treating it as zero. The dashboard displays
-  metrics produced by ROS nodes and saved results; it does not calculate risk.
 
 The controller uses configured map waypoints and odometry. Its signal and
 crossing inputs can be selected from sensor observations or the original ROS

@@ -86,6 +86,9 @@ def main() -> int:
     parser.add_argument('--timeout-wall', type=float, default=150.0)
     parser.add_argument('run_dirs', type=Path, nargs='+')
     options = parser.parse_args()
+    # Launch files resolve relative config paths against their package share
+    # directory, so every rewritten path must be absolute.
+    options.output_dir = options.output_dir.resolve()
     summary_path = options.output_dir / 'contact_speed.json'
     results = json.loads(summary_path.read_text()) if summary_path.is_file() else {}
     for run_dir in options.run_dirs:

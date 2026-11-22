@@ -190,3 +190,91 @@ def test_occluder_rejects_non_positive_size():
     with pytest.raises(ValueError):
         occluder_from_mapping({'offset_x': -4.0, 'center_y': 1.75, 'length': 0.0})
     assert occluder_from_mapping(None) is None
+
+
+def _reactive_config(**changes):
+    from dataclasses import replace
+    return replace(make_config(), reactive=True, reaction_margin=0.5, **changes)
+
+
+def test_clearance_to_ego_rectangle():
+    from safe_drive_scenario.sudden_pedestrian import clearance_to_ego, EgoPose
+    ego = EgoPose(0.0, 0.0, 0.0)
+    assert clearance_to_ego(0.0, 2.0, ego) == pytest.approx(2.0 - 0.9 - 0.28)
+    assert clearance_to_ego(3.1, 0.0, ego) == pytest.approx(3.1 - 2.1 - 0.28)
+    assert clearance_to_ego(0.0, 0.0, ego) < 0.0
+    rotated = EgoPose(0.0, 0.0, math.pi / 2.0)
+    assert clearance_to_ego(0.0, 3.1, rotated) == pytest.approx(3.1 - 2.1 - 0.28)
+
+
+def _activate(scenario):
+    scenario.arm(initial_ego_x=-15.0)
+    crossing = scenario.crossing_x
+    while scenario.state != ScenarioState.ACTIVE:
+        scenario.step(ego_x=crossing - 1.0, elapsed_seconds=0.05)
+    return crossing
+
+
+def test_reactive_pedestrian_waits_beside_stopped_car_then_resumes():
+    from safe_drive_scenario.sudden_pedestrian import clearance_to_ego, EgoPose
+    scenario = SuddenPedestrianScenario(_reactive_config(detour_after=100.0))
+    crossing = _activate(scenario)
+    stopped = EgoPose(crossing, 0.0, 0.0)  # car stopped across the crossing
+    for _ in range(200):
+        scenario.step(ego_x=crossing, elapsed_seconds=0.05, ego_pose=stopped)
+        # A zero-length update keeps the decision instead of flickering.
+        scenario.step(ego_x=crossing, elapsed_seconds=0.0, ego_pose=stopped)
+        assert scenario.waiting_for_ego or scenario.pedestrian_y < -1.0
+    assert scenario.waiting_for_ego
+    assert scenario.state == ScenarioState.ACTIVE
+    gap = clearance_to_ego(scenario.pedestrian_x, scenario.pedestrian_y, stopped)
+    assert 0.0 < gap < 0.5 + 0.1
+    moved_away = EgoPose(crossing + 20.0, 0.0, 0.0)
+    for _ in range(400):
+        scenario.step(ego_x=crossing + 20.0, elapsed_seconds=0.05, ego_pose=moved_away)
+    assert scenario.state == ScenarioState.COMPLETED
+    assert scenario.waited_seconds > 5.0
+    assert scenario.detours == 0
+
+
+def test_reactive_pedestrian_walks_behind_stopped_car_without_overlap():
+    from safe_drive_scenario.sudden_pedestrian import clearance_to_ego, EgoPose
+    scenario = SuddenPedestrianScenario(_reactive_config())
+    crossing = _activate(scenario)
+    stopped = EgoPose(crossing, 0.0, 0.0)
+    clearances = []
+    for _ in range(600):
+        scenario.step(ego_x=crossing, elapsed_seconds=0.05, ego_pose=stopped)
+        clearances.append(clearance_to_ego(
+            scenario.pedestrian_x, scenario.pedestrian_y, stopped))
+        if scenario.state == ScenarioState.COMPLETED:
+            break
+    assert scenario.state == ScenarioState.COMPLETED
+    assert scenario.detours == 1
+    assert scenario.pedestrian_x < crossing - 2.1  # passed behind the rear bumper
+    assert min(clearances) > 0.45
+
+
+def test_reactive_pedestrian_ahead_of_bumper_detours_in_front():
+    from safe_drive_scenario.sudden_pedestrian import EgoPose
+    scenario = SuddenPedestrianScenario(_reactive_config())
+    crossing = _activate(scenario)
+    stopped = EgoPose(crossing - 2.6, 0.0, 0.0)  # front bumper 0.5 m short of x
+    for _ in range(600):
+        scenario.step(ego_x=crossing - 2.6, elapsed_seconds=0.05, ego_pose=stopped)
+        if scenario.state == ScenarioState.COMPLETED:
+            break
+    assert scenario.state == ScenarioState.COMPLETED
+    assert scenario.pedestrian_x > crossing - 2.6 + 2.1
+
+
+def test_default_pedestrian_ignores_ego_pose():
+    from safe_drive_scenario.sudden_pedestrian import EgoPose
+    scenario = SuddenPedestrianScenario(make_config())
+    scenario.arm(initial_ego_x=-15.0)
+    crossing = scenario.crossing_x
+    for _ in range(2000):
+        scenario.step(ego_x=crossing, elapsed_seconds=0.05,
+                      ego_pose=EgoPose(crossing, 0.0, 0.0))
+    assert scenario.state in (ScenarioState.COMPLETED, ScenarioState.TIMED_OUT)
+    assert not scenario.waiting_for_ego

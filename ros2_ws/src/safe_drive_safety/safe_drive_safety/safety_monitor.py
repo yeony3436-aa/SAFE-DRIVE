@@ -13,7 +13,13 @@ from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import Float64, String
 import yaml
 
-from safe_drive_safety.metrics import ActorMotion, pedestrian_contact, SafetyMetrics
+from safe_drive_safety.metrics import (
+    ActorMotion,
+    body_clearance,
+    pedestrian_contact,
+    SafetyMetrics,
+    yaw_from_quaternion,
+)
 from safe_drive_safety.node_runner import init_ros, spin_until_stopped
 
 
@@ -116,6 +122,13 @@ class SafetyMonitor(Node):
             return ActorMotion(pose.x, pose.y, velocity.x, velocity.y)
 
         _, ttc = self._metrics.observe(motion(ego_index), motion(pedestrian_index))
+        ego_pose = message.pose[ego_index]
+        orientation = ego_pose.orientation
+        pedestrian = message.pose[pedestrian_index].position
+        self._metrics.observe_clearance(body_clearance(
+            ego_pose.position.x, ego_pose.position.y,
+            yaw_from_quaternion(orientation.x, orientation.y, orientation.z, orientation.w),
+            pedestrian.x, pedestrian.y, self._front_offset, self._rear_offset))
         if self._state == 'ACTIVE':
             ego = message.pose[ego_index].position
             if self._ego_x_at_crossing_start is None:
@@ -168,6 +181,9 @@ class SafetyMonitor(Node):
             'state': self._state,
             'min_distance': self._metrics.min_distance,
             'min_ttc': self._metrics.min_ttc,
+            # Chassis footprint to pedestrian cylinder; min_distance stays the
+            # centre distance used by the predefined risk criterion.
+            'min_body_clearance_m': self._metrics.min_body_clearance,
             'collision': self._metrics.collision,
             'emergency_braking': self._metrics.emergency_braking,
             'ego_speed_at_first_contact_mps': self._ego_speed_at_first_contact,

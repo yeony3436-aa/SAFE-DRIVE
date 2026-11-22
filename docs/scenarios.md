@@ -75,6 +75,28 @@ impacts. The launch option `stop_on_contact:=true` (demo only, default off)
 makes the ego brake and hold after contact. See
 `docs/validation/collision_scene_20261118/`.
 
+**Optional reactive pedestrian (2026-11-22, default off).** Set
+`scenario.parameters.reaction` in a sudden-pedestrian YAML:
+
+```yaml
+reaction:
+  enabled: true
+  margin: 0.5           # m, kept between the pedestrian cylinder and the ego chassis
+  detour_after_s: 1.5   # wait this long, then walk around the stopped ego
+```
+
+- **Waiting.** While crossing, the pedestrian does not take a step that would bring its
+  0.28 m cylinder within `margin` of the 4.20 × 1.80 m ego footprint. It uses the ego pose
+  from odometry, which the Ackermann plugin derives from the world pose.
+- **Walking around.** After `detour_after_s` of waiting, it walks along the road to clear
+  the ego's rear bumper, then continues across. If it is already ahead of the front
+  bumper, it passes in front instead.
+- **Limits.** It does not dodge a car that drives into it. A moving ego can still hit a
+  pedestrian already in its path.
+- **Default off.** Stored experiments replay unchanged with the default (off).
+- **Demo scene.** `scripts/run_demo.py occluded_reactive` runs the occluded demo scene
+  with the reaction on.
+
 Scenario states are published on `/safe_drive/scenario/state`:
 
 ```text

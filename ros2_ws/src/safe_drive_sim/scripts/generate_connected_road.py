@@ -128,8 +128,12 @@ def curved_road(link):
         x, y = curve_point(CURVE_RADIUS_M, mid)
         length = 2 * CURVE_RADIUS_M * math.sin((a1 - a0) / 2) * 1.08
         box(link, 'collision', f'curve_{index:02d}_collision', x, y, length, 8, yaw=yaw)
+        # The visual uses the outer-edge chord so neighbouring boxes meet at
+        # the outer edge too; the centre-radius length left small notches
+        # there. Collision geometry is unchanged.
+        visual_length = 2 * (CURVE_RADIUS_M + 4.0) * math.sin((a1 - a0) / 2) * 1.02
         # 1 mm below the straight road so the merge does not flicker.
-        box(link, 'visual', f'curve_{index:02d}_asphalt', x, y, length, 8,
+        box(link, 'visual', f'curve_{index:02d}_asphalt', x, y, visual_length, 8,
             z=-0.047, height=0.01, texture=ASPHALT, yaw=yaw)
         for offset, color, width, tag in ((0.0, YELLOW, 0.12, 'center'),
                                           (-3.75, WHITE, 0.1, 'inner_edge'),
@@ -168,6 +172,82 @@ HOUSING_COLOR = '0.035 0.045 0.05 1'
 def _rotate_plus_90(x, y):
     dx, dy = x - JUNCTION_CENTER[0], y - JUNCTION_CENTER[1]
     return JUNCTION_CENTER[0] - dy, JUNCTION_CENTER[1] + dx
+
+
+def _segment(p, q, width):
+    """Four corners of a bar of ``width`` from point p to point q."""
+    du, dv = q[0] - p[0], q[1] - p[1]
+    scale = width / 2 / math.hypot(du, dv)
+    nu, nv = -dv * scale, du * scale
+    return [(p[0] + nu, p[1] + nv), (q[0] + nu, q[1] + nv),
+            (q[0] - nu, q[1] - nv), (p[0] - nu, p[1] - nv)]
+
+
+# Pedestrian-crossing pictogram in sign-face coordinates (u right, v up, m):
+# a white triangle with a walking figure over zebra stripes, as on the blue
+# Korean crossing sign. Each entry is (name, polygon, colour, height).
+SIGN_BLACK = '0.05 0.05 0.06 1'
+CROSSING_PICTOGRAM = [
+    ('triangle', [(-0.27, -0.23), (0.27, -0.23), (0.0, 0.25)], WHITE, 0.003),
+    *[(f'stripe_{i}', [(u - 0.03, -0.20), (u + 0.03, -0.20), (u + 0.03, -0.16),
+                       (u - 0.03, -0.16)], SIGN_BLACK, 0.005)
+      for i, u in enumerate((-0.15, -0.05, 0.05, 0.15))],
+    ('head', [(0.015 + 0.028 * math.cos(a), 0.105 + 0.028 * math.sin(a))
+              for a in (k * math.pi / 6 for k in range(12))], SIGN_BLACK, 0.005),
+    ('body', _segment((0.005, 0.065), (-0.02, -0.035), 0.04), SIGN_BLACK, 0.005),
+    ('front_leg', _segment((-0.02, -0.035), (0.04, -0.13), 0.03), SIGN_BLACK, 0.005),
+    ('back_leg', _segment((-0.02, -0.035), (-0.075, -0.13), 0.03), SIGN_BLACK, 0.005),
+    ('front_arm', _segment((0.0, 0.05), (0.06, 0.0), 0.025), SIGN_BLACK, 0.005),
+    ('back_arm', _segment((0.0, 0.05), (-0.055, 0.005), 0.025), SIGN_BLACK, 0.005),
+]
+
+
+def add_crossing_sign_faces(world, roadside):
+    """
+    Turn each blank crossing plate to face the road and add the pictogram.
+
+    The plates sit at x=-8.3 m beside the central crosswalk. They now face
+    along the road (+x and -x) instead of across it, with the pictogram on
+    both faces. Visual only; no collision is added.
+    """
+    model = ET.SubElement(world, 'model', name='crossing_sign_faces')
+    ET.SubElement(model, 'static').text = 'true'
+    link = ET.SubElement(model, 'link', name='faces')
+    for post in roadside.findall('visual'):
+        if post.get('name', '').endswith('_crossing_sign_post'):
+            # The 0.045 m post is thicker than the turned plate (0.08 m), so a
+            # post through the plate showed on both faces. Stop it just above
+            # the plate's lower edge (z=1.925 m).
+            pose = post.find('./pose').text.split()
+            pose[2] = '0.975'
+            post.find('./pose').text = ' '.join(pose)
+            post.find('./geometry/cylinder/length').text = '1.95'
+    for plate in roadside.findall('visual'):
+        name = plate.get('name', '')
+        if not name.endswith('_crossing_sign'):
+            continue
+        pose = [float(value) for value in plate.find('./pose').text.split()]
+        x, y, z = pose[:3]
+        pose[5] = math.pi / 2
+        plate.find('./pose').text = ' '.join(f'{value:g}' for value in pose)
+        half_thickness = 0.04
+        # Polylines are drawn in local XY and extruded along local +Z. With
+        # rpy (pi/2, 0, normal * pi/2), local X is the viewer's right, Y is
+        # up and Z points out of the face, so each shape stands on the plate.
+        for side, normal in (('west', -1.0), ('east', 1.0)):
+            yaw = normal * math.pi / 2
+            for part, points, colour, height in CROSSING_PICTOGRAM:
+                visual = ET.SubElement(link, 'visual', name=f'{name}_{side}_{part}')
+                face_x = x + normal * half_thickness
+                ET.SubElement(visual, 'pose').text = (
+                    f'{face_x:.4f} {y:g} {z:g} {math.pi / 2:.6f} 0 {yaw:.6f}')
+                polyline = ET.SubElement(ET.SubElement(visual, 'geometry'), 'polyline')
+                for u, v in points:
+                    ET.SubElement(polyline, 'point').text = f'{u:.4f} {v:.4f}'
+                ET.SubElement(polyline, 'height').text = f'{height:g}'
+                material = ET.SubElement(visual, 'material')
+                ET.SubElement(material, 'ambient').text = colour
+                ET.SubElement(material, 'diffuse').text = colour
 
 
 def add_cross_street_signals(world):
@@ -234,7 +314,7 @@ def add_cross_street_signals(world):
 
 
 def curve_inner_edge_end_x():
-    """x where curved_road() stops painting the inner edge near the merge."""
+    """Return the x where curved_road() stops painting the inner edge near the merge."""
     radius, end_x = CURVE_RADIUS_M - 3.75, None
     for a0, a1 in curve_segments():
         start, end = curve_point(radius, a0), curve_point(radius, a1)
@@ -486,6 +566,7 @@ def main():
             pose = element.find('./pose').text.split()
             pose[2] = '0.038'
             element.find('./pose').text = ' '.join(pose)
+    add_crossing_sign_faces(world, roadside)
     # Junction asphalt overlaps at equal height flickers. North-south road
     # visuals sit 1 mm lower; collisions are unchanged.
     for element in cross_link.findall('visual'):

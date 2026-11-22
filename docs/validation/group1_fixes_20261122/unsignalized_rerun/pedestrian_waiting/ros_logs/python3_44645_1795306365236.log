@@ -1,0 +1,4 @@
+[INFO] [1795306366.474116776] [crossing_sensor_perception]: Sensor observation UNKNOWN
+[INFO] [1795306368.884534841] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR
+[INFO] [1795306394.694815998] [crossing_sensor_perception]: Sensor observation CROSSING_OCCUPIED
+[INFO] [1795306403.500568155] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR

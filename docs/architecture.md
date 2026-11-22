@@ -175,8 +175,11 @@ scenario state, then publishes `/safe_drive/ego/yield_required`
 (`std_msgs/msg/Bool`) and `/safe_drive/ego/crossing_observation`
 (`std_msgs/msg/String`). Missing model-state data blocks entry. The separate
 yield monitor uses odometry, scenario state, and contact events to record the
-stop duration, line clearance, entry state, and pedestrian contact. The
-decision is simulator-ground-truth-based in that original mode. With
+stop duration, line clearance, entry state, and pedestrian contact. Its result
+is saved at line entry or timeout, so its `collision` field covers only the
+approach. The file says so in `collision_window`. Contact after that point is
+logged once as a warning and is recorded by `safety_monitor`, which the risk
+search and validation runners read. The decision is simulator-ground-truth-based in that original mode. With
 `sensor_decision:=true`, `safe_drive_control/sensor_perception` publishes the
 same Bool from odometry, camera images, and LiDAR scans; it does not subscribe
 to Gazebo model state or scenario state. Its image topic separately reports
@@ -192,7 +195,13 @@ vehicle signal and odometry, then saves a stop-line JSON result after a stable
 stop. It does not control the vehicle.
 The pedestrian signal crossing node saves its start signal and completion
 time; the safety monitor can save independent actor-center distance, TTC,
-and contact results. The ego follows `/safe_drive/vehicle_signal/state` by
+and contact results. Since 2026-11-22 it also saves `min_body_clearance_m`:
+the smallest gap between the ego chassis footprint (2.1 m ahead and behind
+the model origin, 0.9 m to each side, using the Gazebo yaw) and the 0.28 m
+pedestrian cylinder. Negative values are overlap depth. The scripted
+pedestrian body has no contact response, so after contact the overlap can
+grow well beyond the real contact depth. `min_distance` remains the centre
+distance used by the predefined risk criterion. The ego follows `/safe_drive/vehicle_signal/state` by
 default. With `signal_source:=camera`, it follows the image-derived
 `/safe_drive/vehicle_signal/observed_state`. The visible lamp and ground-truth
 ROS state keep their common source in `traffic_signal_node`; the image-derived

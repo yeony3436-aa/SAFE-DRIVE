@@ -78,3 +78,51 @@ def test_dilemma_config_is_valid_and_red_running_is_risky():
                                       'dilemma_result': {'outcome': 'NO_YELLOW'}},
                                      dilemma['risk'])
     assert no_yellow['risk_classification'] == 'invalid'
+
+
+def test_contact_type_separates_impact_from_stopped_contact():
+    risk = config()['risk']
+    assert search.contact_type(
+        {'collision': True, 'ego_speed_at_first_contact_mps': 2.5}, risk) == 'impact'
+    assert search.contact_type(
+        {'collision': True, 'ego_speed_at_first_contact_mps': 0.01}, risk) == 'stopped_contact'
+    assert search.contact_type(
+        {'collision': False, 'ego_speed_at_first_contact_mps': None}, risk) is None
+    assert search.contact_type({'collision': True}, risk) is None
+
+
+def test_contact_type_does_not_change_risk_label():
+    risk = config()['risk']
+    record = {'safety_result': {'min_distance': 0.2, 'collision': True,
+                                'ego_speed_at_first_contact_mps': 0.01}}
+    outcome = search.summarize_run(record, risk)
+    assert outcome['risk_classification'] == 'risky'
+    assert outcome['contact_type'] == 'stopped_contact'
+
+
+def test_only_simulator_failures_are_retried():
+    assert search.crashed({'error': 'wall timeout after 150 s'})
+    assert search.crashed({'safety_result': None})
+    assert not search.crashed({'safety_result': {'min_distance': 3.0}})
+    assert not search.crashed({'error': 'interrupted by user', 'interrupted': True})
+
+
+def test_failed_attempt_is_kept_and_rerun_with_same_seed(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_run(name, point, cfg, run_seed, group, timeout_wall, route, scenario):
+        calls.append(run_seed)
+        (group / name).mkdir()
+        if len(calls) == 1:
+            return {'error': 'launch exited before results: -11'}
+        return {'safety_result': {'min_distance': 3.0, 'collision': False}}
+
+    monkeypatch.setattr(search, 'execute_run', fake_run)
+    cfg = config()
+    cfg['budget_per_method'] = 1
+    rows = search.run_method('random', 11, cfg, (None, None), tmp_path, 1.0)
+    assert calls == [11000, 11000]
+    assert rows[0]['attempts'] == 2
+    assert rows[0]['risk_classification'] == 'safe'
+    assert (tmp_path / 'random/seed_11/run_000_failed_attempt1').is_dir()
+    assert (tmp_path / 'random/seed_11/run_000/record.json').is_file()

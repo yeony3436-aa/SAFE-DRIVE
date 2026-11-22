@@ -281,3 +281,41 @@ on the 5×5×5 evaluation grid.
   - Yellow: 134/150 vs 76/150. Occluded: 74/150 vs 34/150.
   - However, it visited fewer evaluation cells: 20 vs about 43 (yellow) and about 26 vs about 43 (occluded).
 - **Invalid runs:** 14 runs ended in a `gzserver` segfault and count against the budget.
+
+### Collision type in the main comparison (post-hoc, 2026-11-19)
+
+Every stored collision was replayed to measure ego speed at first contact
+(`docs/validation/collision_scene_20261118/`). `scripts/summarize_contact_audit.py`
+joins those replays with `runs.csv`. An `impact` is a contact at 1.0 m/s or
+more; a `stopped_contact` is a slower contact.
+
+| Family | Method | Stored collisions | Impact | Stopped contact | Not reproduced |
+| --- | --- | --- | --- | --- | --- |
+| yellow_dilemma | Random | 33 | 33 | 0 | 0 |
+| yellow_dilemma | Adaptive | 111 | 111 | 0 | 0 |
+| occluded_crossing | Random | 32 | 0 | 32 | 0 |
+| occluded_crossing | Adaptive | 73 | 0 | 72 | 1 |
+
+Source: `docs/validation/collision_scene_20261118/contact_types.json`.
+
+- **Occluded collisions are all stopped-car contacts.** The ego had braked to rest and the
+  non-reactive pedestrian walked into it.
+- **The risk metric is unaffected.** Every such run also has a centre distance below the
+  2.5 m risk threshold, so its `risky` label and the risk-cell counts would be the same
+  without the collision term.
+- **This is a descriptive breakdown**, defined after the runs. The pre-declared risk
+  criterion is unchanged.
+
+### Runner changes after the main comparison (2026-11-22)
+
+These apply to new runs only. The stored main comparison was produced without them.
+
+- **Crash retry.** `run_risk_search.py --crash-retries N` (default 1) reruns a point
+  with the same run seed when Gazebo produced no result, for example after a
+  `gzserver` segfault.
+  - The failed attempt is kept as `run_XXX_failed_attemptK/`, and the row records `attempts`.
+  - A retry does not consume budget, and a scene outcome such as `NO_YELLOW` is never retried.
+  - `--crash-retries 0` restores the old behaviour.
+- **Contact speed in rows.** Rows now carry `ego_speed_at_first_contact_mps` and the
+  descriptive `contact_type`. `summary.json` counts `retried_runs` and
+  `collision_contact_types`. Classification is unchanged.

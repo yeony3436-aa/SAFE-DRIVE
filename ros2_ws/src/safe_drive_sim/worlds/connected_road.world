@@ -1334,11 +1334,11 @@
           </material>
         </visual>
         <visual name="south_crossing_sign_post">
-          <pose>-8.3 -5.35 1.05 0 0 0</pose>
+          <pose>-8.3 -5.35 0.975 0 0 0</pose>
           <geometry>
             <cylinder>
               <radius>0.045</radius>
-              <length>2.1</length>
+              <length>1.95</length>
             </cylinder>
           </geometry>
           <material>
@@ -1347,7 +1347,7 @@
           </material>
         </visual>
         <visual name="south_crossing_sign">
-          <pose>-8.3 -5.35 2.25 0 0 0</pose>
+          <pose>-8.3 -5.35 2.25 0 0 1.5708</pose>
           <geometry>
             <box>
               <size>0.65 0.08 0.65</size>
@@ -1359,11 +1359,11 @@
           </material>
         </visual>
         <visual name="north_crossing_sign_post">
-          <pose>-8.3 5.35 1.05 0 0 0</pose>
+          <pose>-8.3 5.35 0.975 0 0 0</pose>
           <geometry>
             <cylinder>
               <radius>0.045</radius>
-              <length>2.1</length>
+              <length>1.95</length>
             </cylinder>
           </geometry>
           <material>
@@ -1372,7 +1372,7 @@
           </material>
         </visual>
         <visual name="north_crossing_sign">
-          <pose>-8.3 5.35 2.25 0 0 0</pose>
+          <pose>-8.3 5.35 2.25 0 0 1.5708</pose>
           <geometry>
             <box>
               <size>0.65 0.08 0.65</size>
@@ -1964,6 +1964,743 @@
             <emissive>0.03 0.95 0.08 1</emissive>
           </material>
           <cast_shadows>false</cast_shadows>
+        </visual>
+      </link>
+    </model>
+    <model name="crossing_sign_faces">
+      <static>true</static>
+      <link name="faces">
+        <visual name="south_crossing_sign_west_triangle">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.2700 -0.2300</point>
+              <point>0.2700 -0.2300</point>
+              <point>0.0000 0.2500</point>
+              <height>0.003</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>0.95 0.95 0.95 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_stripe_0">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.1800 -0.2000</point>
+              <point>-0.1200 -0.2000</point>
+              <point>-0.1200 -0.1600</point>
+              <point>-0.1800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_stripe_1">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0800 -0.2000</point>
+              <point>-0.0200 -0.2000</point>
+              <point>-0.0200 -0.1600</point>
+              <point>-0.0800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_stripe_2">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0200 -0.2000</point>
+              <point>0.0800 -0.2000</point>
+              <point>0.0800 -0.1600</point>
+              <point>0.0200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_stripe_3">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.1200 -0.2000</point>
+              <point>0.1800 -0.2000</point>
+              <point>0.1800 -0.1600</point>
+              <point>0.1200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_head">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0430 0.1050</point>
+              <point>0.0392 0.1190</point>
+              <point>0.0290 0.1292</point>
+              <point>0.0150 0.1330</point>
+              <point>0.0010 0.1292</point>
+              <point>-0.0092 0.1190</point>
+              <point>-0.0130 0.1050</point>
+              <point>-0.0092 0.0910</point>
+              <point>0.0010 0.0808</point>
+              <point>0.0150 0.0770</point>
+              <point>0.0290 0.0808</point>
+              <point>0.0392 0.0910</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_body">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0244 0.0601</point>
+              <point>-0.0006 -0.0399</point>
+              <point>-0.0394 -0.0301</point>
+              <point>-0.0144 0.0699</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_front_leg">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0073 -0.0270</point>
+              <point>0.0527 -0.1220</point>
+              <point>0.0273 -0.1380</point>
+              <point>-0.0327 -0.0430</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_back_leg">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0070 -0.0425</point>
+              <point>-0.0620 -0.1375</point>
+              <point>-0.0880 -0.1225</point>
+              <point>-0.0330 -0.0275</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_front_arm">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0080 0.0596</point>
+              <point>0.0680 0.0096</point>
+              <point>0.0520 -0.0096</point>
+              <point>-0.0080 0.0404</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_west_back_arm">
+          <pose>-8.3400 -5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0079 0.0403</point>
+              <point>-0.0471 -0.0047</point>
+              <point>-0.0629 0.0147</point>
+              <point>-0.0079 0.0597</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_triangle">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.2700 -0.2300</point>
+              <point>0.2700 -0.2300</point>
+              <point>0.0000 0.2500</point>
+              <height>0.003</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>0.95 0.95 0.95 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_stripe_0">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.1800 -0.2000</point>
+              <point>-0.1200 -0.2000</point>
+              <point>-0.1200 -0.1600</point>
+              <point>-0.1800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_stripe_1">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0800 -0.2000</point>
+              <point>-0.0200 -0.2000</point>
+              <point>-0.0200 -0.1600</point>
+              <point>-0.0800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_stripe_2">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0200 -0.2000</point>
+              <point>0.0800 -0.2000</point>
+              <point>0.0800 -0.1600</point>
+              <point>0.0200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_stripe_3">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.1200 -0.2000</point>
+              <point>0.1800 -0.2000</point>
+              <point>0.1800 -0.1600</point>
+              <point>0.1200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_head">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0430 0.1050</point>
+              <point>0.0392 0.1190</point>
+              <point>0.0290 0.1292</point>
+              <point>0.0150 0.1330</point>
+              <point>0.0010 0.1292</point>
+              <point>-0.0092 0.1190</point>
+              <point>-0.0130 0.1050</point>
+              <point>-0.0092 0.0910</point>
+              <point>0.0010 0.0808</point>
+              <point>0.0150 0.0770</point>
+              <point>0.0290 0.0808</point>
+              <point>0.0392 0.0910</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_body">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0244 0.0601</point>
+              <point>-0.0006 -0.0399</point>
+              <point>-0.0394 -0.0301</point>
+              <point>-0.0144 0.0699</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_front_leg">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0073 -0.0270</point>
+              <point>0.0527 -0.1220</point>
+              <point>0.0273 -0.1380</point>
+              <point>-0.0327 -0.0430</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_back_leg">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0070 -0.0425</point>
+              <point>-0.0620 -0.1375</point>
+              <point>-0.0880 -0.1225</point>
+              <point>-0.0330 -0.0275</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_front_arm">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0080 0.0596</point>
+              <point>0.0680 0.0096</point>
+              <point>0.0520 -0.0096</point>
+              <point>-0.0080 0.0404</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="south_crossing_sign_east_back_arm">
+          <pose>-8.2600 -5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0079 0.0403</point>
+              <point>-0.0471 -0.0047</point>
+              <point>-0.0629 0.0147</point>
+              <point>-0.0079 0.0597</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_triangle">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.2700 -0.2300</point>
+              <point>0.2700 -0.2300</point>
+              <point>0.0000 0.2500</point>
+              <height>0.003</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>0.95 0.95 0.95 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_stripe_0">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.1800 -0.2000</point>
+              <point>-0.1200 -0.2000</point>
+              <point>-0.1200 -0.1600</point>
+              <point>-0.1800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_stripe_1">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0800 -0.2000</point>
+              <point>-0.0200 -0.2000</point>
+              <point>-0.0200 -0.1600</point>
+              <point>-0.0800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_stripe_2">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0200 -0.2000</point>
+              <point>0.0800 -0.2000</point>
+              <point>0.0800 -0.1600</point>
+              <point>0.0200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_stripe_3">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.1200 -0.2000</point>
+              <point>0.1800 -0.2000</point>
+              <point>0.1800 -0.1600</point>
+              <point>0.1200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_head">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0430 0.1050</point>
+              <point>0.0392 0.1190</point>
+              <point>0.0290 0.1292</point>
+              <point>0.0150 0.1330</point>
+              <point>0.0010 0.1292</point>
+              <point>-0.0092 0.1190</point>
+              <point>-0.0130 0.1050</point>
+              <point>-0.0092 0.0910</point>
+              <point>0.0010 0.0808</point>
+              <point>0.0150 0.0770</point>
+              <point>0.0290 0.0808</point>
+              <point>0.0392 0.0910</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_body">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0244 0.0601</point>
+              <point>-0.0006 -0.0399</point>
+              <point>-0.0394 -0.0301</point>
+              <point>-0.0144 0.0699</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_front_leg">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0073 -0.0270</point>
+              <point>0.0527 -0.1220</point>
+              <point>0.0273 -0.1380</point>
+              <point>-0.0327 -0.0430</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_back_leg">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0070 -0.0425</point>
+              <point>-0.0620 -0.1375</point>
+              <point>-0.0880 -0.1225</point>
+              <point>-0.0330 -0.0275</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_front_arm">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0080 0.0596</point>
+              <point>0.0680 0.0096</point>
+              <point>0.0520 -0.0096</point>
+              <point>-0.0080 0.0404</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_west_back_arm">
+          <pose>-8.3400 5.35 2.25 1.570796 0 -1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0079 0.0403</point>
+              <point>-0.0471 -0.0047</point>
+              <point>-0.0629 0.0147</point>
+              <point>-0.0079 0.0597</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_triangle">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.2700 -0.2300</point>
+              <point>0.2700 -0.2300</point>
+              <point>0.0000 0.2500</point>
+              <height>0.003</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>0.95 0.95 0.95 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_stripe_0">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.1800 -0.2000</point>
+              <point>-0.1200 -0.2000</point>
+              <point>-0.1200 -0.1600</point>
+              <point>-0.1800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_stripe_1">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0800 -0.2000</point>
+              <point>-0.0200 -0.2000</point>
+              <point>-0.0200 -0.1600</point>
+              <point>-0.0800 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_stripe_2">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0200 -0.2000</point>
+              <point>0.0800 -0.2000</point>
+              <point>0.0800 -0.1600</point>
+              <point>0.0200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_stripe_3">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.1200 -0.2000</point>
+              <point>0.1800 -0.2000</point>
+              <point>0.1800 -0.1600</point>
+              <point>0.1200 -0.1600</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_head">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0430 0.1050</point>
+              <point>0.0392 0.1190</point>
+              <point>0.0290 0.1292</point>
+              <point>0.0150 0.1330</point>
+              <point>0.0010 0.1292</point>
+              <point>-0.0092 0.1190</point>
+              <point>-0.0130 0.1050</point>
+              <point>-0.0092 0.0910</point>
+              <point>0.0010 0.0808</point>
+              <point>0.0150 0.0770</point>
+              <point>0.0290 0.0808</point>
+              <point>0.0392 0.0910</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_body">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0244 0.0601</point>
+              <point>-0.0006 -0.0399</point>
+              <point>-0.0394 -0.0301</point>
+              <point>-0.0144 0.0699</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_front_leg">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0073 -0.0270</point>
+              <point>0.0527 -0.1220</point>
+              <point>0.0273 -0.1380</point>
+              <point>-0.0327 -0.0430</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_back_leg">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>-0.0070 -0.0425</point>
+              <point>-0.0620 -0.1375</point>
+              <point>-0.0880 -0.1225</point>
+              <point>-0.0330 -0.0275</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_front_arm">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0080 0.0596</point>
+              <point>0.0680 0.0096</point>
+              <point>0.0520 -0.0096</point>
+              <point>-0.0080 0.0404</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
+        </visual>
+        <visual name="north_crossing_sign_east_back_arm">
+          <pose>-8.2600 5.35 2.25 1.570796 0 1.570796</pose>
+          <geometry>
+            <polyline>
+              <point>0.0079 0.0403</point>
+              <point>-0.0471 -0.0047</point>
+              <point>-0.0629 0.0147</point>
+              <point>-0.0079 0.0597</point>
+              <height>0.005</height>
+            </polyline>
+          </geometry>
+          <material>
+            <ambient>0.05 0.05 0.06 1</ambient>
+            <diffuse>0.05 0.05 0.06 1</diffuse>
+          </material>
         </visual>
       </link>
     </model>
@@ -4066,7 +4803,7 @@
           <pose>36.0214 -61.3088 -0.047 0 0 4.74511</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4129,7 +4866,7 @@
           <pose>36.1926 -63.9207 -0.047 0 0 4.81056</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4192,7 +4929,7 @@
           <pose>36.5343 -66.5158 -0.047 0 0 4.87601</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4255,7 +4992,7 @@
           <pose>37.0449 -69.0831 -0.047 0 0 4.94146</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4318,7 +5055,7 @@
           <pose>37.7224 -71.6114 -0.047 0 0 5.00691</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4381,7 +5118,7 @@
           <pose>38.5638 -74.09 -0.047 0 0 5.07236</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4444,7 +5181,7 @@
           <pose>39.5654 -76.5083 -0.047 0 0 5.13781</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4507,7 +5244,7 @@
           <pose>40.7231 -78.8559 -0.047 0 0 5.20326</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4570,7 +5307,7 @@
           <pose>42.0319 -81.1227 -0.047 0 0 5.26871</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4633,7 +5370,7 @@
           <pose>43.4861 -83.2991 -0.047 0 0 5.33416</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4696,7 +5433,7 @@
           <pose>45.0796 -85.3757 -0.047 0 0 5.39961</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4759,7 +5496,7 @@
           <pose>46.8054 -87.3437 -0.047 0 0 5.46506</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4822,7 +5559,7 @@
           <pose>48.6563 -89.1946 -0.047 0 0 5.53051</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4885,7 +5622,7 @@
           <pose>50.6243 -90.9204 -0.047 0 0 5.59596</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4948,7 +5685,7 @@
           <pose>52.7009 -92.5139 -0.047 0 0 5.66141</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -4998,7 +5735,7 @@
           <pose>54.8773 -93.9681 -0.047 0 0 5.72686</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5048,7 +5785,7 @@
           <pose>57.1441 -95.2769 -0.047 0 0 5.79231</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5098,7 +5835,7 @@
           <pose>59.4917 -96.4346 -0.047 0 0 5.85776</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5135,7 +5872,7 @@
           <pose>61.91 -97.4362 -0.047 0 0 5.92321</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5172,7 +5909,7 @@
           <pose>64.3886 -98.2776 -0.047 0 0 5.98866</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5209,7 +5946,7 @@
           <pose>66.9169 -98.9551 -0.047 0 0 6.05411</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5246,7 +5983,7 @@
           <pose>69.4842 -99.4657 -0.047 0 0 6.11956</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5283,7 +6020,7 @@
           <pose>72.0793 -99.8074 -0.047 0 0 6.18501</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>
@@ -5307,7 +6044,7 @@
           <pose>74.6912 -99.9786 -0.047 0 0 6.25046</pose>
           <geometry>
             <box>
-              <size>2.82693 8 0.01</size>
+              <size>2.93686 8 0.01</size>
             </box>
           </geometry>
           <material>

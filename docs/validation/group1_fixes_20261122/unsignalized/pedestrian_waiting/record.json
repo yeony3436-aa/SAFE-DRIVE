@@ -1,0 +1,45 @@
+{
+  "case": "pedestrian_waiting",
+  "parameters": {
+    "pedestrian_present": true,
+    "sensor_decision": true,
+    "seed": 42,
+    "requested_speed_mps": 1.2,
+    "trigger_distance_m": 9.0,
+    "pedestrian_speed_mps": 1.0,
+    "trigger_mode": "after_vehicle",
+    "vehicle_clearance_distance_m": 4.4,
+    "timeout_s": 60.0
+  },
+  "started_utc": "2026-11-21T23:47:38+00:00",
+  "command": [
+    "ros2",
+    "launch",
+    "safe_drive_bringup",
+    "unsignalized_right_turn.launch.py",
+    "gui:=false",
+    "pedestrian_present:=true",
+    "sensor_decision:=true",
+    "crossing_clear_y:=4.5",
+    "yield_release:=full_crossing",
+    "pedestrian_direction:=northbound",
+    "lane_clear_margin:=1.0",
+    "route_file:=/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/pedestrian_waiting/route.yaml",
+    "yield_result_file:=/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/pedestrian_waiting/yield.json",
+    "route_result_file:=/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/pedestrian_waiting/route_result.json",
+    "scenario_config:=/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/pedestrian_waiting/scenario.yaml",
+    "safety_result_file:=/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/pedestrian_waiting/safety.json"
+  ],
+  "route_sha256": "1d1aad4a8afeaa398000619c1fcea28e1ed5e36b55f90b37a07792d4cdb549f2",
+  "scenario_sha256": "5ce43ebd6ae68b2a8b4fe50e6fcafd61adc32c95e0f7b6785169604adebaf8ee",
+  "seed_note": "The current crossing scenario has no random draw.",
+  "error": "wall timeout after 240 s",
+  "median_real_time_factor": 0.9028977435000001,
+  "real_time_factor_samples": [
+    0.86099543,
+    0.944800057
+  ],
+  "elapsed_wall_seconds": 240.33,
+  "finished_utc": "2026-11-21T23:51:38+00:00",
+  "passed": false
+}

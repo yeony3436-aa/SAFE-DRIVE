@@ -138,10 +138,15 @@ def make_handler(roots: list[Path], replays: Replays):
                     folder = self.experiment(name)
                     summary = json.loads((folder / 'summary.json').read_text(encoding='utf-8'))
                     config_path = folder / 'config.yaml'
+                    audit_path = folder / 'contact_audit.json'
                     return self.send_json({
                         'name': name, 'summary': summary, 'runs': read_runs(folder),
                         'config_text': config_path.read_text(encoding='utf-8')
-                        if config_path.is_file() else ''})
+                        if config_path.is_file() else '',
+                        # Post-hoc replay of stored collisions; see
+                        # scripts/summarize_contact_audit.py.
+                        'contact_audit': json.loads(audit_path.read_text(encoding='utf-8'))
+                        if audit_path.is_file() else None})
                 if parts[1] == 'run' and len(parts) >= 6:
                     name = '/'.join(parts[2:-3])
                     record, run_dir = self.run_record(name, *parts[-3:])

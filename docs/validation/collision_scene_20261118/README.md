@@ -16,7 +16,7 @@ This audit checked whether the pedestrian collision scenes used in the final dem
 
 **Why the car kept driving.** A zero speed command only lets the Ackermann velocity PID drag the car to rest.
 
-**The occluded "collision" is not an impact.** In every occluded collision replayed so far, the ego had already emergency-braked to rest on the crosswalk. The non-reactive scripted pedestrian then walked into its side.
+**The occluded "collision" is not an impact.** In every occluded collision (104 of 104 reproduced; see the audit below), the ego had already emergency-braked to rest on the crosswalk. The non-reactive scripted pedestrian then walked into its side.
 
 | Run | Stored min distance | Replay min distance | Ego speed at first contact |
 | --- | --- | --- | --- |
@@ -62,9 +62,30 @@ Videos (git-ignored, in `data/recordings/demo_20261118/`):
 - `04_dilemma_collision_v2.mp4`
 - `02_occluded_contact_v2.mp4`
 
-## Pending
+## Contact-speed audit of all stored collisions
 
-`data/experiments/contact_audit_20261118/` is replaying all 249 stored collision runs (105 occluded, 144 dilemma) to measure ego speed at contact. Until it finishes, the occluded finding above rests on 5 runs. The replay uses the current world and code, so it re-measures the runs; it does not copy the stored outcomes.
+`scripts/replay_contact_speed.py` replayed every stored collision run of the main experiment headless. Results are in `data/experiments/contact_audit_20261118/contact_speed.json`, which is git-ignored with the rest of `data/experiments/`. The replay uses the current world and code, so it re-measures the runs; it does not copy the stored outcomes.
+
+### Results
+
+| Measure | Occluded (`main_occluded`) | Dilemma (`main_dilemma`) |
+| --- | --- | --- |
+| Stored collisions | 105 (random 32, adaptive 73) | 144 (random 33, adaptive 111) |
+| Valid replays | 105 | 144 |
+| Replay reproduced the collision | 104. Adaptive s37 run_037 did not collide. | 144 |
+| Min distance vs stored, abs. difference | median 0.0001 m, max 1.52 m | median 0.0008 m, max 0.24 m |
+| Ego speed at first contact | all below 0.1 m/s; median 0.007 m/s, max 0.092 m/s | 1.92–3.98 m/s; median 2.71 m/s. None below 1 m/s. |
+
+**Occluded:** none of the collisions is a moving impact. In every one the ego had emergency-stopped and the non-reactive pedestrian walked into it. The stored `collision` label is a measured contact, but it should not be presented as the vehicle hitting a pedestrian.
+
+**Dilemma:** every collision is a moving impact at about 2–4 m/s, after the ego entered on yellow.
+
+The risk criterion was defined before the runs and is not changed here.
+
+### Replay problems found and fixed
+
+- **Relative output path.** The first dilemma pass passed a relative output directory, and `signal_intersection.launch.py` resolves a relative `route_config` against the package share directory. The follower ran the default route at about 1.6 m/s, and 0 of 140 runs collided. The occluded launch was unaffected, as its near-identical min distances show. The script now makes the output path absolute, and all 144 dilemma runs were replayed again.
+- **gzserver crashes.** Seven replays hit the known intermittent gzserver segfault (exit −11): 1 occluded, 6 dilemma. The script retries any entry without a valid result, and all seven succeeded on the retry.
 
 ## Limitations
 

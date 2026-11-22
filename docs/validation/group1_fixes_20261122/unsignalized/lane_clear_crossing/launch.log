@@ -1,0 +1,114 @@
+[INFO] [launch]: All log files can be found below /home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/lane_clear_crossing/ros_logs/2026-11-22-08-43-46-093100-suyeon-IdeaPad-5-Pro-14ACN6-30085
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [30099]
+[INFO] [robot_state_publisher-2]: process started with pid [30101]
+[INFO] [spawn_entity.py-3]: process started with pid [30103]
+[INFO] [scenario_manager-4]: process started with pid [30105]
+[INFO] [safety_monitor-5]: process started with pid [30107]
+[INFO] [waypoint_follower-6]: process started with pid [30109]
+[INFO] [sensor_perception-7]: process started with pid [30111]
+[INFO] [unsignalized_yield_monitor-8]: process started with pid [30113]
+[INFO] [route_monitor-9]: process started with pid [30115]
+[robot_state_publisher-2] [INFO] [1795304626.823779652] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795304626.823928441] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795304626.823940274] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795304626.823948269] [robot_state_publisher]: got segment camera_optical_frame
+[robot_state_publisher-2] [INFO] [1795304626.823955843] [robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-2] [INFO] [1795304626.823963177] [robot_state_publisher]: got segment front_left_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1795304626.823970731] [robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-2] [INFO] [1795304626.823977844] [robot_state_publisher]: got segment front_right_wheel_steering_link
+[robot_state_publisher-2] [INFO] [1795304626.823985208] [robot_state_publisher]: got segment lidar_link
+[robot_state_publisher-2] [INFO] [1795304626.823992472] [robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-2] [INFO] [1795304626.823999805] [robot_state_publisher]: got segment rear_right_wheel
+[waypoint_follower-6] [INFO] [1795304627.378486446] [waypoint_follower]: Loaded 30 waypoints; target_speed=1.20 m/s
+[spawn_entity.py-3] [INFO] [1795304627.438723586] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795304627.439055219] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1795304627.440867406] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1795304627.451864125] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795304627.452160772] [spawn_entity]: Waiting for service /spawn_entity
+[scenario_manager-4] [INFO] [1795304627.471385987] [scenario_manager]: UNSIGNALIZED-LANE_CLEAR_CROSSING state=WAITING_FOR_EGO
+[scenario_manager-4] [INFO] [1795304627.471815905] [scenario_manager]: Loaded UNSIGNALIZED-LANE_CLEAR_CROSSING type=sudden_pedestrian seed=42
+[gzserver-1] [INFO] [1795304628.451197071] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo models at [/safe_drive/gazebo/model_states]
+[gzserver-1] [INFO] [1795304628.451808621] [safe_drive.gazebo.safe_drive_ground_truth]: Publishing states of gazebo links at [/safe_drive/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1795304628.456603343] [spawn_entity]: Calling service /spawn_entity
+[waypoint_follower-6] [INFO] [1795304628.555111358] [waypoint_follower]: Waiting for ego odometry
+[sensor_perception-7] [INFO] [1795304628.570578230] [crossing_sensor_perception]: Sensor observation UNKNOWN
+[gzserver-1] [INFO] [1795304628.718945680] [safe_drive.ego.safe_drive_contact]: Publishing contact states to [/safe_drive/ego/contacts]
+[gzserver-1] [INFO] [1795304629.253822539] [safe_drive.ego.safe_drive_front_camera]: Publishing camera info to [/safe_drive/ego/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1795304629.260875275] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]
+[gzserver-1] [WARN] [1795304629.375327502] [safe_drive.ego.safe_drive_ackermann_drive]: Steering wheel joint [steering_wheel_joint] not found.
+[gzserver-1] [INFO] [1795304629.376420176] [safe_drive.ego.safe_drive_ackermann_drive]: Subscribed to [/safe_drive/ego/cmd_vel]
+[gzserver-1] [INFO] [1795304629.378369590] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise odometry on [/safe_drive/ego/odom]
+[gzserver-1] [INFO] [1795304629.378932609] [safe_drive.ego.safe_drive_ackermann_drive]: Advertise steerangle on [/safe_drive/ego/steerangle]
+[gzserver-1] [INFO] [1795304629.380923992] [safe_drive.ego.safe_drive_ackermann_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 30103]
+[scenario_manager-4] [INFO] [1795304629.401842020] [scenario_manager]: Pedestrian crossing configured at x=27.00 m
+[scenario_manager-4] [INFO] [1795304629.402342701] [scenario_manager]: UNSIGNALIZED-LANE_CLEAR_CROSSING state=ARMED
+[waypoint_follower-6] [INFO] [1795304629.483862657] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=REQUIRED
+[waypoint_follower-6] [INFO] [1795304629.484557844] [waypoint_follower]: Following waypoint 1
+[scenario_manager-4] [INFO] [1795304629.601141708] [scenario_manager]: Pedestrian spawned and scenario armed
+[gzserver-1] SAFE-Drive pedestrian appearance requested: walking_person_visual
+[gzserver-1] SAFE-Drive pedestrian appearance attached to safe_drive_pedestrian
+[sensor_perception-7] [INFO] [1795304631.070479698] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR
+[waypoint_follower-6] [INFO] [1795304631.169654404] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=CLEAR
+[waypoint_follower-6] [INFO] [1795304632.269666828] [waypoint_follower]: Following waypoint 2
+[waypoint_follower-6] [INFO] [1795304634.369650036] [waypoint_follower]: Following waypoint 3
+[waypoint_follower-6] [INFO] [1795304636.471139212] [waypoint_follower]: Following waypoint 4
+[scenario_manager-4] [INFO] [1795304637.971977936] [scenario_manager]: UNSIGNALIZED-LANE_CLEAR_CROSSING state=ACTIVE
+[sensor_perception-7] [INFO] [1795304638.371943756] [crossing_sensor_perception]: Sensor observation PEDESTRIAN_CONFIRMED
+[waypoint_follower-6] [INFO] [1795304638.471434124] [waypoint_follower]: Unsignalized crossing STOPPING; pedestrian=REQUIRED
+[waypoint_follower-6] [INFO] [1795304638.472076371] [waypoint_follower]: Following waypoint 5
+[waypoint_follower-6] [INFO] [1795304641.572929466] [waypoint_follower]: Unsignalized crossing HOLDING; pedestrian=REQUIRED
+[waypoint_follower-6] [INFO] [1795304643.073707307] [waypoint_follower]: Unsignalized crossing WAITING_FOR_CLEAR; pedestrian=REQUIRED
+[sensor_perception-7] [INFO] [1795304643.874274737] [crossing_sensor_perception]: Sensor observation PEDESTRIAN_LEAVING_LANE
+[waypoint_follower-6] [INFO] [1795304643.875423928] [waypoint_follower]: Unsignalized crossing RELEASED; pedestrian=CLEAR
+[waypoint_follower-6] [INFO] [1795304644.874861675] [waypoint_follower]: Following waypoint 6
+[unsignalized_yield_monitor-8] [INFO] [1795304646.148896716] [unsignalized_yield_monitor]: Yield result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/lane_clear_crossing/yield.json; passed=True
+[waypoint_follower-6] [INFO] [1795304646.175759690] [waypoint_follower]: Unsignalized crossing ENTERED; pedestrian=CLEAR
+[sensor_perception-7] [INFO] [1795304647.075823685] [crossing_sensor_perception]: Sensor observation CROSSING_CLEAR
+[scenario_manager-4] [INFO] [1795304647.475710971] [scenario_manager]: UNSIGNALIZED-LANE_CLEAR_CROSSING state=COMPLETED
+[safety_monitor-5] [INFO] [1795304647.491752541] [safety_monitor]: Safety result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/lane_clear_crossing/safety.json
+[waypoint_follower-6] [INFO] [1795304647.975627261] [waypoint_follower]: Following waypoint 7
+[waypoint_follower-6] [INFO] [1795304650.275704905] [waypoint_follower]: Following waypoint 8
+[waypoint_follower-6] [INFO] [1795304652.577633322] [waypoint_follower]: Following waypoint 9
+[waypoint_follower-6] [INFO] [1795304654.778763204] [waypoint_follower]: Following waypoint 10
+[waypoint_follower-6] [INFO] [1795304655.578755073] [waypoint_follower]: Following waypoint 11
+[waypoint_follower-6] [INFO] [1795304656.479470911] [waypoint_follower]: Following waypoint 12
+[waypoint_follower-6] [INFO] [1795304657.279863066] [waypoint_follower]: Following waypoint 13
+[waypoint_follower-6] [INFO] [1795304658.180612555] [waypoint_follower]: Following waypoint 14
+[waypoint_follower-6] [INFO] [1795304658.980752489] [waypoint_follower]: Following waypoint 15
+[waypoint_follower-6] [INFO] [1795304659.781042886] [waypoint_follower]: Following waypoint 16
+[waypoint_follower-6] [INFO] [1795304660.580481646] [waypoint_follower]: Following waypoint 17
+[waypoint_follower-6] [INFO] [1795304661.480628829] [waypoint_follower]: Following waypoint 18
+[waypoint_follower-6] [INFO] [1795304662.280912892] [waypoint_follower]: Following waypoint 19
+[waypoint_follower-6] [INFO] [1795304664.684548492] [waypoint_follower]: Following waypoint 20
+[waypoint_follower-6] [INFO] [1795304666.984606237] [waypoint_follower]: Following waypoint 21
+[waypoint_follower-6] [INFO] [1795304669.186946736] [waypoint_follower]: Following waypoint 22
+[waypoint_follower-6] [INFO] [1795304671.287704998] [waypoint_follower]: Following waypoint 23
+[waypoint_follower-6] [INFO] [1795304673.888615200] [waypoint_follower]: Following waypoint 24
+[waypoint_follower-6] [INFO] [1795304676.389758467] [waypoint_follower]: Following waypoint 25
+[waypoint_follower-6] [INFO] [1795304678.990886261] [waypoint_follower]: Following waypoint 26
+[waypoint_follower-6] [INFO] [1795304681.491771715] [waypoint_follower]: Following waypoint 27
+[waypoint_follower-6] [INFO] [1795304683.993719162] [waypoint_follower]: Following waypoint 28
+[waypoint_follower-6] [INFO] [1795304686.593468657] [waypoint_follower]: Following waypoint 29
+[waypoint_follower-6] [INFO] [1795304689.094784312] [waypoint_follower]: Following waypoint 30
+[waypoint_follower-6] [INFO] [1795304691.696563240] [waypoint_follower]: Final waypoint reached at x=34.25, y=-34.32; vehicle stopped
+[route_monitor-9] [INFO] [1795304701.333156523] [route_monitor]: Route result saved: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized/lane_clear_crossing/route_result.json; max corner error=1.67 m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [route_monitor-9]: sending signal 'SIGINT' to process[route_monitor-9]
+[INFO] [unsignalized_yield_monitor-8]: sending signal 'SIGINT' to process[unsignalized_yield_monitor-8]
+[INFO] [sensor_perception-7]: sending signal 'SIGINT' to process[sensor_perception-7]
+[INFO] [waypoint_follower-6]: sending signal 'SIGINT' to process[waypoint_follower-6]
+[INFO] [safety_monitor-5]: sending signal 'SIGINT' to process[safety_monitor-5]
+[INFO] [scenario_manager-4]: sending signal 'SIGINT' to process[scenario_manager-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1795304701.502442912] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 30101]
+[INFO] [route_monitor-9]: process has finished cleanly [pid 30115]
+[INFO] [safety_monitor-5]: process has finished cleanly [pid 30107]
+[INFO] [sensor_perception-7]: process has finished cleanly [pid 30111]
+[INFO] [waypoint_follower-6]: process has finished cleanly [pid 30109]
+[INFO] [unsignalized_yield_monitor-8]: process has finished cleanly [pid 30113]
+[INFO] [scenario_manager-4]: process has finished cleanly [pid 30105]
+[INFO] [gzserver-1]: process has finished cleanly [pid 30099]

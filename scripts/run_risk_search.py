@@ -17,12 +17,14 @@ Families:
 """
 
 import argparse
+import collections
 import csv
 import heapq
 import itertools
 import json
 import math
 from pathlib import Path
+from typing import Optional
 import os
 import random
 import signal
@@ -208,7 +210,10 @@ def summarize_run(record: dict, risk: dict) -> dict:
         'collision': bool(safety.get('collision')) if valid else None,
         'minimum_distance_m': safety.get('min_distance') if valid else None,
         'minimum_ttc_s': safety.get('min_ttc') if valid else None,
+        'ego_speed_at_first_contact_mps':
+            safety.get('ego_speed_at_first_contact_mps') if valid else None,
         'error': record.get('error'),
+        'attempts': record.get('attempts', 1),
         'median_real_time_factor': record.get('median_real_time_factor'),
         'elapsed_wall_seconds': record.get('elapsed_wall_seconds'),
     }
@@ -221,6 +226,7 @@ def summarize_run(record: dict, risk: dict) -> dict:
             'max_deceleration_after_yellow_mps2': dilemma.get(
                 'max_deceleration_after_yellow_mps2'),
         })
+    result['contact_type'] = contact_type(result, risk)
     if valid:
         distance = result['minimum_distance_m']
         risky = ((risk['collision_is_risk'] and result['collision'])
@@ -231,6 +237,28 @@ def summarize_run(record: dict, risk: dict) -> dict:
     else:
         result['risk_classification'] = 'invalid'
     return result
+
+
+def contact_type(result: dict, risk: dict) -> Optional[str]:
+    """Post-hoc descriptor of a collision; it never changes the risk label.
+
+    ``impact`` means the ego was moving at or above ``impact_speed_min_mps``
+    (default 1.0 m/s) at first contact; ``stopped_contact`` means a slower
+    ego, typically one that had already stopped while a non-reactive
+    pedestrian walked into it. None without a collision or a recorded speed.
+    """
+    speed = result.get('ego_speed_at_first_contact_mps')
+    if not result.get('collision') or speed is None:
+        return None
+    threshold = float(risk.get('impact_speed_min_mps', 1.0))
+    return 'impact' if speed >= threshold else 'stopped_contact'
+
+
+def crashed(record: dict) -> bool:
+    """True when the simulator failed to produce a result, not a scene outcome."""
+    if record.get('interrupted'):
+        return False
+    return bool(record.get('error')) or not record.get('safety_result')
 
 
 def run_dilemma_case(name: str, point: dict, config: dict, run_seed: int,
@@ -305,8 +333,24 @@ def run_dilemma_case(name: str, point: dict, config: dict, run_seed: int,
     return record
 
 
+def execute_run(name: str, point: dict, config: dict, run_seed: int, group: Path,
+                timeout_wall: float, route_template: Optional[dict],
+                scenario_template: Optional[dict]) -> dict:
+    """Run one point once in a fresh Gazebo process."""
+    if config['family'] == 'yellow_dilemma':
+        return run_dilemma_case(name, point, config, run_seed, group, timeout_wall)
+    case, extra = case_for(point, config, run_seed)
+    route = json.loads(json.dumps(route_template))
+    route['waypoint_follower']['ros__parameters'].update(config.get('route_overrides', {}))
+    return run_case(name, case, route, scenario_template, group,
+                    timeout_wall, False, {'minimum_stop_seconds': 0.0,
+                                          'minimum_front_gap_while_active_m': 0.0},
+                    4.5, extra_launch_args=extra, required_keys=('safety',),
+                    grace_seconds=8.0)
+
+
 def run_method(method: str, seed: int, config: dict, templates: tuple,
-               output: Path, timeout_wall: float) -> list[dict]:
+               output: Path, timeout_wall: float, crash_retries: int = 1) -> list[dict]:
     route_template, scenario_template = templates
     rng = random.Random(seed)
     bounds = config['parameters']
@@ -328,18 +372,21 @@ def run_method(method: str, seed: int, config: dict, templates: tuple,
         record_path = group / name / 'record.json'
         if record_path.is_file():  # resume an interrupted batch
             record = json.loads(record_path.read_text(encoding='utf-8'))
-        elif config['family'] == 'yellow_dilemma':
-            record = run_dilemma_case(name, point, config, run_seed, group, timeout_wall)
         else:
-            case, extra = case_for(point, config, run_seed)
-            route = json.loads(json.dumps(route_template))
-            route['waypoint_follower']['ros__parameters'].update(
-                config.get('route_overrides', {}))
-            record = run_case(name, case, route, scenario_template, group,
-                              timeout_wall, False, {'minimum_stop_seconds': 0.0,
-                                                    'minimum_front_gap_while_active_m': 0.0},
-                              4.5, extra_launch_args=extra, required_keys=('safety',),
-                              grace_seconds=8.0)
+            attempt = 1
+            while True:
+                record = execute_run(name, point, config, run_seed, group,
+                                     timeout_wall, route_template, scenario_template)
+                if not crashed(record) or attempt > crash_retries:
+                    break
+                # Keep the failed attempt for inspection and rerun the same
+                # point and seed; a retry does not consume the budget.
+                (group / name).rename(group / f'{name}_failed_attempt{attempt}')
+                print(f'{method} seed={seed} #{index}: retry after '
+                      f'{record.get("error") or "missing safety result"}', flush=True)
+                attempt += 1
+            record['attempts'] = attempt
+            record_path.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
         outcome = summarize_run(record, config['risk'])
         if method == 'adaptive':
             adaptive.observe(risk_score(outcome, config['risk']))
@@ -370,6 +417,9 @@ def main() -> int:
                         default=['random', 'adaptive'])
     parser.add_argument('--seeds', nargs='+', type=int)
     parser.add_argument('--timeout-wall', type=float, default=150.0)
+    parser.add_argument('--crash-retries', type=int, default=1,
+                        help='Rerun a point with the same seed when Gazebo produced '
+                             'no result (default 1; 0 restores the old behaviour)')
     args = parser.parse_args()
     config = load_config(args.config)
     # Launch files resolve relative route paths against their package, so
@@ -386,7 +436,7 @@ def main() -> int:
     for method in args.methods:
         for seed in (seeds if method != 'grid' else seeds[:1]):
             rows = run_method(method, seed, config, templates, args.output_dir,
-                              args.timeout_wall)
+                              args.timeout_wall, args.crash_retries)
             all_rows += rows
             curves[f'{method}/seed_{seed}'] = discovery(rows)
     fields = sorted({key for row in all_rows for key in row})
@@ -400,6 +450,9 @@ def main() -> int:
         'final_unique_risky_cells': {key: curve[-1] if curve else 0
                                      for key, curve in curves.items()},
         'invalid_runs': sum(row['risk_classification'] == 'invalid' for row in all_rows),
+        'retried_runs': sum(row.get('attempts', 1) > 1 for row in all_rows),
+        'collision_contact_types': dict(collections.Counter(
+            row['contact_type'] for row in all_rows if row.get('contact_type'))),
         'note': 'Scene-specific simulation results; not real-world accident rates.',
     }
     (args.output_dir / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n',

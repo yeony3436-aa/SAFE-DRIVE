@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "connected_scene_validation",
+  "started_utc": "2026-11-21T23:12:44+00:00",
+  "config_file": "/home/suyeon/workspace/SAFE_DRIVE/config/connected_validation.yaml",
+  "config_sha256": "087a4a964b334de93e5ca899ff1d556bb78b0b5ce69e39a1eb3a2fc4e7e7011f",
+  "git_commit": "a1319fd893caaa3e0e61f858c2ed2c2766b322a0",
+  "working_tree_dirty": true,
+  "ros_distro": "humble",
+  "cases": [
+    {
+      "case": "red_crossing",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/red_crossing/record.json",
+      "error": null
+    },
+    {
+      "case": "green_left",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/green_left/record.json",
+      "error": null
+    },
+    {
+      "case": "green_right",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/green_right/record.json",
+      "error": null
+    },
+    {
+      "case": "green_straight",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/green_straight/record.json",
+      "error": null
+    },
+    {
+      "case": "grand_tour",
+      "passed": false,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/grand_tour/record.json",
+      "error": "wall timeout after 420 s"
+    },
+    {
+      "case": "grand_tour_signal",
+      "passed": false,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/grand_tour_signal/record.json",
+      "error": "wall timeout after 420 s"
+    },
+    {
+      "case": "continuous_right",
+      "passed": false,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/continuous_right/record.json",
+      "error": null
+    },
+    {
+      "case": "continuous_late_crossing",
+      "passed": true,
+      "record_file": "/home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/connected/continuous_late_crossing/record.json",
+      "error": null
+    }
+  ],
+  "finished_utc": "2026-11-21T23:42:25+00:00",
+  "passed": false
+}

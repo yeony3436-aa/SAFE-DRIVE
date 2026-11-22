@@ -1,5 +1,7 @@
 """Unit checks for ground-truth safety calculations."""
 
+import math
+
 import pytest
 
 from safe_drive_safety.metrics import ActorMotion, distance_and_ttc, SafetyMetrics
@@ -44,3 +46,27 @@ def test_invalid_motion_rejected():
             ActorMotion(float('nan'), 0.0, 0.0, 0.0),
             ActorMotion(1.0, 0.0, 0.0, 0.0),
         )
+
+
+def test_body_clearance_uses_chassis_rectangle_and_yaw():
+    from safe_drive_safety.metrics import body_clearance
+    assert body_clearance(0.0, 0.0, 0.0, 0.0, 2.0) == pytest.approx(2.0 - 0.9 - 0.28)
+    assert body_clearance(0.0, 0.0, 0.0, 3.0, 0.0) == pytest.approx(3.0 - 2.1 - 0.28)
+    assert body_clearance(0.0, 0.0, 0.0, -3.0, 0.0) == pytest.approx(3.0 - 2.1 - 0.28)
+    corner = body_clearance(0.0, 0.0, 0.0, 3.1, 1.9)
+    assert corner == pytest.approx(math.hypot(1.0, 1.0) - 0.28)
+    assert body_clearance(0.0, 0.0, math.pi / 2.0, 0.0, 3.0) == pytest.approx(3.0 - 2.1 - 0.28)
+    assert body_clearance(0.0, 0.0, 0.0, 0.0, 0.0) == pytest.approx(-0.9 - 0.28)
+
+
+def test_body_clearance_is_tracked_as_minimum():
+    metrics = SafetyMetrics()
+    metrics.observe_clearance(1.2)
+    metrics.observe_clearance(-0.05)
+    metrics.observe_clearance(0.4)
+    assert metrics.min_body_clearance == pytest.approx(-0.05)
+
+
+def test_yaw_from_quaternion():
+    from safe_drive_safety.metrics import yaw_from_quaternion
+    assert yaw_from_quaternion(0.0, 0.0, math.sin(0.4), math.cos(0.4)) == pytest.approx(0.8)

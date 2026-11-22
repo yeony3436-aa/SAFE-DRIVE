@@ -42,6 +42,15 @@ class SuddenPedestrianConfig:
     sidewalk_approach_offset: float = 0.0
     # Optional stopped vehicle that hides the pedestrian from the ego sensors.
     occluder: OccluderConfig | None = None
+    # Optional reaction: while crossing, the pedestrian waits instead of
+    # stepping into the ego footprint inflated by ``reaction_margin``. After
+    # waiting ``detour_after`` seconds it walks around the stopped car (behind
+    # it, or in front when it is already ahead of the bumper), then crosses.
+    # Off by default so stored experiments replay unchanged. It does not dodge
+    # a car that drives into the pedestrian.
+    reactive: bool = False
+    reaction_margin: float = 0.5
+    detour_after: float = 1.5
 
     @property
     def direction(self) -> int:
@@ -85,6 +94,12 @@ def load_sudden_pedestrian_config(path: str | Path) -> SuddenPedestrianConfig:
         sidewalk_approach_offset=float(environment.get(
             'sidewalk_approach_offset', 0.0)),
         occluder=occluder_from_mapping(environment.get('occluder')),
+        reactive=bool(_mapping(parameters.get('reaction', {}), 'reaction').get(
+            'enabled', False)),
+        reaction_margin=float(_mapping(parameters.get('reaction', {}), 'reaction').get(
+            'margin', 0.5)),
+        detour_after=float(_mapping(parameters.get('reaction', {}), 'reaction').get(
+            'detour_after_s', 1.5)),
     )
     _validate_config(config)
     return config
@@ -116,6 +131,43 @@ def _validate_config(config: SuddenPedestrianConfig) -> None:
         raise ValueError('update_rate_hz must be positive')
     if not math.isfinite(config.sidewalk_approach_offset):
         raise ValueError('sidewalk_approach_offset must be finite')
+    if not math.isfinite(config.reaction_margin) or config.reaction_margin < 0.0:
+        raise ValueError('reaction.margin must be non-negative')
+    if not math.isfinite(config.detour_after) or config.detour_after < 0.0:
+        raise ValueError('reaction.detour_after_s must be non-negative')
+
+
+# Ego chassis footprint about base_link (centred), and pedestrian radius; these
+# match the appearance plugin and the collision models.
+EGO_LENGTH = 4.20
+EGO_WIDTH = 1.80
+PEDESTRIAN_RADIUS = 0.28
+
+
+@dataclass(frozen=True)
+class EgoPose:
+    """Planar ego pose used by the optional pedestrian reaction."""
+
+    x: float
+    y: float
+    yaw: float = 0.0
+
+
+def clearance_to_ego(point_x: float, point_y: float, ego: EgoPose) -> float:
+    """Distance from a pedestrian centre to the ego chassis rectangle, minus radius.
+
+    Negative values mean the pedestrian circle overlaps the chassis footprint.
+    """
+    dx, dy = point_x - ego.x, point_y - ego.y
+    cos_yaw, sin_yaw = math.cos(ego.yaw), math.sin(ego.yaw)
+    local_x = cos_yaw * dx + sin_yaw * dy
+    local_y = -sin_yaw * dx + cos_yaw * dy
+    out_x = max(abs(local_x) - EGO_LENGTH / 2.0, 0.0)
+    out_y = max(abs(local_y) - EGO_WIDTH / 2.0, 0.0)
+    if out_x == 0.0 and out_y == 0.0:
+        inside = min(EGO_LENGTH / 2.0 - abs(local_x), EGO_WIDTH / 2.0 - abs(local_y))
+        return -inside - PEDESTRIAN_RADIUS
+    return math.hypot(out_x, out_y) - PEDESTRIAN_RADIUS
 
 
 class SuddenPedestrianScenario:
@@ -138,6 +190,11 @@ class SuddenPedestrianScenario:
         self.pedestrian_y = config.pedestrian_start_y
         self.walking_on_sidewalk = False
         self.elapsed = 0.0
+        self.waiting_for_ego = False
+        self.waited_seconds = 0.0
+        self.detour_x: float | None = None
+        self.detours = 0
+        self._current_wait = 0.0
 
     @property
     def at_curb(self) -> bool:
@@ -147,6 +204,11 @@ class SuddenPedestrianScenario:
     @property
     def heading(self) -> float:
         """Return the yaw the pedestrian faces, in radians."""
+        if self.state == ScenarioState.ACTIVE:
+            if self.detour_x is not None:
+                assert self.pedestrian_x is not None
+                return 0.0 if self.detour_x > self.pedestrian_x else math.pi
+            return self.config.direction * math.pi / 2.0
         if not self.at_curb:
             assert self.pedestrian_x is not None and self.crossing_x is not None
             return 0.0 if self.crossing_x > self.pedestrian_x else math.pi
@@ -172,8 +234,12 @@ class SuddenPedestrianScenario:
         else:
             self.pedestrian_x += math.copysign(travelled, remaining)
 
-    def step(self, ego_x: float, elapsed_seconds: float) -> ScenarioState:
-        """Advance the scenario using elapsed simulation time."""
+    def step(self, ego_x: float, elapsed_seconds: float,
+             ego_pose: EgoPose | None = None) -> ScenarioState:
+        """Advance the scenario using elapsed simulation time.
+
+        ``ego_pose`` is needed only when the reaction is enabled.
+        """
         if self.state == ScenarioState.WAITING_FOR_EGO:
             raise RuntimeError('scenario must be armed before stepping')
         if self.state in (ScenarioState.COMPLETED, ScenarioState.TIMED_OUT):
@@ -209,10 +275,62 @@ class SuddenPedestrianScenario:
             direction = self.config.direction
             travelled = self.config.pedestrian_speed * elapsed_seconds
             remaining = abs(self.config.pedestrian_end_y - self.pedestrian_y)
-            if travelled >= remaining:
+            if self.detour_x is not None:
+                self._walk_detour(travelled)
+                return self.state
+            if elapsed_seconds > 0.0:
+                # Without elapsed time there is no step to judge; keep the
+                # previous decision so the state does not flicker.
+                self.waiting_for_ego = self._blocked_by_ego(
+                    direction * min(travelled, remaining), ego_pose)
+            if self.waiting_for_ego:
+                self.waited_seconds += elapsed_seconds
+                self._current_wait += elapsed_seconds
+                if self._current_wait >= self.config.detour_after and ego_pose is not None:
+                    self._start_detour(ego_pose)
+            elif travelled >= remaining:
                 self.pedestrian_y = self.config.pedestrian_end_y
                 self.state = ScenarioState.COMPLETED
             else:
                 self.pedestrian_y += direction * travelled
+            if not self.waiting_for_ego:
+                self._current_wait = 0.0
 
         return self.state
+
+    def _start_detour(self, ego_pose: EgoPose) -> None:
+        """Pick an x clear of the stopped car's rear (or front) end."""
+        assert self.pedestrian_x is not None
+        dx, dy = self.pedestrian_x - ego_pose.x, self.pedestrian_y - ego_pose.y
+        local_x = math.cos(ego_pose.yaw) * dx + math.sin(ego_pose.yaw) * dy
+        ahead = local_x > EGO_LENGTH / 2.0
+        reach = EGO_LENGTH / 2.0 + self.config.reaction_margin + PEDESTRIAN_RADIUS + 0.2
+        # The crossing is perpendicular to the road, so only the car's x
+        # extent matters for walking around it.
+        along = math.copysign(1.0, math.cos(ego_pose.yaw))
+        self.detour_x = ego_pose.x + along * (reach if ahead else -reach)
+        self.waiting_for_ego = False
+        self._current_wait = 0.0
+        self.detours += 1
+
+    def _walk_detour(self, travelled: float) -> None:
+        assert self.pedestrian_x is not None and self.detour_x is not None
+        remaining = self.detour_x - self.pedestrian_x
+        if travelled >= abs(remaining):
+            self.pedestrian_x = self.detour_x
+            self.detour_x = None
+        else:
+            self.pedestrian_x += math.copysign(travelled, remaining)
+
+    def _blocked_by_ego(self, step_y: float, ego_pose: EgoPose | None) -> bool:
+        """Return whether the next step would enter the inflated ego footprint.
+
+        Moving away from the car is always allowed, so a pedestrian that a
+        moving car has already reached is not frozen in place.
+        """
+        if not self.config.reactive or ego_pose is None or step_y == 0.0:
+            return False
+        assert self.pedestrian_x is not None
+        now = clearance_to_ego(self.pedestrian_x, self.pedestrian_y, ego_pose)
+        after = clearance_to_ego(self.pedestrian_x, self.pedestrian_y + step_y, ego_pose)
+        return after < self.config.reaction_margin and after < now

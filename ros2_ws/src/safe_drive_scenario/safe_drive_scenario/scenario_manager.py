@@ -16,6 +16,7 @@ from std_msgs.msg import String
 
 from safe_drive_scenario.occluder import OCCLUDER_MODEL_NAME, occluder_sdf
 from safe_drive_scenario.sudden_pedestrian import (
+    EgoPose,
     load_sudden_pedestrian_config,
     ScenarioState,
     SuddenPedestrianScenario,
@@ -40,6 +41,8 @@ class ScenarioManager(Node):
         self._scenario = SuddenPedestrianScenario(self._config)
         self._model_xml = Path(model_path).read_text(encoding='utf-8')
         self._ego_x: Optional[float] = None
+        self._ego_pose: Optional[EgoPose] = None
+        self._was_waiting = False
         self._spawn_requested = False
         self._spawned = False
         self._set_state_pending = False
@@ -90,6 +93,9 @@ class ScenarioManager(Node):
             'pedestrian_end_y': self._config.pedestrian_end_y,
             'sidewalk_approach_offset': self._config.sidewalk_approach_offset,
             'occluder': self._occluder_record(),
+            'pedestrian_reaction': {'enabled': self._config.reactive,
+                                    'margin': self._config.reaction_margin,
+                                    'detour_after_s': self._config.detour_after},
             'crossing_x': self._scenario.crossing_x,
         }, sort_keys=True)
         self._current_publisher.publish(message)
@@ -107,6 +113,12 @@ class ScenarioManager(Node):
 
     def _on_odometry(self, message: Odometry) -> None:
         self._ego_x = message.pose.pose.position.x
+        # The Ackermann plugin publishes odometry from the world pose.
+        orientation = message.pose.pose.orientation
+        self._ego_pose = EgoPose(
+            self._ego_x, message.pose.pose.position.y,
+            math.atan2(2.0 * (orientation.w * orientation.z + orientation.x * orientation.y),
+                       1.0 - 2.0 * (orientation.y ** 2 + orientation.z ** 2)))
         if self._scenario.state == ScenarioState.WAITING_FOR_EGO:
             self._scenario.arm(self._ego_x)
             self.get_logger().info(
@@ -139,7 +151,16 @@ class ScenarioManager(Node):
             return
 
         previous_state = self._scenario.state
-        self._scenario.step(self._ego_x, elapsed)
+        detours = self._scenario.detours
+        self._scenario.step(self._ego_x, elapsed, self._ego_pose)
+        if self._scenario.waiting_for_ego != self._was_waiting:
+            self._was_waiting = self._scenario.waiting_for_ego
+            if self._was_waiting:
+                self.get_logger().info('Pedestrian waiting: ego footprint blocks the next step')
+        if self._scenario.detours != detours:
+            self.get_logger().info(
+                f'Pedestrian walking around the stopped ego to x={self._scenario.detour_x:.2f} m '
+                f'after waiting {self._scenario.waited_seconds:.1f} s')
         if self._pedestrian_xy() != self._last_requested_xy:
             self._set_pedestrian_pose()
         if self._scenario.state != previous_state:

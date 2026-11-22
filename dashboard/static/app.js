@@ -179,6 +179,28 @@ function results() {
   document.getElementById('yk').onchange = (e) => { state.yKey = e.target.value; results(); };
 }
 
+const CONTACT = { impact: '충돌 (주행 중)', stopped_contact: '접촉 (정지 차량)', not_reproduced: '재측정 시 미재현' };
+
+// Ego speed at first contact: recorded directly by newer runs, otherwise taken
+// from the post-hoc replay audit of stored collisions.
+function contactInfo(r) {
+  if (r.collision !== 'True') return null;
+  if (r.ego_speed_at_first_contact_mps) {
+    const speed = Number(r.ego_speed_at_first_contact_mps);
+    return { speed, type: r.contact_type || (speed >= 1 ? 'impact' : 'stopped_contact'), replay: false };
+  }
+  const audit = state.data.contact_audit;
+  const entry = audit && audit.runs[`${r.method}/seed_${r.seed}/run_${String(r.index).padStart(3, '0')}`];
+  return entry ? { speed: entry.ego_speed_at_first_contact_mps, type: entry.contact_type, replay: true } : null;
+}
+
+function collisionCell(r) {
+  if (r.risk_classification === 'invalid') return '—';
+  if (r.collision !== 'True') return '아니오';
+  const info = contactInfo(r);
+  return info ? `<span title="${info.replay ? '저장 실행을 재측정한 값' : '실행 중 측정한 값'}">${esc(CONTACT[info.type] || '예')}</span>` : '예';
+}
+
 function runs() {
   if (!state.data) { app.innerHTML = '<p>저장된 실험이 없습니다.</p>'; return; }
   const keys = params(state.data.runs);
@@ -187,13 +209,13 @@ function runs() {
     || Number(a.minimum_distance_m || 99) - Number(b.minimum_distance_m || 99));
   app.innerHTML = `
     <h1>위험 장면</h1>
-    <p class="sub">위험 판정과 가까운 순서입니다. 행을 누르면 세부 측정값을 보고 Gazebo에서 다시 실행할 수 있습니다.</p>
+    <p class="sub">위험 판정과 가까운 순서입니다. 행을 누르면 세부 측정값을 보고 Gazebo에서 다시 실행할 수 있습니다. 충돌 열은 첫 접촉 때 차량 속도로 나눕니다: 1 m/s 이상이면 주행 중 충돌, 그보다 느리면 정지 차량 접촉입니다. 본 실험 실행의 접촉 속도는 저장된 충돌을 다시 실행해 잰 값입니다. 위험 판정은 바꾸지 않습니다.</p>
     <div class="toolbar">${experimentPicker()} ${methodPicker('mk')} <span class="note">위 80개만 표시</span></div>
     <div id="detail" style="margin-bottom:16px"></div>
-    <div class="card"><table><thead><tr><th>판정</th><th>방법</th><th>시드</th><th>#</th>${keys.map((k) => `<th>${esc(PARAM_LABEL[k] || k)}</th>`).join('')}<th>최소 거리 (m)</th><th>충돌</th>${dilemma ? '<th>노란불 결과</th><th>빨간불 진입</th>' : ''}</tr></thead>
+    <div class="card"><table><thead><tr><th>판정</th><th>방법</th><th>시드</th><th>#</th>${keys.map((k) => `<th>${esc(PARAM_LABEL[k] || k)}</th>`).join('')}<th>최소 거리 (m)</th><th>충돌</th><th>접촉 속도 (m/s)</th>${dilemma ? '<th>노란불 결과</th><th>빨간불 진입</th>' : ''}</tr></thead>
     <tbody>${rows.slice(0, 80).map((r) => `<tr class="clickable" data-m="${esc(r.method)}" data-s="seed_${esc(r.seed)}" data-r="run_${String(r.index).padStart(3, '0')}">
       <td>${badge(r.risk_classification)}</td><td>${esc(r.method)}</td><td>${esc(r.seed)}</td><td>${esc(r.index)}</td>
-      ${keys.map((k) => `<td>${fmt(r[`param_${k}`])}</td>`).join('')}<td>${fmt(r.minimum_distance_m)}</td><td>${r.risk_classification === 'invalid' ? '—' : r.collision === 'True' ? '예' : '아니오'}</td>${dilemma ? `<td>${esc(DILEMMA[r.dilemma_outcome] || r.dilemma_outcome)}</td><td>${r.red_light_violation === 'True' ? '예' : r.red_light_violation === 'False' ? '아니오' : '—'}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+      ${keys.map((k) => `<td>${fmt(r[`param_${k}`])}</td>`).join('')}<td>${fmt(r.minimum_distance_m)}</td><td>${collisionCell(r)}</td><td>${(() => { const info = contactInfo(r); return info && info.speed != null ? fmt(info.speed) : '—'; })()}</td>${dilemma ? `<td>${esc(DILEMMA[r.dilemma_outcome] || r.dilemma_outcome)}</td><td>${r.red_light_violation === 'True' ? '예' : r.red_light_violation === 'False' ? '아니오' : '—'}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
   bindPicker(runs);
   document.getElementById('mk').onchange = (e) => { state.method = e.target.value; runs(); };
   app.querySelectorAll('tr.clickable').forEach((tr) => { tr.onclick = () => showRun(tr.dataset.m, tr.dataset.s, tr.dataset.r); });
