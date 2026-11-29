@@ -431,10 +431,13 @@ ros2 topic echo --once --full-length --qos-reliability reliable \
 
   The pedestrian does not react to the car. See
   [collision scene audit](docs/validation/collision_scene_20261118/README.md).
-- **Implemented dashboard** (`dashboard/server.py`): shows stored main
-  experiment results, namely the risk-cell metric, discovery curves and the
-  risky-scene table. It displays saved monitor results and does not
-  calculate risk. Live ego speed and TTC display remain planned.
+- **Implemented dashboard** (`dashboard/server.py`): 5-tab Korean workbench
+  for the main experiments (`main_dilemma`, `main_occluded`), showing unified
+  4-tier severity grouping, 3-axis Random vs Adaptive comparison, split
+  interactive heatmaps with cell drilldown, 2D scenario schematics, recorded
+  safe-vs-risky video comparison theater, and one-click Gazebo replay/demo
+  launch with stop control. It displays saved monitor results only and does not
+  recalculate risk. Live ROS telemetry display remains planned.
 - **Planned environment extensions:** broader integrated validation and
   perception checks across varied objects, lighting, and geometry.
   Radar is optional.
