@@ -1,7 +1,0 @@
-[INFO] [1794768086.651143669] [scenario_manager]: UNSIGNALIZED-PEDESTRIAN_CROSSING state=WAITING_FOR_EGO
-[INFO] [1794768086.651676567] [scenario_manager]: Loaded UNSIGNALIZED-PEDESTRIAN_CROSSING type=sudden_pedestrian seed=42
-[INFO] [1794768088.224459128] [scenario_manager]: Pedestrian crossing configured at x=27.00 m
-[INFO] [1794768088.224999159] [scenario_manager]: UNSIGNALIZED-PEDESTRIAN_CROSSING state=ARMED
-[INFO] [1794768088.448708241] [scenario_manager]: Pedestrian spawned and scenario armed
-[INFO] [1794768097.614492738] [scenario_manager]: UNSIGNALIZED-PEDESTRIAN_CROSSING state=ACTIVE
-[INFO] [1794768107.017624279] [scenario_manager]: UNSIGNALIZED-PEDESTRIAN_CROSSING state=COMPLETED

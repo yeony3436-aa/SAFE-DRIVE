@@ -1,8 +1,0 @@
-[INFO] [1794048245.258862800] [unsignalized_yield]: Pedestrian scenario state WAITING_FOR_EGO
-[INFO] [1794048245.259489944] [unsignalized_yield]: Crossing observation UNKNOWN
-[INFO] [1794048245.893652192] [unsignalized_yield]: Crossing observation EXPECTED_BUT_MISSING
-[INFO] [1794048246.864034181] [unsignalized_yield]: Pedestrian scenario state ARMED
-[INFO] [1794048247.131377651] [unsignalized_yield]: Crossing observation PEDESTRIAN_PRESENT
-[INFO] [1794048256.237765537] [unsignalized_yield]: Pedestrian scenario state ACTIVE
-[INFO] [1794048265.646508879] [unsignalized_yield]: Pedestrian scenario state COMPLETED
-[INFO] [1794048265.647204317] [unsignalized_yield]: Crossing observation PEDESTRIAN_CLEAR

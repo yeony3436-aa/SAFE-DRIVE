@@ -1,4 +1,0 @@
-case,pedestrian_present,requested_speed_mps,stop_duration_s,stop_while_active_s,entry_state,entry_models_fresh,entry_actor_y_m,actor_clear_at_entry,minimum_active_front_gap_m,rear_clearance_at_crossing_start_m,collision,minimum_actor_center_distance_m,route_completed,max_route_corner_error_m,median_real_time_factor,passed
-pedestrian_crossing,True,1.2,7.140000000000001,7.039999999999999,COMPLETED,True,5.2,True,0.9772127881170505,-12.795657611907515,False,7.33825948779125,True,1.6839145614069224,0.7858447365000001,True
-empty_crossing,False,1.2,1.9399999999999995,0.0,NO_PEDESTRIAN,True,,True,,,False,,True,1.636604284232217,0.808287207,True
-pedestrian_waiting,True,1.2,1.9400000000000013,0.0,ARMED,True,-4.25,True,,0.5729613902438835,False,2.4995368652968746,True,1.636604284232217,0.7870446160000001,True

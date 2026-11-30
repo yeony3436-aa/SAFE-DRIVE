@@ -1,4 +1,0 @@
-Running pedestrian_waiting
-pedestrian_waiting: PASS; stop=1.96 s; entry=ARMED; contact=False; route_completed=True
-Detailed files: /home/suyeon/workspace/SAFE_DRIVE/docs/validation/group1_fixes_20261122/unsignalized_rerun
-exit 0

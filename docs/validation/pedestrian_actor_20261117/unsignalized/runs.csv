@@ -1,6 +1,0 @@
-case,pedestrian_present,requested_speed_mps,yield_release,pedestrian_direction,entry_actor_vy_mps,stop_duration_s,stop_while_active_s,entry_state,entry_models_fresh,entry_actor_y_m,actor_clear_at_entry,minimum_active_front_gap_m,rear_clearance_at_crossing_start_m,collision,minimum_actor_center_distance_m,route_completed,max_route_corner_error_m,median_real_time_factor,passed
-pedestrian_crossing,True,1.2,full_crossing,northbound,0.0,7.040000000000001,7.040000000000001,COMPLETED,True,5.2,True,0.9788080503176246,-12.804048898565538,False,7.33926799498114,True,1.6952657866161436,0.7930481455,True
-lane_clear_crossing,True,1.2,lane_clear,northbound,0.9999999999999986,3.66,3.66,ACTIVE,True,3.750000000000004,True,-3.824331586699259e-05,-12.814002441642094,False,7.34208538374413,True,1.7051798393803566,0.793400495,True
-approaching_crossing,True,1.2,lane_clear,southbound,0.0,7.32,7.32,COMPLETED,True,-5.2,True,0.9428067661647965,-12.811873422469516,False,7.495516883783309,True,1.6835594990370382,0.7911217165000001,True
-empty_crossing,False,1.2,full_crossing,northbound,,1.9399999999999995,0.0,NO_PEDESTRIAN,True,,True,,,False,,True,1.636604284232217,0.799738971,True
-pedestrian_waiting,True,1.2,full_crossing,northbound,0.0,1.8399999999999999,0.0,ARMED,True,-4.25,True,,0.5937989618135091,False,2.511948507476353,True,1.693480190679122,0.79233966,True

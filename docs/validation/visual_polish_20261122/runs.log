@@ -1,7 +1,0 @@
-occluded_contact exit 0
-occluded_reactive exit 0
-usage: run_signal_cases.py [-h] --output-dir OUTPUT_DIR
-                           [--case {camera_green_right_loop,camera_red_stop,fixed_green_straight_grid,fixed_red_stop,pedestrian_red_stop,pedestrian_then_green,straight_track_speed,timed_default_right_loop}]
-                           [--timeout-wall TIMEOUT_WALL]
-occluded_reactive v2 exit 0
-signal exit 0

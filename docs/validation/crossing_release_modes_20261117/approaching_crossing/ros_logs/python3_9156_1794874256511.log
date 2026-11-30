@@ -1,7 +1,0 @@
-[INFO] [1794874256.569960894] [spawn_entity]: Spawn Entity started
-[INFO] [1794874256.570301621] [spawn_entity]: Loading entity published on topic robot_description
-[INFO] [1794874256.572102820] [spawn_entity]: Waiting for entity xml on robot_description
-[INFO] [1794874256.583052686] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
-[INFO] [1794874256.583340338] [spawn_entity]: Waiting for service /spawn_entity
-[INFO] [1794874257.087170275] [spawn_entity]: Calling service /spawn_entity
-[INFO] [1794874258.010717105] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [safe_drive_ego]

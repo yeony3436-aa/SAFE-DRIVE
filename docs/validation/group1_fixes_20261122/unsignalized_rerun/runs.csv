@@ -1,2 +1,0 @@
-case,pedestrian_present,requested_speed_mps,yield_release,pedestrian_direction,entry_actor_vy_mps,stop_duration_s,stop_while_active_s,entry_state,entry_models_fresh,entry_actor_y_m,actor_clear_at_entry,minimum_active_front_gap_m,rear_clearance_at_crossing_start_m,collision,minimum_actor_center_distance_m,route_completed,max_route_corner_error_m,median_real_time_factor,passed
-pedestrian_waiting,True,1.2,full_crossing,northbound,0.0,1.959999999999999,0.0,ARMED,True,-4.25,True,,0.5472077217344136,False,2.4929040010388066,True,1.6673472881360638,0.7597638210000001,True

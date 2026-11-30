@@ -1,3 +1,0 @@
-[gzserver-1] SAFE-Drive pedestrian appearance: impact at ego speed 0.0102275 m/s; visual stop against the car only, contact measurement unchanged
-[waypoint_follower-6] [WARN] [1794999039.922689422] [waypoint_follower]: Pedestrian contact at -0.01 m/s; stopping and holding (stop_on_pedestrian_contact)
-[safety_monitor-5] [WARN] [1794999039.942825767] [safety_monitor]: First pedestrian contact; ego speed 0.01 m/s
