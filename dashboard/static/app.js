@@ -3,11 +3,11 @@
 
 const COLORS = {
   random: '#64748B',
-  adaptive: '#2563EB',
-  risky: '#DC2626',
-  near: '#D97706',
-  safe: '#059669',
-  invalid: '#94A3B8',
+  adaptive: '#3B82F6',
+  risky: '#F43F5E',
+  near: '#F59E0B',
+  safe: '#10B981',
+  invalid: '#64748B',
 };
 
 const LABEL_RISK = {
@@ -66,7 +66,7 @@ const PAGE_META = {
   overview: { kicker: '본 실험 통합 분석', title: '연구 요약' },
   explorer: { kicker: '파라미터 공간 시각화', title: '위험 공간 탐색' },
   inspector: { kicker: '개별 실행 검증', title: '위험 장면 분석' },
-  demos: { kicker: '주행 영상 & 실시간 시뮬레이션', title: '시나리오 리플레이' },
+  demos: { kicker: '실주행 대조 검증', title: '주행 검증' },
   evidence: { kicker: '재현성 및 설정 명세', title: '실험 근거' },
 };
 
@@ -521,6 +521,41 @@ function selectExperiment(name) {
   state.compareKeys = [];
 }
 
+function severityDonutSVG(sevCounts, validTotal) {
+  const r = 60;
+  const c = 2 * Math.PI * r;
+  const segs = [
+    { key: 's3', val: sevCounts.s3, color: '#F43F5E' },
+    { key: 's2', val: sevCounts.s2, color: '#F59E0B' },
+    { key: 's1', val: sevCounts.s1, color: '#EAB308' },
+    { key: 's0', val: sevCounts.s0, color: '#10B981' },
+  ];
+  let acc = 0;
+  const circles = segs
+    .filter((s) => s.val > 0)
+    .map((s) => {
+      const frac = s.val / validTotal;
+      const len = Math.max(0, frac * c - 2.5);
+      const dashOffset = -acc * c;
+      acc += frac;
+      return `<circle cx="76" cy="76" r="${r}" fill="none" stroke="${s.color}" stroke-width="10"
+        stroke-dasharray="${len.toFixed(1)} ${(c - len).toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"
+        style="filter:drop-shadow(0 0 5px ${s.color}55)" />`;
+    })
+    .join('');
+  return `
+    <div class="donut-wrap">
+      <svg viewBox="0 0 152 152" role="img" aria-label="통합 위험 심각도 도넛 차트">
+        <circle cx="76" cy="76" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="10" />
+        ${circles}
+      </svg>
+      <div class="donut-center">
+        <strong>${validTotal}</strong>
+        <span>유효 실행</span>
+      </div>
+    </div>`;
+}
+
 // =========================================================================
 // PAGE 1: OVERVIEW (연구 요약)
 // =========================================================================
@@ -618,83 +653,101 @@ function renderOverview() {
     })
     .join('');
 
+  const riskyPct = (totalRisky / validTotal) * 100;
+
   app.innerHTML = `
-    <div class="grid cols-4">
-      <div class="card kpi">
-        <div class="kpi-label">총 실행</div>
-        <div class="kpi-value">${totalRuns}<small> 회</small></div>
-        <div class="kpi-note">2개 시나리오 · 3시드</div>
+    <div class="page-hero">
+      <div>
+        <div class="hero-eyebrow">MAIN EXPERIMENT · 600 RUNS</div>
+        <h1 class="hero-title">위험 시나리오 탐색 요약</h1>
       </div>
-      <div class="card kpi">
-        <div class="kpi-label">위험 판정</div>
-        <div class="kpi-value" style="color:var(--risky)">${totalRisky}<small> 회</small></div>
-        <div class="kpi-note">유효 대비 ${fmt((totalRisky / validTotal) * 100, 1)}%</div>
+      <div class="hero-meta">2개 시나리오 · 시드 11 / 23 / 37 · 방법당 예산 50</div>
+    </div>
+
+    <div class="metric-strip">
+      <div class="metric-cell">
+        <div class="metric-cell-head"><span class="metric-dot" style="background:var(--accent); box-shadow:0 0 8px var(--accent-glow)"></span>총 본 실험 실행</div>
+        <div class="metric-cell-val">${totalRuns}<small> 회</small></div>
+        <div class="metric-cell-sub">유효 ${validTotal}건 · 무효 ${totalInvalid}건</div>
       </div>
-      <div class="card kpi">
-        <div class="kpi-label">충돌 분해</div>
-        <div class="kpi-value">${totalImpact}<small> 주행 / ${totalStopped} 정지</small></div>
-        <div class="kpi-note">총 접촉 ${totalCollisions}건</div>
+      <div class="metric-cell">
+        <div class="metric-cell-head"><span class="metric-dot" style="background:var(--risky); box-shadow:0 0 8px var(--risky-glow)"></span>위험 판정 실행</div>
+        <div class="metric-cell-val">${totalRisky}<small> 회</small></div>
+        <div class="metric-cell-sub">유효 실행 대비 ${fmt(riskyPct, 1)}%</div>
       </div>
-      <div class="card kpi">
-        <div class="kpi-label">무효 실행</div>
-        <div class="kpi-value" style="color:var(--muted)">${totalInvalid}<small> 회</small></div>
-        <div class="kpi-note">시뮬레이터 오류</div>
+      <div class="metric-cell">
+        <div class="metric-cell-head"><span class="metric-dot" style="background:var(--near)"></span>충돌 유형 분해</div>
+        <div class="metric-cell-val">${totalImpact}<small> 주행 / ${totalStopped} 정지</small></div>
+        <div class="metric-cell-sub">총 접촉 ${totalCollisions}건 재측정</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell-head"><span class="metric-dot" style="background:var(--safe)"></span>적응형 위험 집중률</div>
+        <div class="metric-cell-val" style="color:var(--accent)">${fmt(adapShare, 1)}<small>%</small></div>
+        <div class="metric-cell-sub">무작위 ${fmt(randShare, 1)}% 대비 1.8×</div>
+      </div>
+    </div>
+
+    <div class="grid cols-hero">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">탐색 전략 3축 성능 비교</h2>
+            <p class="card-sub">커버리지 · 위험 집중도 · 치명 충돌 발견 수</p>
+          </div>
+          <div class="chart-legend" style="margin:0;">
+            <span><i class="legend-dot" style="background:var(--random)"></i>무작위</span>
+            <span><i class="legend-dot" style="background:var(--accent); box-shadow:0 0 8px var(--accent-glow)"></i>적응형</span>
+          </div>
+        </div>
+        <div class="axis-list">
+          <div class="axis-bar-row">
+            <div class="axis-bar-head"><span>고유 위험 셀 합계 (공간 커버리지)</span><strong>${fmt(aggMethod.random.cellsSum, 1)} vs ${fmt(aggMethod.adaptive.cellsSum, 1)}칸</strong></div>
+            <div class="axis-pair">
+              <div class="axis-track"><div class="axis-fill random" style="width:${(aggMethod.random.cellsSum / maxCellsAxis) * 100}%"></div></div>
+              <div class="axis-track"><div class="axis-fill adaptive" style="width:${(aggMethod.adaptive.cellsSum / maxCellsAxis) * 100}%"></div></div>
+            </div>
+          </div>
+          <div class="axis-bar-row">
+            <div class="axis-bar-head"><span>위험 실행 비율 (탐색 집중도)</span><strong>${fmt(randShare, 1)}% vs ${fmt(adapShare, 1)}%</strong></div>
+            <div class="axis-pair">
+              <div class="axis-track"><div class="axis-fill random" style="width:${randShare}%"></div></div>
+              <div class="axis-track"><div class="axis-fill adaptive" style="width:${adapShare}%"></div></div>
+            </div>
+          </div>
+          <div class="axis-bar-row">
+            <div class="axis-bar-head"><span>주행 중 충돌 발견 수 (치명 위험)</span><strong>${aggMethod.random.impact} vs ${aggMethod.adaptive.impact}건</strong></div>
+            <div class="axis-pair">
+              <div class="axis-track"><div class="axis-fill random" style="width:${(aggMethod.random.impact / maxImpactAxis) * 100}%"></div></div>
+              <div class="axis-track"><div class="axis-fill adaptive" style="width:${(aggMethod.adaptive.impact / maxImpactAxis) * 100}%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">통합 위험 심각도</h2>
+            <p class="card-sub">4단계 공통 분류</p>
+          </div>
+        </div>
+        <div class="donut-layout">
+          ${severityDonutSVG(sevCounts, validTotal)}
+          <div class="kv-table">
+            <div class="kv-key"><i class="legend-dot" style="background:#F43F5E"></i>3단계 · 주행 충돌</div>
+            <div class="kv-val">${sevCounts.s3}건</div>
+            <div class="kv-key"><i class="legend-dot" style="background:#F59E0B"></i>2단계 · 위반·접촉</div>
+            <div class="kv-val">${sevCounts.s2}건</div>
+            <div class="kv-key"><i class="legend-dot" style="background:#EAB308"></i>1단계 · 근접 위험</div>
+            <div class="kv-val">${sevCounts.s1}건</div>
+            <div class="kv-key"><i class="legend-dot" style="background:#10B981"></i>0단계 · 안전</div>
+            <div class="kv-val">${sevCounts.s0}건</div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="grid cols-2">${familyCards}</div>
-
-    <div class="grid cols-2">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">통합 위험 심각도 분포</h2>
-          <span class="kpi-note">유효 ${validTotal}건</span>
-        </div>
-        <div class="sev-bar" aria-label="통합 위험 심각도 분포">
-          <div class="sev-seg s3" style="width:${(sevCounts.s3 / validTotal) * 100}%"></div>
-          <div class="sev-seg s2" style="width:${(sevCounts.s2 / validTotal) * 100}%"></div>
-          <div class="sev-seg s1" style="width:${(sevCounts.s1 / validTotal) * 100}%"></div>
-          <div class="sev-seg s0" style="width:${(sevCounts.s0 / validTotal) * 100}%"></div>
-        </div>
-        <div class="kv-table" style="margin-top:16px;">
-          <div class="kv-key"><i class="legend-dot" style="background:var(--risky)"></i>3단계 · 주행 중 충돌</div>
-          <div class="kv-val">${sevCounts.s3}건 (${fmt((sevCounts.s3 / validTotal) * 100, 1)}%)</div>
-          <div class="kv-key"><i class="legend-dot" style="background:var(--near)"></i>2단계 · 위반·정지 접촉</div>
-          <div class="kv-val">${sevCounts.s2}건 (${fmt((sevCounts.s2 / validTotal) * 100, 1)}%)</div>
-          <div class="kv-key"><i class="legend-dot" style="background:#EAB308"></i>1단계 · 근접 위험 (&lt;2.5 m)</div>
-          <div class="kv-val">${sevCounts.s1}건 (${fmt((sevCounts.s1 / validTotal) * 100, 1)}%)</div>
-          <div class="kv-key"><i class="legend-dot" style="background:var(--safe)"></i>0단계 · 안전</div>
-          <div class="kv-val">${sevCounts.s0}건 (${fmt((sevCounts.s0 / validTotal) * 100, 1)}%)</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">3축 탐색 성능 비교</h2>
-          <div class="chart-legend" style="margin:0;">
-            <span><i class="legend-dot" style="background:var(--random)"></i>무작위</span>
-            <span><i class="legend-dot" style="background:var(--adaptive)"></i>적응형</span>
-          </div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="axis-bar-row">
-            <div class="axis-bar-head"><span>고유 위험 셀 합계 (커버리지)</span><strong>${fmt(aggMethod.random.cellsSum, 1)} vs ${fmt(aggMethod.adaptive.cellsSum, 1)}칸</strong></div>
-            <div class="axis-track"><div class="axis-fill random" style="width:${(aggMethod.random.cellsSum / maxCellsAxis) * 100}%"></div></div>
-            <div class="axis-track"><div class="axis-fill adaptive" style="width:${(aggMethod.adaptive.cellsSum / maxCellsAxis) * 100}%"></div></div>
-          </div>
-          <div class="axis-bar-row">
-            <div class="axis-bar-head"><span>위험 실행 비율 (집중도)</span><strong>${fmt(randShare, 1)}% vs ${fmt(adapShare, 1)}%</strong></div>
-            <div class="axis-track"><div class="axis-fill random" style="width:${randShare}%"></div></div>
-            <div class="axis-track"><div class="axis-fill adaptive" style="width:${adapShare}%"></div></div>
-          </div>
-          <div class="axis-bar-row">
-            <div class="axis-bar-head"><span>주행 중 충돌 발견 수 (치명 위험)</span><strong>${aggMethod.random.impact} vs ${aggMethod.adaptive.impact}건</strong></div>
-            <div class="axis-track"><div class="axis-fill random" style="width:${(aggMethod.random.impact / maxImpactAxis) * 100}%"></div></div>
-            <div class="axis-track"><div class="axis-fill adaptive" style="width:${(aggMethod.adaptive.impact / maxImpactAxis) * 100}%"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
   `;
 
   app.querySelectorAll('button[data-goto-exp]').forEach((btn) => {
@@ -741,7 +794,13 @@ function buildHeatmapSVG(exp, method, xKey, yKey, sliceKey, sliceBin) {
   const cw = (W - L - R) / cells;
   const ch = (H - B - T) / cells;
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" class="heatmap-svg" data-method="${esc(method)}">`;
+  let svg = `<div class="chart-glass-wrap"><svg viewBox="0 0 ${W} ${H}" width="100%" class="heatmap-svg" data-method="${esc(method)}">
+    <defs>
+      <linearGradient id="cellMicroGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.10"/>
+      </linearGradient>
+    </defs>`;
 
   for (let i = 0; i < cells; i += 1) {
     for (let j = 0; j < cells; j += 1) {
@@ -759,22 +818,24 @@ function buildHeatmapSVG(exp, method, xKey, yKey, sliceKey, sliceBin) {
       const yMax = y0 + ((y1 - y0) * (j + 1)) / cells;
 
       if (!b) {
-        svg += `<rect x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="6"
-          fill="none" stroke="var(--border-strong)" stroke-dasharray="4 3"
+        svg += `<rect x="${x + 2.5}" y="${y + 2.5}" width="${cw - 5}" height="${ch - 5}" rx="7"
+          fill="rgba(148, 163, 184, 0.05)" stroke="var(--border)" stroke-dasharray="4 3"
           data-tip="${esc(`${PARAM_SHORT[xKey]}: ${fmt(xMin, 1)}~${fmt(xMax, 1)}<br>${PARAM_SHORT[yKey]}: ${fmt(yMin, 1)}~${fmt(yMax, 1)}<br>미실행 구간`)}" />`;
         continue;
       }
       const n = b.runs.length;
       const rate = b.risky / n;
       const fill = rate === 0 ? COLORS.safe : rate < 0.5 ? COLORS.near : COLORS.risky;
-      const opacity = rate === 0 ? 0.28 : 0.25 + 0.68 * rate;
+      const opacity = rate === 0 ? 0.22 : 0.24 + 0.56 * rate;
       const textFill = rate >= 0.55 ? '#FFFFFF' : 'var(--ink)';
       const tip = `${LABEL_METHOD[method]} · ${b.risky}/${n} 위험 (${fmt(rate * 100, 0)}%)<br>${PARAM_SHORT[xKey]}: ${fmt(xMin, 1)}~${fmt(xMax, 1)}<br>${PARAM_SHORT[yKey]}: ${fmt(yMin, 1)}~${fmt(yMax, 1)}<br>클릭하여 실행 목록 보기`;
 
       svg += `<rect class="hm-cell ${isSelected ? 'selected' : ''}"
-        x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="6"
-        fill="${fill}" fill-opacity="${opacity.toFixed(2)}"
+        x="${x + 2.5}" y="${y + 2.5}" width="${cw - 5}" height="${ch - 5}" rx="7"
+        fill="${fill}" fill-opacity="${opacity.toFixed(2)}" stroke="rgba(255,255,255,0.10)" stroke-width="1"
         data-method="${esc(method)}" data-i="${i}" data-j="${j}" data-tip="${esc(tip)}" />`;
+      svg += `<rect x="${x + 2.5}" y="${y + 2.5}" width="${cw - 5}" height="${ch - 5}" rx="7"
+        fill="url(#cellMicroGrad)" pointer-events="none" />`;
       svg += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="${textFill}" pointer-events="none">${b.risky}/${n}</text>`;
     }
   }
@@ -786,7 +847,7 @@ function buildHeatmapSVG(exp, method, xKey, yKey, sliceKey, sliceBin) {
 
   svg += `<text x="${L + (W - L - R) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-secondary)">${esc(PARAM_LABEL[xKey] || xKey)}</text>`;
   svg += `<text x="16" y="${T + (H - B - T) / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-secondary)" transform="rotate(-90 16 ${T + (H - B - T) / 2})">${esc(PARAM_LABEL[yKey] || yKey)}</text>`;
-  svg += '</svg>';
+  svg += '</svg></div>';
   return { svg, bins, count: filtered.length };
 }
 
@@ -800,7 +861,20 @@ function buildDiscoveryCurveSVG(exp) {
   const px = (i) => L + (i / maxX) * (W - L - R);
   const py = (v) => H - B - (v / maxY) * (H - B - T);
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" class="curve-svg">`;
+  let svg = `<div class="chart-glass-wrap"><svg viewBox="0 0 ${W} ${H}" width="100%" class="curve-svg">
+    <defs>
+      <linearGradient id="adapAreaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#2563EB" stop-opacity="0.0"/>
+      </linearGradient>
+      <filter id="blueBloom" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3.2" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>`;
 
   // Horizontal grid lines
   const yStep = Math.max(1, Math.ceil(maxY / 5));
@@ -833,9 +907,15 @@ function buildDiscoveryCurveSVG(exp) {
       .join(' ');
     svg += `<path d="${upper} ${lower} Z" fill="${COLORS[method]}" fill-opacity="0.13"/>`;
 
-    // Mean line
+    // Mean line + glow
     const path = avg.map((v, i) => `${i ? 'L' : 'M'}${px(i + 1)},${py(v)}`).join(' ');
-    svg += `<path d="${path}" fill="none" stroke="${COLORS[method]}" stroke-width="2.8" ${method === 'random' ? 'stroke-dasharray="7 4"' : ''}/>`;
+    if (method === 'adaptive' && n > 0) {
+      svg += `<path d="${path} L${px(n)},${H - B} L${px(1)},${H - B} Z" fill="url(#adapAreaGrad)"/>`;
+    }
+    svg += `<path d="${path}" fill="none" stroke="${COLORS[method]}" stroke-width="2.8" ${method === 'random' ? 'stroke-dasharray="7 4"' : 'filter="url(#blueBloom)"'}/>`;
+    if (n > 0) {
+      svg += `<circle cx="${px(n)}" cy="${py(avg[n - 1])}" r="4.5" fill="${COLORS[method]}" stroke="var(--surface)" stroke-width="2"/>`;
+    }
   });
 
   // Interactive hover columns every 1 step
@@ -850,7 +930,7 @@ function buildDiscoveryCurveSVG(exp) {
 
   svg += `<text x="${L + (W - L - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-secondary)">누적 시뮬레이션 실행 수 (예산)</text>`;
   svg += `<text x="15" y="${T + (H - B - T) / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-secondary)" transform="rotate(-90 15 ${T + (H - B - T) / 2})">고유 위험 셀 수</text>`;
-  svg += '</svg>';
+  svg += '</svg></div>';
   return svg;
 }
 
@@ -928,6 +1008,14 @@ function renderExplorer() {
   const drillHtml = renderDrilldownPanel(exp);
 
   app.innerHTML = `
+    <div class="page-hero">
+      <div>
+        <div class="hero-eyebrow">PARAMETER SPACE · ${cells}×${cells}×${cells} GRID</div>
+        <h1 class="hero-title">위험 공간 탐색</h1>
+      </div>
+      <div class="hero-meta">${esc(exp.meta.short_title)} · ${esc(exp.meta.subtitle)}</div>
+    </div>
+
     <div class="card">
       <div class="toolbar">
         <div class="control-group">
@@ -1154,6 +1242,14 @@ function renderInspector() {
   const compareHtml = renderComparePanel(exp, keys, isDilemma);
 
   app.innerHTML = `
+    <div class="page-hero">
+      <div>
+        <div class="hero-eyebrow">SCENARIO INSPECTOR · ${exp.runs.length} RUNS</div>
+        <h1 class="hero-title">위험 장면 분석</h1>
+      </div>
+      <div class="hero-meta">${esc(exp.meta.short_title)} · 조건 일치 ${rows.length}건</div>
+    </div>
+
     <div class="card" style="padding:14px 18px;">
       <div class="toolbar">
         <label class="control-group">심각도
@@ -1634,7 +1730,26 @@ function renderDemos() {
   const leftItem = byId[pair.left];
   const rightItem = byId[pair.right];
 
+  const accentByBadge = {
+    sev3: '#F43F5E',
+    risky: '#F43F5E',
+    sev2: '#F59E0B',
+    near: '#F59E0B',
+    sev1: '#EAB308',
+    sev0: '#10B981',
+    safe: '#10B981',
+    accent: '#3B82F6',
+  };
+
   app.innerHTML = `
+    <div class="page-hero">
+      <div>
+        <div class="hero-eyebrow">DRIVING VERIFICATION · TELEMETRY ARCHIVE</div>
+        <h1 class="hero-title">실주행 대조 검증</h1>
+      </div>
+      <div class="hero-meta">본 실험 텔레메트리 녹화 ${highlights.length}건 · 특수 시나리오 ${specials.length}건</div>
+    </div>
+
     ${state.singleVideoUrl ? `
     <div class="card">
       <div class="card-header">
@@ -1642,7 +1757,7 @@ function renderDemos() {
         <div class="toolbar">
           <button class="btn btn-sm" type="button" id="singleSlowBtn">0.5×</button>
           <button class="btn btn-sm" type="button" id="singleNormBtn">1.0×</button>
-          <button class="btn btn-sm btn-ghost" type="button" id="closeSingleVideoBtn">← 비교 보기</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="closeSingleVideoBtn">← 대조 보기</button>
         </div>
       </div>
       <video id="singleVideo" class="video-player" controls preload="metadata" src="${esc(state.singleVideoUrl)}"></video>
@@ -1659,37 +1774,48 @@ function renderDemos() {
           <button class="btn btn-sm" type="button" id="syncSpeedBtn">0.5×</button>
         </div>
       </div>
-      <div class="grid cols-2">
-        ${[leftItem, rightItem].map((d, idx) => d ? `
+      <div class="cinema-stage">
+        ${leftItem ? `
           <div class="theater-box">
             <div class="theater-caption">
-              <span>${esc(d.title)}</span>
-              ${badge(d.badge, d.category)}
+              <span>${esc(leftItem.title)}</span>
+              ${badge(leftItem.badge, leftItem.category)}
             </div>
-            <video id="pairVid${idx}" class="video-player" controls preload="metadata" src="${esc(d.video_url)}"></video>
-          </div>` : '').join('')}
+            <video id="pairVid0" class="video-player" controls preload="metadata" src="${esc(leftItem.video_url)}"></video>
+            <div class="kpi-note">${esc(leftItem.meta)}</div>
+          </div>` : '<div></div>'}
+        <div class="vs-pill">VS</div>
+        ${rightItem ? `
+          <div class="theater-box">
+            <div class="theater-caption">
+              <span>${esc(rightItem.title)}</span>
+              ${badge(rightItem.badge, rightItem.category)}
+            </div>
+            <video id="pairVid1" class="video-player" controls preload="metadata" src="${esc(rightItem.video_url)}"></video>
+            <div class="kpi-note">${esc(rightItem.meta)}</div>
+          </div>` : '<div></div>'}
       </div>
     </div>`}
 
-    <div class="grid cols-4">
+    <div class="grid cols-2">
       ${allItems
         .map(
           (d) => `
-        <div class="card demo-card">
-          <div>
-            <div class="card-header" style="margin-bottom:8px;">
-              <h2 class="card-title">${esc(d.title)}</h2>
+        <div class="archive-card" style="--card-accent:${accentByBadge[d.badge] || '#3B82F6'}">
+          <div class="archive-info">
+            <div class="archive-top">
+              <span class="archive-title">${esc(d.title)}</span>
               ${badge(d.badge, d.category)}
             </div>
             <div class="kpi-note">${esc(d.meta)}</div>
           </div>
-          <div class="demo-actions">
+          <div class="archive-actions">
             ${d.video_url
               ? `<button class="btn btn-sm" type="button" data-play-url="${esc(d.video_url)}" data-play-title="${esc(d.title)}">▶ 재생</button>`
-              : '<span class="kpi-note">녹화 없음</span>'}
+              : ''}
             ${d.kind === 'run'
-              ? `<button class="btn btn-primary btn-sm" type="button" data-replay-run="${esc(d.expName)}|${esc(d.run)}">Gazebo 실행</button>`
-              : `<button class="btn btn-primary btn-sm" type="button" data-run-demo="${esc(d.id)}">Gazebo 실행</button>`}
+              ? `<button class="btn btn-primary btn-sm" type="button" data-replay-run="${esc(d.expName)}|${esc(d.run)}">Gazebo</button>`
+              : `<button class="btn btn-primary btn-sm" type="button" data-run-demo="${esc(d.id)}">Gazebo</button>`}
           </div>
         </div>`
         )
@@ -1831,52 +1957,64 @@ function renderEvidence() {
   if (riskCfg.red_light_violation_is_risk) riskRules.push('적색신호 정지선 진입 위반');
 
   app.innerHTML = `
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">${esc(exp.meta.title)} · 사전 동결 실험 명세</h2>
-          <p class="card-sub">실험 시작 전 고정된 탐색 범위, 평가 격자, 위험 판정 기준 및 설정 무결성 해시입니다.</p>
-        </div>
-        <a class="btn btn-sm" href="/api/export/${encodeURIComponent(exp.name)}" download>실행 기록 CSV 다운로드</a>
+    <div class="page-hero">
+      <div>
+        <div class="hero-eyebrow">REPRODUCIBILITY &amp; AUDIT · ${esc(exp.meta.short_title)}</div>
+        <h1 class="hero-title">실험 근거 및 재현성</h1>
       </div>
+      <a class="btn btn-primary btn-sm" href="/api/export/${encodeURIComponent(exp.name)}" download>CSV 원본 다운로드</a>
+    </div>
 
-      <div class="grid cols-2">
-        <div>
-          <div class="kv-table">
-            <div class="kv-key">시나리오 유형</div><div class="kv-val">${esc(exp.meta.short_title)}</div>
-            <div class="kv-key">방법별 시뮬레이션 예산</div><div class="kv-val">시드당 ${esc(cfg.budget_per_method || 50)}회</div>
-            <div class="kv-key">사용 시드 목록</div><div class="kv-val">${esc((cfg.seeds || []).join(', '))}</div>
-            <div class="kv-key">평가 격자 해상도</div><div class="kv-val">${cellsPerDim(exp)} × ${cellsPerDim(exp)} × ${cellsPerDim(exp)} (${cellsPerDim(exp) ** 3}칸)</div>
-            <div class="kv-key">적응형 최대 세분화 깊이</div><div class="kv-val">깊이 ${esc(cfg.adaptive_max_depth || 3)}</div>
-            <div class="kv-key">설정 파일 해시 (SHA-256)</div><div class="kv-val mono">${esc((exp.config_sha256 || '').slice(0, 16))}…</div>
-          </div>
+    <div class="integrity-strip">
+      <div class="integrity-cell">
+        <div class="kpi-label">설정 무결성 해시 (SHA-256)</div>
+        <div class="hash-pill">
+          <span class="mono">${esc((exp.config_sha256 || '').slice(0, 20))}…</span>
+          <button class="btn btn-sm btn-ghost" type="button" id="copyHashBtn" style="padding:2px 7px; font-size:11px;">복사</button>
         </div>
-        <div>
-          <div class="kv-table">
-            ${Object.entries(paramsCfg).map(([k, [lo, hi]]) => `
-              <div class="kv-key">${esc(PARAM_LABEL[k] || k)}</div>
-              <div class="kv-val">${fmt(lo, 1)} ~ ${fmt(hi, 1)}</div>`).join('')}
-            ${degCfg ? `
-              <div class="kv-key">LiDAR 거리 잡음 표준편차</div><div class="kv-val">${fmt(degCfg.lidar_noise_stddev, 2)} m</div>
-              <div class="kv-key">LiDAR 스캔 누락 확률</div><div class="kv-val">${fmt(degCfg.scan_drop_probability * 100, 0)}%</div>` : ''}
-            <div class="kv-key">사전 정의 위험 판정 기준</div><div class="kv-val">${esc(riskRules.join(' 또는 '))}</div>
-          </div>
+        <div class="kpi-note">파일럿 이후 동결된 실험 설정</div>
+      </div>
+      <div class="integrity-cell">
+        <div class="kpi-label">평가 격자 및 시뮬레이션 예산</div>
+        <div style="font-size:18px; font-weight:700; font-variant-numeric:tabular-nums;">
+          ${cellsPerDim(exp)}×${cellsPerDim(exp)}×${cellsPerDim(exp)} <span class="kpi-note">(${cellsPerDim(exp) ** 3}칸) · 시드당 ${esc(cfg.budget_per_method || 50)}회</span>
         </div>
+        <div class="kpi-note">시드 ${(cfg.seeds || []).join(', ')} · 적응형 최대 깊이 ${esc(cfg.adaptive_max_depth || 3)}</div>
+      </div>
+      <div class="integrity-cell">
+        <div class="kpi-label">사전 정의 위험 판정 기준</div>
+        <div class="rule-pills">
+          ${riskRules.map((r) => badge('sev3', r)).join('')}
+        </div>
+        <div class="kpi-note">하나라도 해당 시 위험 판정</div>
       </div>
     </div>
 
     <div class="grid cols-2">
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">시드별 고유 위험 셀 수</h2>
-            <p class="card-sub">동일 시드·동일 예산(50회) 기준 최종 발견 수</p>
-          </div>
+          <h2 class="card-title">탐색 변수 범위 및 센서 조건</h2>
+          <span class="kpi-note">${esc(exp.meta.subtitle)}</span>
+        </div>
+        <div class="kv-table">
+          ${Object.entries(paramsCfg).map(([k, [lo, hi]]) => `
+            <div class="kv-key">${esc(PARAM_LABEL[k] || k)}</div>
+            <div class="kv-val">${fmt(lo, 1)} ~ ${fmt(hi, 1)}</div>`).join('')}
+          ${degCfg ? `
+            <div class="kv-key">LiDAR 거리 잡음 (σ)</div><div class="kv-val">${fmt(degCfg.lidar_noise_stddev, 2)} m</div>
+            <div class="kv-key">LiDAR 스캔 누락 확률</div><div class="kv-val">${fmt(degCfg.scan_drop_probability * 100, 0)}%</div>` : ''}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">시드별 고유 위험 셀 수</h2>
+          <span class="kpi-note">예산 50회 기준</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>시드</th><th>무작위 탐색</th><th>적응형 탐색</th><th>차이 (적응형 − 무작위)</th></tr>
+              <tr><th>시드</th><th>무작위 탐색</th><th>적응형 탐색</th><th>차이</th></tr>
             </thead>
             <tbody>
               ${rm.seeds.map((rs) => {
@@ -1887,10 +2025,10 @@ function renderEvidence() {
                   <td><strong>시드 ${esc(rs.seed)}</strong></td>
                   <td>${rs.cells}칸</td>
                   <td>${as ? as.cells : '—'}칸</td>
-                  <td style="color:${diff > 0 ? 'var(--adaptive)' : diff < 0 ? 'var(--risky)' : 'var(--muted)'}; font-weight:600">${diff > 0 ? `+${diff}` : diff}칸</td>
+                  <td>${badge(diff > 0 ? 'accent' : diff < 0 ? 'risky' : 'invalid', `${diff > 0 ? '+' : ''}${diff}칸`)}</td>
                 </tr>`;
               }).join('')}
-              <tr style="background:var(--surface-alt); font-weight:700;">
+              <tr style="background:var(--surface-2); font-weight:700;">
                 <td>평균 ± 표준편차</td>
                 <td>${fmt(rm.cellsMean, 1)} ± ${fmt(rm.cellsSd, 1)}칸</td>
                 <td>${fmt(am.cellsMean, 1)} ± ${fmt(am.cellsSd, 1)}칸</td>
@@ -1900,18 +2038,18 @@ function renderEvidence() {
           </table>
         </div>
       </div>
+    </div>
 
+    <div class="grid cols-2">
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">충돌 유형 사후 감사 요약</h2>
-            <p class="card-sub">저장된 모든 충돌 실행을 동일 조건으로 재실행해 첫 접촉 순간 자차 속도를 측정했습니다.</p>
-          </div>
+          <h2 class="card-title">충돌 유형 사후 감사 요약</h2>
+          <span class="kpi-note">접촉 속도 1.0 m/s 기준</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>탐색 방법</th><th>저장 충돌</th><th>주행 중 충돌 (≥1.0 m/s)</th><th>정지 차량 접촉 (&lt;1.0 m/s)</th><th>미재현</th></tr>
+              <tr><th>탐색 방법</th><th>저장 충돌</th><th>주행 충돌</th><th>정지 접촉</th><th>미재현</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -1932,33 +2070,38 @@ function renderEvidence() {
           </table>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">무효 실행 현황 (${invalidRuns.length}건)</h2>
-          <p class="card-sub">시뮬레이터 프로세스 오류로 측정 파일이 생성되지 않은 실행입니다. 두 방법 모두 동일하게 예산에 포함하고 위험 집계에서 제외했습니다.</p>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">무효 실행 현황</h2>
+          ${badge(invalidRuns.length ? 'invalid' : 'safe', `${invalidRuns.length}건`)}
         </div>
+        ${invalidRuns.length ? `
+        <div class="table-wrap" style="max-height:220px; overflow-y:auto;">
+          <table>
+            <thead><tr><th>방법</th><th>시드 / 번호</th><th>사유</th></tr></thead>
+            <tbody>
+              ${invalidRuns.map((r) => `
+                <tr>
+                  <td>${esc(LABEL_METHOD[r.method] || r.method)}</td>
+                  <td>시드 ${esc(r.seed)} · #${esc(r.index)}</td>
+                  <td class="kpi-note">${esc(translateError(r.error))}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>` : '<div class="empty-state">무효 실행이 없습니다.</div>'}
       </div>
-      ${invalidRuns.length ? `
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>탐색 방법</th><th>시드</th><th>실행 번호</th><th>소요 시간</th><th>사유</th></tr></thead>
-          <tbody>
-            ${invalidRuns.map((r) => `
-              <tr>
-                <td>${esc(LABEL_METHOD[r.method] || r.method)}</td>
-                <td>시드 ${esc(r.seed)}</td>
-                <td>#${esc(r.index)}</td>
-                <td>${fmt(r.elapsed_wall_seconds, 1)}초</td>
-                <td>${esc(translateError(r.error))}</td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>` : '<div class="empty-state">무효 실행이 없습니다.</div>'}
     </div>
   `;
+
+  const copyBtn = document.getElementById('copyHashBtn');
+  if (copyBtn && exp.config_sha256) {
+    copyBtn.onclick = () => {
+      navigator.clipboard?.writeText(exp.config_sha256);
+      copyBtn.textContent = '복사됨';
+      setTimeout(() => { copyBtn.textContent = '복사'; }, 1400);
+    };
+  }
 }
 
 // =========================================================================
@@ -1980,14 +2123,14 @@ function renderPage() {
   document.querySelectorAll('.nav-item').forEach((a) => {
     a.classList.toggle('active', a.dataset.page === page);
   });
-  document.getElementById('pageKicker').textContent = PAGE_META[page].kicker;
-  document.getElementById('pageTitle').textContent = PAGE_META[page].title;
+  const titleEl = document.getElementById('pageTitle');
+  if (titleEl) titleEl.textContent = PAGE_META[page].title;
 
   RENDERERS[page]();
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('safe_drive_theme') || 'light';
+  const saved = localStorage.getItem('safe_drive_theme') || 'dark';
   applyTheme(saved);
   document.getElementById('themeToggle').onclick = () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

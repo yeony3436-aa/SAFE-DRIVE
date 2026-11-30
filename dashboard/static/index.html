@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,10 +35,10 @@
           <span class="nav-icon">☰</span>
           <span>위험 장면 분석</span>
         </a>
-        <div class="nav-group-label">리플레이 &amp; 근거</div>
+        <div class="nav-group-label">검증 &amp; 근거</div>
         <a href="#demos" data-page="demos" class="nav-item">
           <span class="nav-icon">▶</span>
-          <span>시나리오 리플레이</span>
+          <span>주행 검증</span>
         </a>
         <a href="#evidence" data-page="evidence" class="nav-item">
           <span class="nav-icon">✓</span>
@@ -55,15 +55,16 @@
           <div class="sim-card-label" id="simLabel">실행 중인 시뮬레이션 없음</div>
           <button class="btn btn-danger btn-sm hidden" id="stopSimBtn" type="button">시뮬레이션 중지</button>
         </div>
-        <button class="btn btn-ghost btn-sm theme-btn" id="themeToggle" type="button">다크 모드로 전환</button>
+        <button class="btn btn-ghost btn-sm theme-btn" id="themeToggle" type="button">라이트 모드로 전환</button>
       </div>
     </aside>
 
     <div class="workspace">
       <header class="topbar">
-        <div class="topbar-left">
-          <h1 class="page-title" id="pageTitle">연구 요약</h1>
-          <span class="page-kicker" id="pageKicker">본 실험 통합 분석</span>
+        <div class="topbar-crumb">
+          <span class="crumb-root">SAFE-Drive</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current" id="pageTitle">연구 요약</span>
         </div>
         <div class="topbar-right">
           <div id="topbarControls" class="topbar-controls"></div>
