@@ -1513,59 +1513,61 @@ async function openRunDrawer(exp, method, seed, run) {
           <div style="margin-top:4px; font-size:13px;">${esc(translateError(rec.error))}</div>
         </div>` : ''}
 
-      <div class="grid cols-2">
-        <div class="card kpi">
+      <div class="grid cols-4">
+        <div class="card kpi" style="padding:14px 16px;">
           <div class="kpi-label">최소 중심 거리</div>
-          <div class="kpi-value" style="font-size:22px">${safety.min_distance != null ? `${fmt(safety.min_distance)} m` : '—'}</div>
+          <div class="kpi-value" style="font-size:20px">${safety.min_distance != null ? `${fmt(safety.min_distance)} m` : '—'}</div>
         </div>
-        <div class="card kpi">
-          <div class="kpi-label">최소 시선 방향 TTC</div>
-          <div class="kpi-value" style="font-size:19px">${esc(fmtTTC(safety.min_ttc))}</div>
+        <div class="card kpi" style="padding:14px 16px;">
+          <div class="kpi-label">최소 시선 TTC</div>
+          <div class="kpi-value" style="font-size:18px">${esc(fmtTTC(safety.min_ttc))}</div>
         </div>
-        <div class="card kpi">
-          <div class="kpi-label">첫 접촉 시 자차 속도</div>
-          <div class="kpi-value" style="font-size:22px">${ci && ci.speed != null ? `${fmt(ci.speed)} m/s` : '충돌 없음'}</div>
-          ${ci ? `<div class="kpi-note">${ci.replay ? '충돌 감사 재측정값' : '실행 중 직접 측정값'}</div>` : ''}
+        <div class="card kpi" style="padding:14px 16px;">
+          <div class="kpi-label">첫 접촉 자차 속도</div>
+          <div class="kpi-value" style="font-size:20px">${ci && ci.speed != null ? `${fmt(ci.speed)} m/s` : '없음'}</div>
+          ${ci ? `<div class="kpi-note">${ci.replay ? '충돌 감사 재측정' : '직접 측정'}</div>` : ''}
         </div>
-        <div class="card kpi">
-          <div class="kpi-label">시뮬레이션 실시간 배속 (RTF)</div>
-          <div class="kpi-value" style="font-size:22px">${row.median_real_time_factor ? `${fmt(row.median_real_time_factor, 2)}×` : '—'}</div>
-          <div class="kpi-note">소요 시간 ${fmt(rec.elapsed_wall_seconds, 1)}초</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title" style="margin-bottom:10px;">입력 시나리오 조건</h3>
-        <div class="kv-table">
-          ${paramEntries.map(([k, v]) => `<div class="kv-key">${esc(k)}</div><div class="kv-val">${esc(v)}</div>`).join('')}
-          ${!Number.isNaN(reqSpeed) ? `<div class="kv-key">요청 속도 (km/h 환산)</div><div class="kv-val">${fmt(reqSpeed * 3.6, 1)} km/h</div>` : ''}
-          <div class="kv-key">평가 격자 셀</div><div class="kv-val">${esc(row.cell || '—')}</div>
-          <div class="kv-key">실행 시드</div><div class="kv-val">${esc(rec.run_seed ?? row.run_seed ?? '—')}</div>
+        <div class="card kpi" style="padding:14px 16px;">
+          <div class="kpi-label">실시간 배속 (RTF)</div>
+          <div class="kpi-value" style="font-size:20px">${row.median_real_time_factor ? `${fmt(row.median_real_time_factor, 2)}×` : '—'}</div>
+          <div class="kpi-note">소요 ${fmt(rec.elapsed_wall_seconds, 1)}초</div>
         </div>
       </div>
 
-      ${dilemma ? `
-      <div class="card">
-        <h3 class="card-title" style="margin-bottom:10px;">황색신호 딜레마 계측</h3>
-        <div class="kv-table">
-          <div class="kv-key">최종 판정 결과</div><div class="kv-val">${esc(LABEL_DILEMMA[dilemma.outcome] || dilemma.outcome)}</div>
-          <div class="kv-key">적색신호 진입 위반</div><div class="kv-val">${dilemma.red_light_violation ? '예 (위반)' : '아니오'}</div>
-          <div class="kv-key">황색 전환 시 정지선 거리</div><div class="kv-val">${fmt(dilemma.yellow_onset_front_distance_m)} m</div>
-          <div class="kv-key">황색 전환 시 자차 속도</div><div class="kv-val">${fmt(dilemma.yellow_onset_speed_mps)} m/s</div>
-          <div class="kv-key">황색 전환 후 최대 감속도</div><div class="kv-val">${fmt(dilemma.max_deceleration_after_yellow_mps2)} m/s²</div>
+      <div class="grid ${dilemma || yieldRes ? 'cols-2' : ''}">
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">입력 시나리오 조건</h3>
+          <div class="kv-table">
+            ${paramEntries.map(([k, v]) => `<div class="kv-key">${esc(k)}</div><div class="kv-val">${esc(v)}</div>`).join('')}
+            ${!Number.isNaN(reqSpeed) ? `<div class="kv-key">요청 속도 (km/h 환산)</div><div class="kv-val">${fmt(reqSpeed * 3.6, 1)} km/h</div>` : ''}
+            <div class="kv-key">평가 격자 셀</div><div class="kv-val">${esc(row.cell || '—')}</div>
+            <div class="kv-key">실행 시드</div><div class="kv-val">${esc(rec.run_seed ?? row.run_seed ?? '—')}</div>
+          </div>
         </div>
-      </div>` : ''}
 
-      ${yieldRes ? `
-      <div class="card">
-        <h3 class="card-title" style="margin-bottom:10px;">비신호 횡단보도 양보 계측</h3>
-        <div class="kv-table">
-          <div class="kv-key">양보선 앞 정지 여부</div><div class="kv-val">${yieldRes.stopped_before_line ? '예' : '아니오'}</div>
-          <div class="kv-key">보행자 횡단 중 정지 여부</div><div class="kv-val">${yieldRes.stopped_while_active ? '예' : '아니오'}</div>
-          <div class="kv-key">최대 정지 유지 시간</div><div class="kv-val">${fmt(yieldRes.max_stop_duration_s)}초</div>
-          <div class="kv-key">센서 판단 모드</div><div class="kv-val">카메라 + 평면 LiDAR</div>
-        </div>
-      </div>` : ''}
+        ${dilemma ? `
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">황색신호 딜레마 계측</h3>
+          <div class="kv-table">
+            <div class="kv-key">최종 판정 결과</div><div class="kv-val">${esc(LABEL_DILEMMA[dilemma.outcome] || dilemma.outcome)}</div>
+            <div class="kv-key">적색신호 진입 위반</div><div class="kv-val">${dilemma.red_light_violation ? '예 (위반)' : '아니오'}</div>
+            <div class="kv-key">황색 전환 시 정지선 거리</div><div class="kv-val">${fmt(dilemma.yellow_onset_front_distance_m)} m</div>
+            <div class="kv-key">황색 전환 시 자차 속도</div><div class="kv-val">${fmt(dilemma.yellow_onset_speed_mps)} m/s</div>
+            <div class="kv-key">황색 전환 후 최대 감속도</div><div class="kv-val">${fmt(dilemma.max_deceleration_after_yellow_mps2)} m/s²</div>
+          </div>
+        </div>` : ''}
+
+        ${yieldRes ? `
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">비신호 횡단보도 양보 계측</h3>
+          <div class="kv-table">
+            <div class="kv-key">양보선 앞 정지 여부</div><div class="kv-val">${yieldRes.stopped_before_line ? '예' : '아니오'}</div>
+            <div class="kv-key">보행자 횡단 중 정지 여부</div><div class="kv-val">${yieldRes.stopped_while_active ? '예' : '아니오'}</div>
+            <div class="kv-key">최대 정지 유지 시간</div><div class="kv-val">${fmt(yieldRes.max_stop_duration_s)}초</div>
+            <div class="kv-key">센서 판단 모드</div><div class="kv-val">카메라 + 평면 LiDAR</div>
+          </div>
+        </div>` : ''}
+      </div>
     `;
 
     const dv = document.getElementById('drawerVideo');

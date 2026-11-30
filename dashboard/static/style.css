@@ -1064,33 +1064,46 @@ tr.selected-row { background: var(--accent-soft); }
 
 .schematic-caption { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
-/* Drawer */
+/* Centered Smoked-Glass Detail Modal */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.62);
-  backdrop-filter: blur(5px);
+  background: rgba(2, 6, 23, 0.70);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   z-index: 40;
 }
 
 .drawer {
   position: fixed;
-  top: 0;
-  right: 0;
-  width: min(540px, 100vw);
-  height: 100vh;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(900px, 92vw);
+  max-height: 90vh;
   background: var(--surface);
-  backdrop-filter: blur(26px) saturate(140%);
-  -webkit-backdrop-filter: blur(26px) saturate(140%);
-  border-left: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 0 var(--highlight-top) inset,
+    0 0 42px -12px var(--accent-glow),
+    var(--shadow-lg);
   z-index: 50;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  animation: modalPop 0.18s ease-out;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .drawer-header {
-  padding: 20px 24px;
+  padding: 20px 26px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -1099,14 +1112,14 @@ tr.selected-row { background: var(--accent-soft); }
 }
 
 .drawer-kicker { font-size: 11.5px; color: var(--accent); font-weight: 600; }
-.drawer-title { margin: 2px 0 0; font-size: 17.5px; font-weight: 700; }
+.drawer-title { margin: 2px 0 0; font-size: 19px; font-weight: 700; }
 
 .drawer-body {
-  padding: 20px 24px 36px;
+  padding: 22px 26px 28px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .kv-table { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; font-size: 13px; }
