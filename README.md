@@ -43,14 +43,20 @@ SAFE-Drive는 제한된 시뮬레이션 예산 안에서 자율주행 차량의 
 Ubuntu 22.04 + **ROS 2 Humble** + **Gazebo Classic 11** 환경에서 동작합니다.
 
 ```bash
-cd ros2_ws
+# 저장소 루트 기준
 source /opt/ros/humble/setup.bash
+sudo apt install ros-humble-gazebo-ros-pkgs python3-pil x11-apps   # Gazebo ROS 연동, 녹화용 Pillow·xwd
+cd ros2_ws
+rosdep install --from-paths src --ignore-src -y
 colcon build --symlink-install
 source install/setup.bash
 ```
+
 ---
 
 ## 주요 실행 명령어
+
+> 아래 명령은 모두 **저장소 루트**에서 실행합니다. ROS 2 명령 전에는 `source ros2_ws/install/setup.bash`가 필요합니다.
 
 ### 1. 웹 검증 워크벤치 실행
 
@@ -65,7 +71,7 @@ python3 dashboard/server.py
 - **주행 검증**: 본 실험 대표 텔레메트리 녹화 6건 + 특수 장면 2건(반응형 보행자·통합 코스) 대조 재생 및 Gazebo 실행
 - **실험 근거**: 사전 동결 설정 SHA-256 해시, 파라미터 범위, 시드별 결과, 충돌 감사 요약, 무효 실행 현황, CSV 내보내기
 
-### 2. 시뮬레이션 장면 실행 (`ros2_ws` source 후)
+### 2. 시뮬레이션 장면 실행
 
 | 장면 | 명령어 |
 |---|---|
@@ -74,19 +80,22 @@ python3 dashboard/server.py
 | 황색신호 딜레마 (정지선 6 m 앞 전환) | `ros2 launch safe_drive_bringup signal_intersection.launch.py spawn_x:=-38 route_config:=fast_straight.yaml yellow_policy:=dilemma yellow_trigger_distance:=6` |
 | 비신호 우회전 (카메라·LiDAR 양보 판단) | `ros2 launch safe_drive_bringup unsignalized_right_turn.launch.py sensor_decision:=true` |
 | 시야 가림 보행자 (정차 밴 + 센서 판단) | `ros2 launch safe_drive_bringup unsignalized_right_turn.launch.py sensor_decision:=true pedestrian_direction:=southbound scenario_config:=$(ros2 pkg prefix safe_drive_scenario)/share/safe_drive_scenario/config/unsignalized_crossing_occluded.yaml` |
-| 대표 시연 장면 원커맨드 실행 | `python3 ../scripts/run_demo.py --list` / `python3 ../scripts/run_demo.py dilemma_collision` |
+| 대표 시연 장면 원커맨드 실행 | `python3 scripts/run_demo.py --list` / `python3 scripts/run_demo.py dilemma_collision` |
 
 ### 3. 위험 탐색 실험 및 테스트 실행
 
 ```bash
 # 위험 탐색 비교 실험 실행 (예: 시야 가림 시나리오)
-python3 ../scripts/run_risk_search.py \
-  --config ../config/risk_search_occluded.yaml \
-  --output-dir ../data/experiments/occluded_custom
+python3 scripts/run_risk_search.py \
+  --config config/risk_search_occluded.yaml \
+  --output-dir data/experiments/occluded_custom
+
+# 본 실험 600회 전체 재생성 (시드 11/23/37 × 두 시나리오)
+bash scripts/run_main_experiments.sh
 
 # 단위 테스트 실행
-colcon test
-colcon test-result --verbose
+(cd ros2_ws && colcon test && colcon test-result --verbose)
+python3 -m pytest scripts
 ```
 
 ---
@@ -106,7 +115,8 @@ colcon test-result --verbose
 | **시야 가림 보행자** | 무작위 (Random) | **11.0 ± 1.7** | 34 / 150 | 22.7% | ~43칸 | 0건 |
 | **시야 가림 보행자** | 적응형 (Adaptive) | 10.3 ± 1.5 | **74 / 147** | **50.3%** | ~26칸 | 3건 |
 
-- **해석 (탐색 vs 활용 트레이드오프)**: 사전 정의 지표인 **고유 위험 셀 수(공간 커버리지)**에서는 무작위 탐색이 높거나 비슷했습니다. 반면 적응형 탐색은 발견한 위험 영역을 깊이 3까지 집중 세분화해 **위험 실행 비율은 약 2배**, **주행 중 충돌 발견 수는 3.4배(111건 vs 33건)** 높았습니다.
+- **해석 (탐색 vs 활용 트레이드오프)**: 사전 정의 지표인 **고유 위험 셀 수(공간 커버리지)**에서는 무작위 탐색이 높거나 비슷했습니다. 세 시드를 합친 고유 위험 셀도 무작위가 더 넓었습니다(딜레마 54칸 vs 18칸, 시야 가림 26칸 vs 23칸). 반면 적응형 탐색은 발견한 위험 영역을 깊이 3까지 집중 세분화해 **위험 실행 비율이 약 1.7–2.2배** 높았고, 황색신호 딜레마 시나리오에서 **주행 중 충돌 발견 수가 약 3.4배(111건 vs 33건)** 많았습니다. 시야 가림 시나리오에는 주행 중 충돌이 없습니다(아래 감사 참고).
+- **시드 해석 주의**: 적응형 탐색은 셀 중심을 결정적 순서로 평가하고, 시드는 허용된 모든 셀을 평가한 뒤 남은 예산을 무작위로 쓸 때만 사용합니다. 따라서 적응형의 시드 간 편차는 주로 시뮬레이션 비결정성에서 오며, 시드별 결과를 독립 반복으로 보기 어렵습니다(딜레마 시드 11·23의 발견 곡선은 동일).
 - **무효 실행 (14건)**: 실행 중 `gzserver` 비정상 종료(segfault)로 측정 파일이 생성되지 않았으며, 두 방법 모두 동일하게 예산에 포함하고 위험 집계에서 제외했습니다.
 
 ### 2. 충돌 249건 전수 사후 감사 및 모델 개선
@@ -130,4 +140,4 @@ colcon test-result --verbose
   - 본 결과는 고정된 시뮬레이션 장면과 단일 제어기 내의 상대 비교이며, **실제 도로 사고 확률이나 실차 센서 성능을 추정하지 않습니다.**
   - 시뮬레이션 보행자 충돌체는 접촉력이 비활성화된 기구학적 접촉 감지이며, 실제 충격 물리나 상해를 모사하지 않습니다.
   - 기록된 TTC는 경로 교차 예측이 아닌 **시선 방향(Line-of-sight) 거리 ÷ 양의 접근 속도**이며, 미정의(`NaN`) 시 `0`이 아닌 측정 불가(`—`)로 표시합니다.
-  - 레이더 시뮬레이션 및 웹 상단 실시간 ROS 토픽 스트리밍 고도화는 선택적 후속 확장 항목입니다.
+- **계획 (선택적 후속 확장)**: 레이더 근사 모델(물리적 레이더 반사가 아닌 근사임을 명시), 웹 상단 실시간 ROS 토픽 스트리밍 고도화.
