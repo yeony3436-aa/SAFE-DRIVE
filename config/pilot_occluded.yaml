@@ -1,0 +1,32 @@
+# Pilot grid (4 cells per variable) to locate a mixed safe/risky range.
+# Random vs adaptive selection of risky conditions: pedestrian behind a van.
+# Bounds and the risk rule are provisional until the pilot sweep (day 3);
+# occluder_gap narrowed to 0-3 m: at 5.5 m the van stood beside the
+# waiting ego (rear at x=19.7 m) and hid nothing (smoke run 2026-11-18).
+# freeze them before the comparison runs and do not change them afterwards.
+family: occluded_crossing
+route_template: ros2_ws/src/safe_drive_control/config/connected_unsignalized_right_turn.yaml
+scenario_template: ros2_ws/src/safe_drive_scenario/config/unsignalized_crossing_occluded.yaml
+yield_release: full_crossing
+# Vehicle under test: yield-only (no full stop when the crossing looks clear).
+# The validated always-stop vehicle never moved while the pedestrian was in
+# the road, so occlusion could not create risk (pilot, 2026-11-18).
+route_overrides:
+  yield_mandatory_stop: false
+occluder_length_m: 4.8
+parameters:
+  ego_speed_mps: [1.0, 3.5]        # requested cruise speed
+  trigger_distance_m: [8.0, 20.0]  # ego distance to the crossing when the pedestrian starts walking
+  occluder_gap_m: [0.0, 3.0]       # van rear edge to crosswalk edge
+fixed:
+  pedestrian_speed_mps: 1.0
+sensor_degradation:
+  lidar_noise_stddev: 0.02         # m, Gazebo Gaussian range noise
+  scan_drop_probability: 0.1       # whole scans dropped from a seeded generator
+risk:
+  collision_is_risk: true
+  minimum_distance_below_m: 2.5    # ego-pedestrian centre distance
+cells_per_dimension: 4
+adaptive_max_depth: 3
+budget_per_method: 50
+seeds: [11, 23, 37]

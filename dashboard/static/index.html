@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAFE-Drive · 자율주행 위험 시나리오 탐색 워크벤치</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot amber"></span>
+          <span class="dot green"></span>
+        </div>
+        <div>
+          <div class="brand-name">SAFE-Drive</div>
+          <div class="brand-sub">위험 시나리오 검증 워크벤치</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="주 메뉴">
+        <div class="nav-group-label">분석 &amp; 탐색</div>
+        <a href="#overview" data-page="overview" class="nav-item">
+          <span class="nav-icon">◈</span>
+          <span>연구 요약</span>
+        </a>
+        <a href="#explorer" data-page="explorer" class="nav-item">
+          <span class="nav-icon">⊞</span>
+          <span>위험 공간 탐색</span>
+        </a>
+        <a href="#inspector" data-page="inspector" class="nav-item">
+          <span class="nav-icon">☰</span>
+          <span>위험 장면 분석</span>
+        </a>
+        <div class="nav-group-label">검증 &amp; 근거</div>
+        <a href="#demos" data-page="demos" class="nav-item">
+          <span class="nav-icon">▶</span>
+          <span>주행 검증</span>
+        </a>
+        <a href="#evidence" data-page="evidence" class="nav-item">
+          <span class="nav-icon">✓</span>
+          <span>실험 근거</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sim-card" id="simCard">
+          <div class="sim-card-top">
+            <span class="status-dot" id="simDot"></span>
+            <span class="sim-card-title" id="simTitle">시뮬레이터 대기 중</span>
+          </div>
+          <div class="sim-card-label" id="simLabel">실행 중인 시뮬레이션 없음</div>
+          <button class="btn btn-danger btn-sm hidden" id="stopSimBtn" type="button">시뮬레이션 중지</button>
+        </div>
+        <button class="btn btn-ghost btn-sm theme-btn" id="themeToggle" type="button">라이트 모드로 전환</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-crumb">
+          <span class="crumb-root">SAFE-Drive</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current" id="pageTitle">연구 요약</span>
+        </div>
+        <div class="topbar-right">
+          <div id="topbarControls" class="topbar-controls"></div>
+        </div>
+      </header>
+
+      <div class="telemetry-bar hidden" id="telemetryBar" aria-label="실시간 시뮬레이터 텔레메트리">
+        <span class="badge accent">LIVE 텔레메트리</span>
+        <div class="tele-item"><span>측정 속도</span><strong id="teleSpeed">—</strong></div>
+        <div class="tele-item"><span>시선 TTC</span><strong id="teleTTC">—</strong></div>
+        <div class="tele-item" id="teleSignalWrap"><span>차량 신호</span><strong id="teleSignal">—</strong></div>
+        <div class="tele-item"><span>진행 상태</span><strong id="teleState">—</strong></div>
+      </div>
+
+      <main class="content" id="app">
+        <div class="loading-box">본 실험 데이터를 불러오는 중입니다...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Run Detail Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer hidden" id="detailDrawer" aria-label="실행 상세 정보">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-kicker" id="drawerKicker">실행 상세</div>
+        <h2 class="drawer-title" id="drawerTitle">—</h2>
+      </div>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Floating Interactive Chart Tooltip -->
+  <div class="tooltip hidden" id="chartTooltip" role="tooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

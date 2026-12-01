@@ -1,0 +1,93 @@
+# Presentation scenes for scripts/run_demo.py. Each scene is a stored pilot run
+# frozen here so the demo does not depend on git-ignored experiment folders.
+# `files` are copied into the output folder; `{out}` is that folder.
+# stop_on_contact is a demo-only option: after first pedestrian contact the
+# ego brakes and holds instead of driving on. Measurements before contact are
+# the same as in the stored run.
+full_course:
+  title: 통합 코스 주행 (직진, 격자 회전, 신호, 횡단보도, 곡선)
+  launch: full_course.launch.py
+  args:
+    result_file: '{out}/route_result.json'
+  done: route_result.json
+dilemma_collision:
+  title: '노란불 딜레마 · 위험: 3.5 m/s, 노란불 정지선 3.4 m 앞'
+  source: pilot_dilemma/grid/seed_11/run_017
+  launch: signal_intersection.launch.py
+  files: [route.yaml]
+  args:
+    route_config: '{out}/route.yaml'
+    spawn_x: -38.0
+    yellow_policy: dilemma
+    yellow_trigger_distance: 3.375
+    yellow_seconds: 2.125
+    yellow_comfort_deceleration: 3.0
+    all_red_seconds: 1.0
+    pedestrian: true
+    dilemma_result_file: '{out}/dilemma.json'
+    pedestrian_safety_file: '{out}/safety.json'
+    pedestrian_result_file: '{out}/crossing.json'
+    seed: 11017
+    stop_on_contact: true
+  done: safety.json
+dilemma_safe:
+  title: '노란불 딜레마 · 안전: 3.5 m/s, 노란불 정지선 8.1 m 앞'
+  source: pilot_dilemma/grid/seed_11/run_021
+  launch: signal_intersection.launch.py
+  files: [route.yaml]
+  args:
+    route_config: '{out}/route.yaml'
+    spawn_x: -38.0
+    yellow_policy: dilemma
+    yellow_trigger_distance: 8.125
+    yellow_seconds: 2.125
+    yellow_comfort_deceleration: 3.0
+    all_red_seconds: 1.0
+    pedestrian: true
+    dilemma_result_file: '{out}/dilemma.json'
+    pedestrian_safety_file: '{out}/safety.json'
+    pedestrian_result_file: '{out}/crossing.json'
+    seed: 11021
+    stop_on_contact: true
+  done: safety.json
+occluded_contact:
+  title: '가려진 보행자 · 위험: 3.2 m/s, 밴 간격 1.1 m, 보행자 출발 15.5 m'
+  source: pilot_occluded_v2/grid/seed_11/run_057
+  launch: unsignalized_right_turn.launch.py
+  files: [route.yaml, scenario.yaml]
+  args: &occluded
+    pedestrian_present: true
+    sensor_decision: true
+    crossing_clear_y: 4.5
+    yield_release: full_crossing
+    pedestrian_direction: southbound
+    lane_clear_margin: 1.0
+    route_file: '{out}/route.yaml'
+    scenario_config: '{out}/scenario.yaml'
+    yield_result_file: '{out}/yield.json'
+    route_result_file: '{out}/route_result.json'
+    safety_result_file: '{out}/safety.json'
+    lidar_noise_stddev: 0.02
+    scan_drop_probability: 0.1
+    degradation_seed: 11057
+    seed: 11057
+    stop_on_contact: true
+  done: safety.json
+occluded_safe:
+  title: '가려진 보행자 · 안전: 1.3 m/s, 밴 간격 1.1 m, 보행자 출발 15.5 m'
+  source: pilot_occluded_v2/grid/seed_11/run_009
+  launch: unsignalized_right_turn.launch.py
+  files: [route.yaml, scenario.yaml]
+  args:
+    <<: *occluded
+    degradation_seed: 11009
+    seed: 11009
+  done: safety.json
+occluded_reactive:
+  title: '가려진 보행자 · 반응형 보행자: 같은 조건, 보행자가 기다린 뒤 정지한 차 뒤로 돌아감'
+  source: occluded_contact with scenario.parameters.reaction.enabled
+  launch: unsignalized_right_turn.launch.py
+  files: [route.yaml, scenario.yaml]
+  args:
+    <<: *occluded
+  done: safety.json

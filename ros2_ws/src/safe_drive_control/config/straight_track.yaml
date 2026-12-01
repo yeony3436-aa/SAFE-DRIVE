@@ -1,0 +1,26 @@
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: true
+
+    # High-speed run on the separate straight road south of the connected
+    # grid (y=-100 m centreline, eastbound lane y=-101.75 m). Launch with
+    # spawn_x:=-230 spawn_y:=-101.75; measure actual Gazebo speed.
+    target_speed: 17.0
+    goal_tolerance: 0.5
+    lookahead_distance: 1.5
+    max_linear_speed: 17.0
+    max_angular_speed: 2.5
+    max_linear_deceleration: 0.4
+    straight_tracking_enabled: true
+    straight_end_x: 130.0
+    straight_lane_y: -101.75
+    straight_lateral_gain: 0.06
+    straight_heading_gain: 0.7
+    control_rate_hz: 20.0
+    odom_timeout: 0.5
+    drive_mode: ackermann
+    wheelbase: 2.5
+    max_steer: 0.65
+
+    waypoint_x: [-220.0, -150.0, -80.0, -10.0, 30.0, 140.0]
+    waypoint_y: [-101.75, -101.75, -101.75, -101.75, -101.75, -101.75]

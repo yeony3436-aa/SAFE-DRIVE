@@ -1,0 +1,31 @@
+traffic_signal:
+  ros__parameters:
+    use_sim_time: true
+    # Empty fixed_state cycles RED -> GREEN -> YELLOW. Set RED or GREEN for a
+    # repeatable single-phase test without changing the controller.
+    fixed_state: ''
+    red_seconds: 12.0
+    green_seconds: 16.0
+    yellow_seconds: 3.0
+    # 9.45 s from y=-4.25 to y=5.2 at 1 m/s, with startup margin.
+    pedestrian_walk_seconds: 10.5
+    # XYZ triples in order: eastbound red/yellow/green, westbound
+    # red/yellow/green, pedestrian DONT_WALK/WALK.
+    # Keep aligned with the bulb models in signal_intersection.world.
+    lamp_positions: [-2.43, -3.55, 3.00,
+                     -2.43, -4.10, 3.00,
+                     -2.43, -4.65, 3.00,
+                      7.58,  3.55, 3.00,
+                      7.58,  4.10, 3.00,
+                      7.58,  4.65, 3.00,
+                     -3.30, -4.53, 2.27,
+                     -3.30, -4.53, 1.89]
+    # North-south faces (connected_road.world only; the launch file sets
+    # cross_street_lamps). Northbound red/yellow/green, then southbound.
+    # Keep aligned with add_cross_street_signals() in generate_connected_road.py.
+    cross_street_lamp_positions: [5.55, -4.39, 3.00,
+                                  6.10, -4.39, 3.00,
+                                  6.65, -4.39, 3.00,
+                                 -1.55,  5.54, 3.00,
+                                 -2.10,  5.54, 3.00,
+                                 -2.65,  5.54, 3.00]

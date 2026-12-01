@@ -1,0 +1,17 @@
+safety:
+  # A decrease in commanded speed by at least this rate counts as braking.
+  emergency_braking_deceleration: 2.5  # m/s^2
+
+risk:
+  collision_score: 100
+
+  ttc_critical_threshold: 1.0
+  ttc_critical_score: 50
+
+  ttc_warning_threshold: 2.0
+  ttc_warning_score: 30
+
+  minimum_distance_threshold: 1.0
+  minimum_distance_score: 30
+
+  emergency_braking_score: 20
