@@ -1277,7 +1277,7 @@ function renderInspector() {
             <option value="index" ${state.sortBy === 'index' ? 'selected' : ''}>시드·번호순</option>
           </select>
         </label>
-        ${recordedCount ? `<button type="button" id="fOnlyVideo" class="btn btn-sm ${state.onlyWithVideo ? 'btn-primary' : ''}">▶ 영상 있는 실행만 (${recordedCount})</button>` : ''}
+        ${recordedCount ? `<button type="button" id="fOnlyVideo" class="btn btn-sm ${state.onlyWithVideo ? 'btn-primary' : ''}">▶ 녹화 영상만 (${recordedCount})</button>` : ''}
         <span class="kpi-note" style="margin-left:auto"><strong>${rows.length}</strong> / ${exp.runs.length}건</span>
       </div>
     </div>
@@ -1624,20 +1624,20 @@ const HIGHLIGHT_ITEMS = [
   {
     id: 'dilemma_impact_fast',
     expId: 'main_dilemma',
-    run: 'random/seed_37/run_030',
-    title: '황색신호 · 고속 주행 충돌',
+    run: 'adaptive/seed_11/run_036',
+    title: '황색신호 · 정면 주행 충돌',
     badge: 'sev3',
     category: '3단계 치명',
-    meta: '5.64 m/s · 정지선 5.2 m 앞 전환 · 접촉 3.98 m/s',
+    meta: '3.59 m/s · 정지선 3.6 m 앞 전환 · 접촉 2.47 m/s (0.06 m)',
   },
   {
     id: 'dilemma_red_violation',
     expId: 'main_dilemma',
-    run: 'random/seed_11/run_006',
-    title: '황색신호 · 적색 진입 충돌',
+    run: 'adaptive/seed_23/run_023',
+    title: '황색신호 · 적색 진입 정면 충돌',
     badge: 'sev3',
     category: '3단계 치명',
-    meta: '4.79 m/s · 황색 1.47초 · 접촉 3.45 m/s',
+    meta: '4.03 m/s · 황색 1.19초 · 접촉 2.71 m/s (0.20 m)',
   },
   {
     id: 'dilemma_safe_stop',
@@ -1679,7 +1679,7 @@ const HIGHLIGHT_ITEMS = [
 
 const HIGHLIGHT_PAIRS = {
   dilemma_fast: {
-    label: '황색신호 · 고속 충돌 vs 안전 정지',
+    label: '황색신호 · 정면 충돌 vs 안전 정지',
     left: 'dilemma_impact_fast',
     right: 'dilemma_safe_stop',
   },

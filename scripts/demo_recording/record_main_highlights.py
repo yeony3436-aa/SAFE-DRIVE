@@ -28,14 +28,14 @@ HIGHLIGHTS = [
     (
         'dilemma_impact_fast',
         'main_dilemma',
-        'random/seed_37/run_030',
-        '황색신호 딜레마 · 고속 주행 충돌 (5.64 m/s, 정지선 5.2 m 앞 전환)',
+        'adaptive/seed_11/run_036',
+        '황색신호 딜레마 · 정면 주행 충돌 (3.59 m/s, 정지선 3.6 m 앞 전환)',
     ),
     (
         'dilemma_red_violation',
         'main_dilemma',
-        'random/seed_11/run_006',
-        '황색신호 딜레마 · 적색신호 진입 충돌 (4.79 m/s, 황색 1.47초)',
+        'adaptive/seed_23/run_023',
+        '황색신호 딜레마 · 적색신호 진입 정면 충돌 (4.03 m/s, 황색 1.19초)',
     ),
     (
         'dilemma_safe_stop',
@@ -95,7 +95,12 @@ def main() -> int:
             new_args.append('stop_on_contact:=true')
         done = out / 'safety.json'
         print(f'=== Recording {clip_id} ({exp_id}/{run_rel}) ===', flush=True)
-        env = dict(os.environ, REC_TAIL='4', REC_PAUSE='1', REC_TELEMETRY='1')
+        env = dict(
+            os.environ,
+            REC_TAIL=os.environ.get('REC_TAIL', '4'),
+            REC_PAUSE=os.environ.get('REC_PAUSE', '0'),
+            REC_TELEMETRY='1',
+        )
         subprocess.run(
             [sys.executable, str(HERE / 'record.py'), str(out), title, launch_file, '150', str(done), *new_args],
             env=env,

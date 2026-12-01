@@ -218,8 +218,11 @@ try:
     if PAUSE:
         # `gz world -p` returns 0 even without a server; wait for the ego model.
         while time.time() - t0 < 60:
-            r = subprocess.run(['gz', 'model', '-m', FOLLOW, '-i'], env=env,
-                               capture_output=True, text=True, timeout=5)
+            try:
+                r = subprocess.run(['gz', 'model', '-m', FOLLOW, '-i'], env=env,
+                                   capture_output=True, text=True, timeout=5)
+            except subprocess.TimeoutExpired:
+                continue
             if 'name: "' + FOLLOW in r.stdout:
                 break
             time.sleep(0.1)
